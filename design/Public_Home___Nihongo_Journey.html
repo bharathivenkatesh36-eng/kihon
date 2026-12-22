@@ -1,0 +1,453 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nihongo Journey — Your journey to understanding Japanese</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="ad6f326ee7dc14de===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'japanese-vermilion': '#E54836',
+        'deep-indigo': '#252B55',
+        'sakura-pink': '#F3A8B8',
+        'matcha-green': '#83A77C',
+        'golden-sand': '#E9BD69',
+        'washi-white': '#FFF8ED',
+        'ink-black': '#24232B',
+        'sky-blue': '#80B9D6',
+        'pure-white': '#FFFFFF',
+        'hairline': '#E4D8C5',
+        'light-primary': '#C83424',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#FFE6E2',
+        'light-on-primary-container': '#5C1008',
+        'light-secondary': '#252B55',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E2E5F5',
+        'light-on-secondary-container': '#161A38',
+        'light-surface': '#FFF8ED',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container': '#F5EAD8',
+        'light-surface-container-low': '#FFFDF9',
+        'light-on-surface': '#24232B',
+        'light-on-surface-variant': '#52505C',
+        'light-outline': '#73707E',
+        'light-outline-variant': '#E4D8C5',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#410002',
+        'light-warning': '#9A5B13',
+        'light-on-warning': '#FFFFFF',
+        'light-success': '#2D5A36',
+        'light-on-success': '#FFFFFF',
+      },
+      borderRadius: {
+        'none': '0px',
+        'xs': '2px',
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+        'section': '80px',
+      },
+      fontFamily: {
+        'display': ['"Noto Serif JP"', 'sans-serif'],
+        'headline': ['"Noto Serif JP"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '64px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'display-lg-mobile': ['34px', { lineHeight: '42px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'display-md': ['40px', { lineHeight: '48px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'display-md-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '500' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-washi-white text-ink-black font-body antialiased min-h-screen flex flex-col">
+
+  <!-- Public Site Header (Deep Indigo Editorial Bar) -->
+  <header class="sticky top-0 z-30 bg-deep-indigo text-pure-white border-b border-ink-black">
+    <div class="max-w-7xl mx-auto px-lg lg:px-xl h-[64px] flex items-center justify-between gap-md">
+      <a href="../public-home/PublicHome.html" class="flex items-center gap-sm min-w-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-golden-sand">
+        <span class="w-7 h-7 shrink-0 bg-japanese-vermilion text-pure-white rounded-xs flex items-center justify-center font-headline text-label-md" aria-hidden="true">日</span>
+        <span class="font-headline text-title-md text-pure-white tracking-tight truncate" data-design-text-token="title-md">NIHONGO JOURNEY</span>
+      </a>
+
+      <nav aria-label="Primary" class="hidden md:flex items-center gap-xl">
+        <a href="../learning-paths/LearningPaths.html" class="font-label text-label-lg text-washi-white hover:text-golden-sand transition-colors duration-state-change" data-design-text-token="label-lg">Learning Paths</a>
+        <a href="#features" class="font-label text-label-lg text-washi-white hover:text-golden-sand transition-colors duration-state-change" data-design-text-token="label-lg">Features</a>
+        <a href="#community" class="font-label text-label-lg text-washi-white hover:text-golden-sand transition-colors duration-state-change" data-design-text-token="label-lg">Community</a>
+        <a href="#faq" class="font-label text-label-lg text-washi-white hover:text-golden-sand transition-colors duration-state-change" data-design-text-token="label-lg">About &amp; FAQ</a>
+      </nav>
+
+      <div class="flex items-center gap-sm shrink-0">
+        <a href="../auth-onboarding/AuthOnboarding.html" class="hidden sm:inline-flex items-center px-md py-sm font-label text-label-lg text-pure-white hover:text-golden-sand transition-colors duration-state-change whitespace-nowrap" data-design-text-token="label-lg">Sign In</a>
+        <a href="../auth-onboarding/AuthOnboarding.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center px-md sm:px-lg py-sm min-h-[40px] bg-light-primary text-light-on-primary rounded-sm font-label text-label-lg hover:opacity-90 transition-colors duration-state-change whitespace-nowrap">
+          <span data-design-text-token="label-lg">Get Started</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1">
+    <!-- Band 1: Vibrant Deep Indigo Hero with Mt. Fuji & Sakura -->
+    <section class="bg-deep-indigo text-pure-white border-b border-ink-black">
+      <div class="max-w-7xl mx-auto px-lg lg:px-xl py-2xl lg:py-3xl grid grid-cols-1 lg:grid-cols-12 gap-2xl items-center">
+        <div class="lg:col-span-6 flex flex-col gap-lg">
+          <div class="inline-flex items-center gap-sm self-start px-md py-xs bg-golden-sand text-ink-black rounded-full">
+            <span class="font-label text-label-sm uppercase" data-design-text-token="label-sm">日本語の旅 · COMPLETE LEARNING ECOSYSTEM</span>
+          </div>
+
+          <h1 class="font-headline text-display-lg-mobile md:text-display-lg text-pure-white text-balance" data-design-text-token="display-lg">
+            Your journey to understanding Japanese.
+          </h1>
+
+          <p class="font-body text-body-lg text-washi-white max-w-prose text-pretty" data-design-text-token="body-lg">
+            Master JLPT N5–N1 with expressive Kanji &amp; Kana studios, pitch-accent audio labs, an adaptive AI Sensei, and live Kyoto &amp; Tokyo conversation rooms.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-md pt-sm">
+            <a href="../auth-onboarding/AuthOnboarding.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-sm px-lg py-sm min-h-[44px] bg-light-primary text-light-on-primary rounded-sm font-label text-label-lg hover:opacity-90">
+              <span data-design-text-token="label-lg">Begin Your Journey</span>
+            </a>
+            <a href="../learning-paths/LearningPaths.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-sm px-lg py-sm min-h-[44px] bg-pure-white text-ink-black rounded-sm font-label text-label-lg hover:bg-washi-white">
+              <span data-design-text-token="label-lg">Explore Learning Paths</span>
+            </a>
+          </div>
+
+          <div class="pt-lg border-t border-sky-blue/30 grid grid-cols-3 gap-lg">
+            <div>
+              <p class="font-headline text-headline-md text-golden-sand tabular-nums" data-design-text-token="headline-md">N5–N1</p>
+              <p class="font-body text-body-sm text-washi-white" data-design-text-token="body-sm">Structured JLPT paths</p>
+            </div>
+            <div>
+              <p class="font-headline text-headline-md text-sakura-pink tabular-nums" data-design-text-token="headline-md">2,136</p>
+              <p class="font-body text-body-sm text-washi-white" data-design-text-token="body-sm">Jōyō Kanji &amp; strokes</p>
+            </div>
+            <div>
+              <p class="font-headline text-headline-md text-sky-blue tabular-nums" data-design-text-token="headline-md">24/7</p>
+              <p class="font-body text-body-sm text-washi-white" data-design-text-token="body-sm">AI Sensei &amp; voice rooms</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6">
+          <div class="relative">
+            <figure class="border-2 border-golden-sand rounded-lg overflow-hidden bg-ink-black p-sm">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCxn_SIipXZUO_Sbgro_pQ8vCn9gwHi79BkuP5yA8FoDSTHsjAZ_V0A0sQ9H7hD2L1Gtm6sXmh29cq5e0fFhwgObMPIj8Rf7NmvKCfzVRKU7LwHSjqj9RjPtGjOQb7WSFKI529kPz4sAYfAONGHrwYp6jK4KjZ6CUHqLL9g8hyzeMYc_Fe-czbV-0X51mS53TfRV09poX-VendTWtMqGCkYDMJSQ1KBzbjaonYtq3RoVWJaHKcvev6WxU48" alt="Mount Fuji at dawn reflected in calm lake waters framed by cherry blossoms" class="w-full h-[380px] lg:h-[460px] object-cover rounded-md" data-stitch-original-src="7b8732e839d30527===../../uploads/image-15722a.png">
+              <figcaption class="pt-sm px-sm pb-xs flex items-center justify-between text-body-sm text-washi-white">
+                <span data-design-text-token="body-sm">富士山と桜 · Yamanashi, Japan</span>
+                <span class="px-sm py-xs bg-sakura-pink text-ink-black rounded-sm font-label text-label-sm" data-design-text-token="label-sm">学習の旅</span>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Band 2: Five Core Skills (Washi White + Vibrant Colour-Blocked Pillars) -->
+    <section id="features" class="bg-washi-white border-b border-ink-black">
+      <div class="max-w-7xl mx-auto px-lg lg:px-xl py-2xl lg:py-3xl">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-xl items-end mb-2xl">
+          <div class="lg:col-span-7">
+            <span class="inline-block px-sm py-xs bg-sakura-pink text-ink-black rounded-sm font-label text-label-sm uppercase mb-sm" data-design-text-token="label-sm">FIVE CORE SKILLS · 五つの基礎</span>
+            <h2 class="font-headline text-display-md-mobile md:text-display-md text-ink-black text-balance" data-design-text-token="display-md">
+              Every pillar of Japanese fluency, designed with distinct character.
+            </h2>
+          </div>
+          <p class="lg:col-span-5 font-body text-body-lg text-light-on-surface-variant text-pretty" data-design-text-token="body-lg">
+            Move seamlessly from your first Hiragana brush stroke to pitch-accurate Tokyo conversation, Keigo etiquette, and unassisted novel reading.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-md">
+          <div class="bg-pure-white border border-ink-black rounded-md p-lg flex flex-col justify-between gap-md">
+            <div>
+              <span class="inline-block px-sm py-xs bg-light-primary/10 text-light-primary border border-light-primary rounded-sm font-headline text-headline-md mb-md" data-design-text-token="headline-md">文字</span>
+              <h3 class="font-title text-title-md text-ink-black mb-xs" data-design-text-token="title-md">Kana &amp; Kanji</h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Stroke-order animations, interactive handwriting canvas, radicals, and Onyomi/Kunyomi drills.</p>
+            </div>
+            <span class="font-label text-label-sm text-light-primary" data-design-text-token="label-sm">46×2 Kana · 2,136 Kanji</span>
+          </div>
+
+          <div class="bg-deep-indigo text-pure-white border border-ink-black rounded-md p-lg flex flex-col justify-between gap-md">
+            <div>
+              <span class="inline-block px-sm py-xs bg-golden-sand text-ink-black rounded-sm font-headline text-headline-md mb-md" data-design-text-token="headline-md">単語</span>
+              <h3 class="font-title text-title-md text-pure-white mb-xs" data-design-text-token="title-md">Vocabulary</h3>
+              <p class="font-body text-body-sm text-washi-white" data-design-text-token="body-sm">Editorial dictionary with pitch-accent curves, counters, Keigo register tags, and SRS.</p>
+            </div>
+            <span class="font-label text-label-sm text-golden-sand" data-design-text-token="label-sm">10,000+ Curated Words</span>
+          </div>
+
+          <div class="bg-matcha-green text-ink-black border border-ink-black rounded-md p-lg flex flex-col justify-between gap-md">
+            <div>
+              <span class="inline-block px-sm py-xs bg-pure-white text-ink-black rounded-sm font-headline text-headline-md mb-md" data-design-text-token="headline-md">文法</span>
+              <h3 class="font-title text-title-md text-ink-black mb-xs" data-design-text-token="title-md">Grammar</h3>
+              <p class="font-body text-body-sm text-ink-black" data-design-text-token="body-sm">Visual particle breakdowns, sentence-builder tiles, and polite vs. casual comparisons.</p>
+            </div>
+            <span class="font-label text-label-sm text-ink-black" data-design-text-token="label-sm">650+ Patterns N5–N1</span>
+          </div>
+
+          <div class="bg-sky-blue text-ink-black border border-ink-black rounded-md p-lg flex flex-col justify-between gap-md">
+            <div>
+              <span class="inline-block px-sm py-xs bg-deep-indigo text-pure-white rounded-sm font-headline text-headline-md mb-md" data-design-text-token="headline-md">聴解</span>
+              <h3 class="font-title text-title-md text-ink-black mb-xs" data-design-text-token="title-md">Listening Lab</h3>
+              <p class="font-body text-body-sm text-ink-black" data-design-text-token="body-sm">Waveform audio studio, shadowing recording, speed control, and synced transcripts.</p>
+            </div>
+            <span class="font-label text-label-sm text-ink-black" data-design-text-token="label-sm">Native Tokyo &amp; Kansai</span>
+          </div>
+
+          <div class="bg-sakura-pink text-ink-black border border-ink-black rounded-md p-lg flex flex-col justify-between gap-md">
+            <div>
+              <span class="inline-block px-sm py-xs bg-ink-black text-pure-white rounded-sm font-headline text-headline-md mb-md" data-design-text-token="headline-md">読解</span>
+              <h3 class="font-title text-title-md text-ink-black mb-xs" data-design-text-token="title-md">Reading &amp; Culture</h3>
+              <p class="font-body text-body-sm text-ink-black" data-design-text-token="body-sm">Distraction-free essays with furigana toggle, IME typing guide, and etiquette notes.</p>
+            </div>
+            <span class="font-label text-label-sm text-ink-black" data-design-text-token="label-sm">Graded Stories N5–N1</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Band 3: Tokyo Twilight & JLPT N5-N1 Roadmap (Ink Black Atmospheric Band) -->
+    <section class="bg-ink-black text-pure-white border-b border-ink-black">
+      <div class="max-w-7xl mx-auto px-lg lg:px-xl py-2xl lg:py-3xl grid grid-cols-1 lg:grid-cols-12 gap-2xl items-center">
+        <div class="lg:col-span-6">
+          <figure class="border border-golden-sand rounded-lg overflow-hidden">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDqxxUv-3Xh7rl89PEA45Ic2Z4A9GqurS-LhFJy6La1udGcFJTPhEcxSF9x-V4Zu-AcYq3Nkce6ZQ7CM7k5Jl0Dh8kkCrDyWAScZcebGKJcxN6YLZZTmH09X9pp7G3_jEPD2FT8gh1GfbHqV7gcwlbexDapDOm64TZbGKwFvqUNmFpJ8GLfJdmO1Dy3yU-Yf2NY9gs7_Z_gk_OowwSvElx3yzGSkKDWOpHbhM1bwtSk96Me6lTHyeL7cLUGxsmNncmX6LE" alt="Vibrant Tokyo street at twilight with glowing lanterns and indigo sky" class="w-full h-[360px] lg:h-[440px] object-cover" data-stitch-original-src="df62d7f094895fa0===../../images/tokyo_twilight_editorial.jpg">
+            <figcaption class="p-md bg-deep-indigo flex items-center justify-between text-body-sm text-washi-white">
+              <span data-design-text-token="body-sm">東京の夜 · Immersion from Day One</span>
+              <span class="font-label text-label-sm text-golden-sand" data-design-text-token="label-sm">JLPT N5 → N1</span>
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="lg:col-span-6 flex flex-col gap-lg">
+          <span class="inline-block self-start px-sm py-xs bg-golden-sand text-ink-black rounded-sm font-label text-label-sm uppercase" data-design-text-token="label-sm">ROADMAP · 進捗の道</span>
+          <h2 class="font-headline text-display-md-mobile md:text-display-md text-pure-white text-balance" data-design-text-token="display-md">
+            Five JLPT levels, one clear progression.
+          </h2>
+          <p class="font-body text-body-md text-washi-white" data-design-text-token="body-md">
+            Every level combines prerequisite checks, timed mock exams, and spaced repetition so you always know what to study next.
+          </p>
+
+          <div class="flex flex-col gap-sm">
+            <div class="p-md bg-deep-indigo rounded-md border border-sky-blue/30 flex items-center justify-between gap-md">
+              <div class="flex items-center gap-md">
+                <span class="px-sm py-xs bg-matcha-green text-ink-black rounded-sm font-label text-label-sm" data-design-text-token="label-sm">N5</span>
+                <span class="font-title text-title-md text-pure-white" data-design-text-token="title-md">Beginner · 103 Kanji · 800 Words</span>
+              </div>
+              <span class="font-body text-body-sm text-washi-white tabular-nums" data-design-text-token="body-sm">12 Weeks</span>
+            </div>
+            <div class="p-md bg-deep-indigo rounded-md border border-sky-blue/30 flex items-center justify-between gap-md">
+              <div class="flex items-center gap-md">
+                <span class="px-sm py-xs bg-sky-blue text-ink-black rounded-sm font-label text-label-sm" data-design-text-token="label-sm">N4</span>
+                <span class="font-title text-title-md text-pure-white" data-design-text-token="title-md">Elementary · 300 Kanji · 1,500 Words</span>
+              </div>
+              <span class="font-body text-body-sm text-washi-white tabular-nums" data-design-text-token="body-sm">16 Weeks</span>
+            </div>
+            <div class="p-md bg-deep-indigo rounded-md border border-sky-blue/30 flex items-center justify-between gap-md">
+              <div class="flex items-center gap-md">
+                <span class="px-sm py-xs bg-golden-sand text-ink-black rounded-sm font-label text-label-sm" data-design-text-token="label-sm">N3–N1</span>
+                <span class="font-title text-title-md text-pure-white" data-design-text-token="title-md">Intermediate to Native Fluency · 2,136 Kanji</span>
+              </div>
+              <span class="font-body text-body-sm text-washi-white tabular-nums" data-design-text-token="body-sm">Full Track</span>
+            </div>
+          </div>
+
+          <div class="pt-sm">
+            <a href="../learning-paths/LearningPaths.html" class="inline-flex items-center gap-sm px-lg py-sm min-h-[44px] bg-golden-sand text-ink-black rounded-sm font-label text-label-lg hover:opacity-90">
+              <span data-design-text-token="label-lg">Explore Full N5–N1 Syllabus</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Band 4: AI Sensei & Audio Studio Asymmetrical Colour-Blocked Split -->
+    <section id="community" class="bg-washi-white border-b border-ink-black">
+      <div class="max-w-7xl mx-auto px-lg lg:px-xl py-2xl lg:py-3xl grid grid-cols-1 lg:grid-cols-12 gap-xl">
+        <!-- Left: AI Sensei Panel (Deep Indigo) -->
+        <div class="lg:col-span-6 bg-deep-indigo text-pure-white rounded-lg border border-ink-black p-xl flex flex-col justify-between gap-xl">
+          <div class="flex flex-col gap-md">
+            <div class="flex items-center justify-between">
+              <span class="px-sm py-xs bg-sakura-pink text-ink-black rounded-sm font-label text-label-sm uppercase" data-design-text-token="label-sm">AI SENSEI · 先生</span>
+              <span class="font-headline text-headline-md text-golden-sand" data-design-text-token="headline-md">先生</span>
+            </div>
+            <h2 class="font-headline text-headline-lg text-pure-white" data-design-text-token="headline-lg">
+              A personal Japanese tutor that explains nuance, not just definitions.
+            </h2>
+            <p class="font-body text-body-md text-washi-white" data-design-text-token="body-md">
+              Ask about particles, Keigo register, pitch accent, or paste a sentence from a novel for instant morphological breakdown.
+            </p>
+          </div>
+
+          <div class="bg-ink-black rounded-md p-lg border border-golden-sand/40 flex flex-col gap-md">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-sm text-golden-sand" data-design-text-token="label-sm">LIVE BREAKDOWN PREVIEW</span>
+              <span class="font-body text-body-sm text-sky-blue" data-design-text-token="body-sm">Polite · N4</span>
+            </div>
+            <p class="font-headline text-headline-sm text-pure-white" data-design-text-token="headline-sm">駅まで送っていただけませんか。</p>
+            <p class="font-body text-body-sm text-washi-white" data-design-text-token="body-sm">
+              <strong>〜ていただけませんか</strong> politely asks someone to do a favor (&#34;Could you kindly take me to the station?&#34;). Softer than 〜てください.
+            </p>
+          </div>
+        </div>
+
+        <!-- Right: Community Voice Rooms & Listening Studio (Sky Blue) -->
+        <div class="lg:col-span-6 bg-sky-blue text-ink-black rounded-lg border border-ink-black p-xl flex flex-col justify-between gap-xl">
+          <div class="flex flex-col gap-md">
+            <div class="flex items-center justify-between">
+              <span class="px-sm py-xs bg-pure-white text-ink-black rounded-sm font-label text-label-sm uppercase" data-design-text-token="label-sm">COMMUNITY · コミュニティ</span>
+              <span class="font-headline text-headline-md text-deep-indigo" data-design-text-token="headline-md">会話</span>
+            </div>
+            <h2 class="font-headline text-headline-lg text-ink-black" data-design-text-token="headline-lg">
+              Live voice rooms, language partners, and Kyoto study groups.
+            </h2>
+            <p class="font-body text-body-md text-ink-black" data-design-text-token="body-md">
+              Practice speaking in themed N5–N1 voice &amp; video rooms, match with native Japanese partners, and get peer writing feedback.
+            </p>
+          </div>
+
+          <figure class="rounded-md overflow-hidden border border-ink-black bg-pure-white">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDmVP7796CzTPm7NrObYdsfr3yRWBqLSaXqBzpA46K-ND0tsqHvPlOoimgZzTM_yUiEaw8We_v_ceSMfm9alswKoEnAXCucfSQSUPbY7tiPtThvAXuzvHtlm8BaOZ3QL3Uozlc1rUEoxUhLgzhLeRESV-VaVUtiX02tp4bmEiTZTc4aXLGgS5Y3WJGWK2xIdzni5FyrxcHRim_WfGHxOWrXAA9snlb5iR44bqDD0Uwxn3yebu-JHRsnG20dCg" alt="Modern Japanese language listening studio desk with headphones and microphone" class="w-full h-[220px] object-cover" data-stitch-original-src="14b8cd550a0115c7===../../images/audio_studio_desk.jpg">
+            <figcaption class="p-md flex items-center justify-between">
+              <span class="font-title text-title-md text-ink-black" data-design-text-token="title-md">Evening Izakaya Roleplay · N4 Room</span>
+              <span class="px-sm py-xs bg-matcha-green text-ink-black rounded-full font-label text-label-sm" data-design-text-token="label-sm">6 Active</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Band 5: Culture, Testimonials & FAQ -->
+    <section id="faq" class="bg-pure-white">
+      <div class="max-w-7xl mx-auto px-lg lg:px-xl py-2xl lg:py-3xl grid grid-cols-1 lg:grid-cols-12 gap-2xl">
+        <div class="lg:col-span-5 flex flex-col gap-lg">
+          <span class="inline-block self-start px-sm py-xs bg-matcha-green text-ink-black rounded-sm font-label text-label-sm uppercase" data-design-text-token="label-sm">LEARNER STORIES · 体験談</span>
+          <h2 class="font-headline text-headline-lg text-ink-black" data-design-text-token="headline-lg">
+            Built for serious, joyful mastery.
+          </h2>
+          <figure class="border border-ink-black rounded-md overflow-hidden">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDCvzufB5zUcR9ukxqzcAAbJCidSI11VBTXuZCnMfJyhIZ3AXCaeWrTPRXJnLl49KXAr60H32L_NiU57D8zB80wqxJFzKbqi0syVuGV52Sh0kjQwI03j8Thdk0_Smini8a75I4i2wU0ZBSB51A410VeP9KqMUBoBZC6Bez8ayQn32VwmiYsmkkAE2OVmzOTF55kPIx_pBqIX948oZqwjXozttzMeD_ywVWUcXhLIueKE0VaL4dNZndRRMJPw-8A" alt="Japanese editorial magazine and matcha tea on a Kyoto cafe table" class="w-full h-[240px] object-cover" data-stitch-original-src="7899fc30e9133247===../../images/matcha_reading_cafe.jpg">
+          </figure>
+          <blockquote class="p-lg bg-washi-white border-l-4 border-light-primary rounded-r-md">
+            <p class="font-body text-body-md text-ink-black mb-sm" data-design-text-token="body-md">
+              “The Kanji stroke studio and evening N4 voice rooms took me from textbook hesitation to ordering confidently in Kyoto.”
+            </p>
+            <footer class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">
+              — Clara Lindqvist, Passed JLPT N4 in 5 months
+            </footer>
+          </blockquote>
+        </div>
+
+        <div class="lg:col-span-7 flex flex-col gap-md">
+          <span class="font-label text-label-sm uppercase text-light-primary" data-design-text-token="label-sm">FREQUENTLY ASKED · よくある質問</span>
+          <h3 class="font-headline text-headline-md text-ink-black mb-sm" data-design-text-token="headline-md">Questions before you begin</h3>
+
+          <details class="bg-washi-white border border-ink-black rounded-md p-lg" open>
+            <summary class="font-title text-title-md text-ink-black cursor-pointer">Do I need to know Hiragana before starting?</summary>
+            <p class="font-body text-body-md text-light-on-surface-variant mt-sm" data-design-text-token="body-md">
+              No. Our Kana Studio teaches Hiragana and Katakana from scratch with stroke-order animations, handwriting practice, and an interactive Japanese IME typing guide.
+            </p>
+          </details>
+
+          <details class="bg-washi-white border border-ink-black rounded-md p-lg">
+            <summary class="font-title text-title-md text-ink-black cursor-pointer">Are Nihongo Journey certificates official JLPT credentials?</summary>
+            <p class="font-body text-body-md text-light-on-surface-variant mt-sm" data-design-text-token="body-md">
+              Platform Completion Certificates verify your coursework and mock exam readiness on Nihongo Journey; official JLPT certification is administered separately by JEES / Japan Foundation.
+            </p>
+          </details>
+
+          <details class="bg-washi-white border border-ink-black rounded-md p-lg">
+            <summary class="font-title text-title-md text-ink-black cursor-pointer">Can I take a placement check if I already know some Japanese?</summary>
+            <p class="font-body text-body-md text-light-on-surface-variant mt-sm" data-design-text-token="body-md">
+              Yes. During onboarding you can either choose your JLPT track directly or take a 5-minute placement assessment to start at the right level.
+            </p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Public Footer (Deep Indigo) -->
+  <footer class="bg-deep-indigo text-pure-white border-t border-ink-black">
+    <div class="max-w-7xl mx-auto px-lg lg:px-xl py-2xl grid grid-cols-1 md:grid-cols-4 gap-xl">
+      <div class="md:col-span-2 flex flex-col gap-sm">
+        <div class="flex items-center gap-sm">
+          <span class="w-6 h-6 bg-japanese-vermilion text-pure-white rounded-xs flex items-center justify-center font-headline text-label-sm" aria-hidden="true">日</span>
+          <span class="font-headline text-title-md text-pure-white" data-design-text-token="title-md">NIHONGO JOURNEY</span>
+        </div>
+        <p class="font-body text-body-sm text-washi-white max-w-sm" data-design-text-token="body-sm">
+          Your journey to understanding Japanese. Crafted with contemporary Japanese editorial clarity.
+        </p>
+      </div>
+      <div class="flex flex-col gap-xs">
+        <span class="font-label text-label-sm text-golden-sand uppercase mb-xs" data-design-text-token="label-sm">Platform</span>
+        <a href="../learning-paths/LearningPaths.html" class="font-body text-body-sm text-washi-white hover:text-golden-sand">Learning Paths (N5–N1)</a>
+        <a href="../auth-onboarding/AuthOnboarding.html" class="font-body text-body-sm text-washi-white hover:text-golden-sand">Sign In / Register</a>
+        <a href="../app-dashboard/AppDashboard.html" class="font-body text-body-sm text-washi-white hover:text-golden-sand">Workspace Preview</a>
+      </div>
+      <div class="flex flex-col gap-xs">
+        <span class="font-label text-label-sm text-sakura-pink uppercase mb-xs" data-design-text-token="label-sm">Administration</span>
+        <a href="../admin-console/AdminConsole.html" class="font-body text-body-sm text-washi-white hover:text-golden-sand">Admin &amp; Curriculum Console</a>
+        <a href="#faq" class="font-body text-body-sm text-washi-white hover:text-golden-sand">FAQ &amp; Certificates</a>
+      </div>
+    </div>
+  </footer>
+
+
+
+</body></html>

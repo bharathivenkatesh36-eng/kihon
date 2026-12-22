@@ -1,0 +1,162 @@
+@import "tailwindcss";
+
+@theme {
+  --color-japanese-vermilion: #E54836;
+  --color-deep-indigo: #252B55;
+  --color-sakura-pink: #F3A8B8;
+  --color-matcha-green: #83A77C;
+  --color-golden-sand: #E9BD69;
+  --color-washi-white: #FFF8ED;
+  --color-ink-black: #24232B;
+  --color-sky-blue: #80B9D6;
+  --color-pure-white: #FFFFFF;
+  --color-hairline: #E4D8C5;
+  --color-light-primary: #C83424;
+  --color-light-on-primary: #FFFFFF;
+  --color-light-primary-container: #FFE6E2;
+  --color-light-on-primary-container: #5C1008;
+  --color-light-secondary: #252B55;
+  --color-light-on-secondary: #FFFFFF;
+  --color-light-secondary-container: #E2E5F5;
+  --color-light-on-secondary-container: #161A38;
+  --color-light-surface: #FFF8ED;
+  --color-light-surface-bright: #FFFFFF;
+  --color-light-surface-container: #F5EAD8;
+  --color-light-surface-container-low: #FFFDF9;
+  --color-light-on-surface: #24232B;
+  --color-light-on-surface-variant: #52505C;
+  --color-light-outline: #73707E;
+  --color-light-outline-variant: #E4D8C5;
+  --color-light-error: #BA1A1A;
+  --color-light-on-error: #FFFFFF;
+  --color-light-error-container: #FFDAD6;
+  --color-light-on-error-container: #410002;
+  --color-light-warning: #9A5B13;
+  --color-light-on-warning: #FFFFFF;
+  --color-light-success: #2D5A36;
+  --color-light-on-success: #FFFFFF;
+
+  --font-display: "Noto Serif JP", "Hiragino Mincho ProN", serif;
+  --font-headline: "Noto Serif JP", "Hiragino Mincho ProN", serif;
+  --font-title: "Inter", "Noto Sans JP", sans-serif;
+  --font-body: "Inter", "Noto Sans JP", sans-serif;
+  --font-label: "Inter", "Noto Sans JP", sans-serif;
+
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+  --spacing-xl: 32px;
+  --spacing-2xl: 48px;
+  --spacing-3xl: 64px;
+  --spacing-section: 80px;
+
+  --radius-none: 0px;
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-full: 9999px;
+
+  --text-display-lg: 3.5rem;
+  --text-display-lg--line-height: 4rem;
+  --text-display-lg--letter-spacing: -0.0375rem;
+  --text-display-lg--font-weight: 700;
+
+  --text-display-lg-mobile: 2.125rem;
+  --text-display-lg-mobile--line-height: 2.625rem;
+  --text-display-lg-mobile--letter-spacing: -0.01875rem;
+  --text-display-lg-mobile--font-weight: 700;
+
+  --text-display-md: 2.5rem;
+  --text-display-md--line-height: 3rem;
+  --text-display-md--letter-spacing: -0.025rem;
+  --text-display-md--font-weight: 600;
+
+  --text-display-md-mobile: 1.75rem;
+  --text-display-md-mobile--line-height: 2.25rem;
+  --text-display-md-mobile--letter-spacing: -0.0125rem;
+  --text-display-md-mobile--font-weight: 600;
+
+  --text-headline-lg: 2rem;
+  --text-headline-lg--line-height: 2.5rem;
+  --text-headline-lg--letter-spacing: -0.015rem;
+  --text-headline-lg--font-weight: 600;
+
+  --text-headline-md: 1.5rem;
+  --text-headline-md--line-height: 2rem;
+  --text-headline-md--letter-spacing: -0.01rem;
+  --text-headline-md--font-weight: 600;
+
+  --text-headline-sm: 1.25rem;
+  --text-headline-sm--line-height: 1.75rem;
+  --text-headline-sm--font-weight: 500;
+
+  --text-title-lg: 1.125rem;
+  --text-title-lg--line-height: 1.625rem;
+  --text-title-lg--font-weight: 600;
+
+  --text-title-md: 1rem;
+  --text-title-md--line-height: 1.5rem;
+  --text-title-md--font-weight: 600;
+
+  --text-body-lg: 1rem;
+  --text-body-lg--line-height: 1.625rem;
+
+  --text-body-md: 0.875rem;
+  --text-body-md--line-height: 1.375rem;
+
+  --text-body-sm: 0.75rem;
+  --text-body-sm--line-height: 1.125rem;
+
+  --text-label-lg: 0.875rem;
+  --text-label-lg--line-height: 1.25rem;
+  --text-label-lg--font-weight: 500;
+
+  --text-label-md: 0.75rem;
+  --text-label-md--line-height: 1rem;
+  --text-label-md--letter-spacing: 0.02em;
+  --text-label-md--font-weight: 500;
+
+  --text-label-sm: 0.75rem;
+  --text-label-sm--line-height: 0.875rem;
+  --text-label-sm--letter-spacing: 0.025em;
+  --text-label-sm--font-weight: 500;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-washi-white);
+    color: var(--color-ink-black);
+    font-family: var(--font-body);
+  }
+
+  button,
+  [role="button"] {
+    cursor: pointer;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid var(--color-japanese-vermilion);
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

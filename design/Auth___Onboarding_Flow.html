@@ -1,0 +1,280 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In &amp; Onboarding — Nihongo Journey</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="ad6f326ee7dc14de===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'japanese-vermilion': '#E54836',
+        'deep-indigo': '#252B55',
+        'sakura-pink': '#F3A8B8',
+        'matcha-green': '#83A77C',
+        'golden-sand': '#E9BD69',
+        'washi-white': '#FFF8ED',
+        'ink-black': '#24232B',
+        'sky-blue': '#80B9D6',
+        'pure-white': '#FFFFFF',
+        'hairline': '#E4D8C5',
+        'light-primary': '#C83424',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#FFE6E2',
+        'light-on-primary-container': '#5C1008',
+        'light-secondary': '#252B55',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E2E5F5',
+        'light-on-secondary-container': '#161A38',
+        'light-surface': '#FFF8ED',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container': '#F5EAD8',
+        'light-surface-container-low': '#FFFDF9',
+        'light-on-surface': '#24232B',
+        'light-on-surface-variant': '#52505C',
+        'light-outline': '#73707E',
+        'light-outline-variant': '#E4D8C5',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#410002',
+        'light-warning': '#9A5B13',
+        'light-on-warning': '#FFFFFF',
+        'light-success': '#2D5A36',
+        'light-on-success': '#FFFFFF',
+      },
+      borderRadius: {
+        'none': '0px',
+        'xs': '2px',
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+        'section': '80px',
+      },
+      fontFamily: {
+        'display': ['"Noto Serif JP"', 'sans-serif'],
+        'headline': ['"Noto Serif JP"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '64px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'display-lg-mobile': ['34px', { lineHeight: '42px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'display-md': ['40px', { lineHeight: '48px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'display-md-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '500' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-washi-white text-ink-black font-body antialiased min-h-screen grid grid-cols-1 lg:grid-cols-12">
+
+  <!-- Left Atmospheric Editorial Panel -->
+  <aside class="lg:col-span-5 bg-deep-indigo text-pure-white p-xl lg:p-2xl flex flex-col justify-between gap-xl border-b lg:border-b-0 lg:border-r border-ink-black">
+    <div class="flex items-center justify-between">
+      <a href="../public-home/PublicHome.html" class="flex items-center gap-sm">
+        <span class="w-7 h-7 bg-japanese-vermilion text-pure-white rounded-xs flex items-center justify-center font-headline text-label-md" aria-hidden="true">日</span>
+        <span class="font-headline text-title-md text-pure-white" data-design-text-token="title-md">NIHONGO JOURNEY</span>
+      </a>
+      <a href="../public-home/PublicHome.html" class="font-label text-label-sm text-golden-sand hover:underline">Back to Home</a>
+    </div>
+
+    <div class="flex flex-col gap-lg">
+      <span class="inline-block self-start px-sm py-xs bg-sakura-pink text-ink-black rounded-sm font-label text-label-sm uppercase" data-design-text-token="label-sm">ようこそ · WELCOME</span>
+      <h1 class="font-headline text-display-md-mobile md:text-display-md text-pure-white" data-design-text-token="display-md">
+        Shape your daily Japanese study ritual.
+      </h1>
+      <p class="font-body text-body-md text-washi-white" data-design-text-token="body-md">
+        Pick your JLPT goal, take an optional 5-minute placement check, and enter a workspace built for calm, colorful focus.
+      </p>
+      <figure class="border border-golden-sand rounded-md overflow-hidden">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrDgaR4qTKz7Y5_PCcZ0JQiC1cJiHE8m4RV4MP42NZKGv9_8Kl9qW1E_YZOgcMcY4F5xEVddIJgzqQxFQUhDTzDj5GkthLPeyOKKOf10ypsg_ZVLJnQnfw-d5t3js3up2b6dNKtgOJheitxVLsYdboTP28vn0s6rSueJcfhB7FXG5YzaJefpy7Cxa47TO38IfdbEmD1eqDo_v5DIWDhtqModUDSsYPPx4G7FWNtpjtdPMgCjwVcYtq5BvMWGEA" alt="Traditional Kyoto wooden study room overlooking a moss garden" class="w-full h-[220px] object-cover" data-stitch-original-src="1ca89d2e02b03041===../../images/kyoto_garden_study.jpg">
+      </figure>
+    </div>
+
+    <p class="font-body text-body-sm text-washi-white">
+      Demo preview mode: account &amp; placement selections personalize your local workspace preview.
+    </p>
+  </aside>
+
+  <!-- Right Interactive Auth & Onboarding Flow -->
+  <main class="lg:col-span-7 p-lg lg:p-3xl flex items-center justify-center">
+    <div class="w-full max-w-xl bg-pure-white border border-ink-black rounded-lg p-xl flex flex-col gap-xl">
+
+      <!-- Mode Switcher: Sign In / Create Account / Placement Check -->
+      <div role="tablist" aria-label="Authentication mode" class="flex flex-wrap gap-sm border-b border-light-outline-variant pb-md">
+        <button role="tab" type="button" id="tab-register" aria-selected="true" class="auth-tab px-md py-sm rounded-sm bg-deep-indigo text-pure-white font-label text-label-md">Create Account &amp; Setup</button>
+        <button role="tab" type="button" id="tab-signin" aria-selected="false" class="auth-tab px-md py-sm rounded-sm bg-washi-white text-ink-black border border-ink-black font-label text-label-md">Sign In</button>
+        <button role="tab" type="button" id="tab-placement" aria-selected="false" class="auth-tab px-md py-sm rounded-sm bg-golden-sand text-ink-black font-label text-label-md">Placement Check</button>
+      </div>
+
+      <!-- Panel 1: Register & Onboarding Preferences -->
+      <form id="panel-register" class="flex flex-col gap-lg">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-md">
+          <label class="flex flex-col gap-xs">
+            <span class="font-label text-label-md text-ink-black" data-design-text-token="label-md">Learner Name</span>
+            <input type="text" value="Aoi Sato (佐藤 葵)" class="w-full px-md py-sm min-h-[40px] bg-pure-white border border-ink-black rounded-sm font-body text-body-md">
+          </label>
+          <label class="flex flex-col gap-xs">
+            <span class="font-label text-label-md text-ink-black" data-design-text-token="label-md">Email Address</span>
+            <input type="email" value="aoi.sato@example.com" class="w-full px-md py-sm min-h-[40px] bg-pure-white border border-ink-black rounded-sm font-body text-body-md">
+          </label>
+        </div>
+
+        <div class="flex flex-col gap-sm">
+          <span class="font-label text-label-md text-ink-black" data-design-text-token="label-md">Select Target JLPT Level</span>
+          <div class="grid grid-cols-5 gap-sm">
+            <button type="button" class="lvl-pick px-sm py-sm rounded-sm border border-ink-black bg-washi-white font-label text-label-md">N5</button>
+            <button type="button" class="lvl-pick px-sm py-sm rounded-sm border border-ink-black bg-sky-blue text-ink-black font-label text-label-md">N4</button>
+            <button type="button" class="lvl-pick px-sm py-sm rounded-sm border border-ink-black bg-washi-white font-label text-label-md">N3</button>
+            <button type="button" class="lvl-pick px-sm py-sm rounded-sm border border-ink-black bg-washi-white font-label text-label-md">N2</button>
+            <button type="button" class="lvl-pick px-sm py-sm rounded-sm border border-ink-black bg-washi-white font-label text-label-md">N1</button>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-sm">
+          <span class="font-label text-label-md text-ink-black" data-design-text-token="label-md">Daily Study Pace</span>
+          <div class="grid grid-cols-3 gap-sm">
+            <button type="button" class="pace-pick p-sm rounded-sm border border-ink-black bg-washi-white font-body text-body-sm">15 min · Light</button>
+            <button type="button" class="pace-pick p-sm rounded-sm border border-ink-black bg-matcha-green text-ink-black font-body text-body-sm">30 min · Steady</button>
+            <button type="button" class="pace-pick p-sm rounded-sm border border-ink-black bg-washi-white font-body text-body-sm">60 min · Intensive</button>
+          </div>
+        </div>
+
+        <div class="pt-sm flex flex-wrap items-center justify-between gap-md">
+          <a href="../app-dashboard/AppDashboard.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-sm px-lg py-sm min-h-[44px] bg-light-primary text-light-on-primary rounded-sm font-label text-label-lg hover:opacity-90">
+            <span data-design-text-token="label-lg">Enter Learning Workspace</span>
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+          </a>
+          <a href="../learning-paths/LearningPaths.html" class="font-label text-label-md text-deep-indigo hover:underline">Compare N5–N1 first</a>
+        </div>
+      </form>
+
+      <!-- Panel 2: Sign In -->
+      <form id="panel-signin" class="flex flex-col gap-lg" hidden>
+        <label class="flex flex-col gap-xs">
+          <span class="font-label text-label-md text-ink-black">Email Address</span>
+          <input type="email" value="aoi.sato@example.com" class="w-full px-md py-sm min-h-[40px] bg-pure-white border border-ink-black rounded-sm font-body text-body-md">
+        </label>
+        <label class="flex flex-col gap-xs">
+          <span class="font-label text-label-md text-ink-black">Password</span>
+          <input type="password" value="••••••••••••" class="w-full px-md py-sm min-h-[40px] bg-pure-white border border-ink-black rounded-sm font-body text-body-md">
+        </label>
+        <a href="../app-dashboard/AppDashboard.html" class="inline-flex items-center justify-center gap-sm px-lg py-sm min-h-[44px] bg-light-primary text-light-on-primary rounded-sm font-label text-label-lg hover:opacity-90">
+          <span>Sign In to Workspace</span>
+        </a>
+      </form>
+
+      <!-- Panel 3: Quick Placement Check -->
+      <div id="panel-placement" class="flex flex-col gap-md" hidden>
+        <span class="inline-block self-start px-sm py-xs bg-sakura-pink text-ink-black rounded-sm font-label text-label-sm">QUICK PLACEMENT · 実力チェック</span>
+        <h2 class="font-headline text-headline-md text-ink-black">Which sentence politely asks someone to wait a moment?</h2>
+        <div class="flex flex-col gap-sm">
+          <button type="button" class="place-opt text-left p-md border border-ink-black rounded-sm bg-washi-white hover:bg-sky-blue/30 font-body text-body-md" data-correct="false">A. ちょっと待て！</button>
+          <button type="button" class="place-opt text-left p-md border border-ink-black rounded-sm bg-washi-white hover:bg-sky-blue/30 font-body text-body-md" data-correct="true">B. 少々お待ちいただけますか。</button>
+          <button type="button" class="place-opt text-left p-md border border-ink-black rounded-sm bg-washi-white hover:bg-sky-blue/30 font-body text-body-md" data-correct="false">C. 待たない方がいい。</button>
+        </div>
+        <p id="placement-result" class="font-body text-body-sm text-deep-indigo hidden">
+          Recommended track: <strong>JLPT N4 Elementary</strong> — you already recognize polite Keigo requests!
+        </p>
+        <a href="../app-dashboard/AppDashboard.html" class="inline-flex items-center justify-center px-lg py-sm min-h-[44px] bg-deep-indigo text-pure-white rounded-sm font-label text-label-lg">
+          Start Recommended Track
+        </a>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      var tabs = [
+        { btn: document.getElementById('tab-register'), panel: document.getElementById('panel-register') },
+        { btn: document.getElementById('tab-signin'), panel: document.getElementById('panel-signin') },
+        { btn: document.getElementById('tab-placement'), panel: document.getElementById('panel-placement') }
+      ];
+      tabs.forEach(function (item) {
+        item.btn.addEventListener('click', function () {
+          tabs.forEach(function (t) {
+            t.btn.setAttribute('aria-selected', 'false');
+            t.panel.hidden = true;
+          });
+          item.btn.setAttribute('aria-selected', 'true');
+          item.panel.hidden = false;
+        });
+      });
+
+      document.querySelectorAll('.lvl-pick').forEach(function (b) {
+        b.addEventListener('click', function () {
+          document.querySelectorAll('.lvl-pick').forEach(function (x) {
+            x.className = 'lvl-pick px-sm py-sm rounded-sm border border-ink-black bg-washi-white font-label text-label-md';
+          });
+          b.className = 'lvl-pick px-sm py-sm rounded-sm border border-ink-black bg-sky-blue text-ink-black font-label text-label-md';
+        });
+      });
+
+      document.querySelectorAll('.pace-pick').forEach(function (b) {
+        b.addEventListener('click', function () {
+          document.querySelectorAll('.pace-pick').forEach(function (x) {
+            x.className = 'pace-pick p-sm rounded-sm border border-ink-black bg-washi-white font-body text-body-sm';
+          });
+          b.className = 'pace-pick p-sm rounded-sm border border-ink-black bg-matcha-green text-ink-black font-body text-body-sm';
+        });
+      });
+
+      document.querySelectorAll('.place-opt').forEach(function (opt) {
+        opt.addEventListener('click', function () {
+          document.getElementById('placement-result').classList.remove('hidden');
+          opt.classList.add('bg-matcha-green');
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

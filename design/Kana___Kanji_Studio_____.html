@@ -1,0 +1,789 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kana &amp; Kanji Studio — 漢字 | Nihongo Journey</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="ad6f326ee7dc14de===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'japanese-vermilion': '#E54836',
+        'deep-indigo': '#252B55',
+        'sakura-pink': '#F3A8B8',
+        'matcha-green': '#83A77C',
+        'golden-sand': '#E9BD69',
+        'washi-white': '#FFF8ED',
+        'ink-black': '#24232B',
+        'sky-blue': '#80B9D6',
+        'pure-white': '#FFFFFF',
+        'hairline': '#E4D8C5',
+        'light-primary': '#C83424',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#FFE6E2',
+        'light-on-primary-container': '#5C1008',
+        'light-secondary': '#252B55',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E2E5F5',
+        'light-on-secondary-container': '#161A38',
+        'light-surface': '#FFF8ED',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container': '#F5EAD8',
+        'light-surface-container-low': '#FFFDF9',
+        'light-on-surface': '#24232B',
+        'light-on-surface-variant': '#52505C',
+        'light-outline': '#73707E',
+        'light-outline-variant': '#E4D8C5',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#410002',
+        'light-warning': '#9A5B13',
+        'light-on-warning': '#FFFFFF',
+        'light-success': '#2D5A36',
+        'light-on-success': '#FFFFFF',
+      },
+      borderRadius: {
+        'none': '0px',
+        'xs': '2px',
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+        'section': '80px',
+      },
+      fontFamily: {
+        'display': ['"Noto Serif JP"', 'sans-serif'],
+        'headline': ['"Noto Serif JP"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '64px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'display-lg-mobile': ['34px', { lineHeight: '42px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'display-md': ['40px', { lineHeight: '48px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'display-md-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '500' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-washi-white text-ink-black font-body antialiased min-h-screen flex">
+
+  <!-- Persistent Left Sidebar (V2 Deep Indigo Authenticated Shell) -->
+  <aside aria-label="Workspace Navigation" class="w-[240px] min-h-screen hidden lg:flex flex-col justify-between bg-deep-indigo text-pure-white border-r border-ink-black shrink-0">
+    <div class="flex flex-col gap-lg p-lg">
+      <a href="../app-dashboard/AppDashboard.html" class="flex items-center gap-sm">
+        <span class="w-7 h-7 bg-japanese-vermilion text-pure-white rounded-xs flex items-center justify-center font-headline text-label-md" aria-hidden="true">日</span>
+        <span class="font-headline text-title-md text-pure-white tracking-tight" data-design-text-token="title-md">NIHONGO</span>
+        <span class="px-xs py-xs bg-golden-sand text-ink-black rounded-xs font-label text-label-sm">N4</span>
+      </a>
+
+      <nav class="flex flex-col gap-lg">
+        <div class="flex flex-col gap-xs">
+          <span class="font-label text-label-sm text-golden-sand uppercase px-sm" data-design-text-token="label-sm">LEARN · 学習</span>
+          <a href="../app-dashboard/AppDashboard.html" class="flex items-center gap-sm px-sm py-sm rounded-sm text-washi-white hover:bg-ink-black font-label text-label-md">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">dashboard</span>
+            <span>Dashboard</span>
+          </a>
+          <a href="../learning-paths/LearningPaths.html" class="flex items-center gap-sm px-sm py-sm rounded-sm text-washi-white hover:bg-ink-black font-label text-label-md">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">route</span>
+            <span>Learning Paths</span>
+          </a>
+          <a href="../kanji-studio/KanjiStudio.html" aria-current="page" class="flex items-center gap-sm px-sm py-sm rounded-sm bg-light-primary text-pure-white font-label text-label-md">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">brush</span>
+            <span>Kana &amp; Kanji</span>
+          </a>
+          <a href="../vocab-grammar-reading/VocabGrammarReading.html" class="flex items-center gap-sm px-sm py-sm rounded-sm text-washi-white hover:bg-ink-black font-label text-label-md">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu_book</span>
+            <span>Vocab, Grammar &amp; Lab</span>
+          </a>
+        </div>
+
+        <div class="flex flex-col gap-xs">
+          <span class="font-label text-label-sm text-sky-blue uppercase px-sm" data-design-text-token="label-sm">PRACTICE · 練習</span>
+          <a href="../quiz-jlpt-revision/QuizJLPTRevision.html" class="flex items-center gap-sm px-sm py-sm rounded-sm text-washi-white hover:bg-ink-black font-label text-label-md">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">quiz</span>
+            <span>Quiz, Revision &amp; JLPT</span>
+          </a>
+        </div>
+
+        <div class="flex flex-col gap-xs">
+          <span class="font-label text-label-sm text-sakura-pink uppercase px-sm" data-design-text-token="label-sm">COMMUNITY · コミュニティ</span>
+          <a href="../community-hub/CommunityHub.html" class="flex items-center gap-sm px-sm py-sm rounded-sm text-washi-white hover:bg-ink-black font-label text-label-md">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">forum</span>
+            <span>Voice Rooms &amp; Partners</span>
+          </a>
+        </div>
+
+        <div class="flex flex-col gap-xs">
+          <span class="font-label text-label-sm text-matcha-green uppercase px-sm" data-design-text-token="label-sm">PERSONAL · 個人</span>
+          <a href="../ai-sensei/AISensei.html" class="flex items-center gap-sm px-sm py-sm rounded-sm text-washi-white hover:bg-ink-black font-label text-label-md">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">smart_toy</span>
+            <span>AI Sensei · 先生</span>
+          </a>
+          <a href="../profile-progress-settings/ProfileProgressSettings.html" class="flex items-center gap-sm px-sm py-sm rounded-sm text-washi-white hover:bg-ink-black font-label text-label-md">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">person</span>
+            <span>Progress &amp; Settings</span>
+          </a>
+        </div>
+      </nav>
+    </div>
+
+    <div class="p-lg border-t border-sky-blue/20 flex flex-col gap-xs">
+      <a href="../admin-console/AdminConsole.html" class="flex items-center gap-sm px-sm py-xs rounded-sm text-washi-white hover:text-golden-sand font-label text-label-sm">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">admin_panel_settings</span>
+        <span>Admin Console</span>
+      </a>
+      <a href="../public-home/PublicHome.html" class="flex items-center gap-sm px-sm py-xs rounded-sm text-washi-white hover:text-golden-sand font-label text-label-sm">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">public</span>
+        <span>Public Website</span>
+      </a>
+    </div>
+  </aside>
+
+  <div class="flex-1 flex flex-col min-w-0 pb-24 lg:pb-0">
+    <!-- Top Bar -->
+    <header class="h-[64px] bg-pure-white border-b border-ink-black px-lg flex items-center justify-between gap-md sticky top-0 z-20">
+      <div class="relative flex items-center w-full max-w-md">
+        <span class="material-symbols-outlined text-title-md text-light-on-surface-variant absolute left-md pointer-events-none" aria-hidden="true">search</span>
+        <input type="search" placeholder="Search Kanji, 単語, romaji, or grammar..." class="w-full pl-2xl pr-md py-xs min-h-[36px] bg-washi-white text-ink-black border border-ink-black rounded-sm font-body text-body-sm placeholder:text-light-on-surface-variant">
+      </div>
+
+      <div class="flex items-center gap-md shrink-0">
+        <span class="hidden sm:inline-flex items-center gap-xs px-sm py-xs bg-golden-sand text-ink-black rounded-full font-label text-label-sm tabular-nums">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">local_fire_department</span>
+          <span>14 Days</span>
+        </span>
+        <a href="../profile-progress-settings/ProfileProgressSettings.html" class="relative p-xs text-ink-black hover:text-light-primary" aria-label="Notifications">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">notifications</span>
+          <span class="absolute top-0 right-0 min-w-4 h-4 px-xs bg-light-primary text-pure-white rounded-full font-label text-label-sm flex items-center justify-center tabular-nums">3</span>
+        </a>
+        <a href="../profile-progress-settings/ProfileProgressSettings.html" class="flex items-center gap-sm">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrC3B6B2ebA740928yBZ9aoTgWZd3_tN5joZrqhTimeKN6Kg3qiFFfgNMrYb1s_rjy_G6l0I8BimhI7IpTLgIBxtQhZd3_HAlFHlPFms56anhyGAFIZpUPlLXho6W3I0q-Z9URxafDHJuL4KQiPNd9inLLi_1VlXlczheB9I3M2sTz1XpOlJxoRgGx1SOb8BU-MM9Z7805-5nG-mUmiuI4Sm0xskDB4lMKt9Y3aWEvnp-FeXCcCNzWw" alt="Aoi Sato" class="w-8 h-8 rounded-full object-cover border border-ink-black" data-stitch-original-src="d45de8571dd91516===../../images/avatar_haruka.jpg">
+          <div class="hidden md:block">
+            <p class="font-label text-label-md text-ink-black leading-none">Aoi Sato</p>
+            <p class="font-body text-body-sm text-light-on-surface-variant">JLPT N4 Track</p>
+          </div>
+        </a>
+      </div>
+    </header>
+
+    <main class="max-w-6xl w-full mx-auto p-lg pb-24 lg:p-xl lg:pb-xl flex flex-col gap-xl">
+      <!-- Studio Mode Tabs -->
+      <div class="flex flex-wrap items-center justify-between gap-md">
+        <div>
+          <span class="inline-block px-sm py-xs bg-sakura-pink text-ink-black rounded-sm font-label text-label-sm uppercase mb-xs">CHARACTER STUDIO · 文字と漢字</span>
+          <h1 class="font-headline text-headline-lg text-ink-black" data-design-text-token="headline-lg">Kana, Kanji &amp; Handwriting Studio</h1>
+        </div>
+        <div role="tablist" aria-label="Studio Mode" class="flex flex-wrap gap-sm">
+          <button type="button" role="tab" aria-selected="true" data-mode="kanji" class="studio-tab px-md py-sm rounded-sm bg-deep-indigo text-pure-white font-label text-label-md">Kanji Explorer</button>
+          <button type="button" role="tab" aria-selected="false" data-mode="kana" class="studio-tab px-md py-sm rounded-sm bg-pure-white text-ink-black border border-ink-black font-label text-label-md">Hiragana &amp; Katakana</button>
+          <button type="button" role="tab" aria-selected="false" data-mode="ime" class="studio-tab px-md py-sm rounded-sm bg-pure-white text-ink-black border border-ink-black font-label text-label-md">Japanese IME Guide</button>
+        </div>
+      </div>
+
+      <!-- Offline Study Pack Status Banner -->
+      <div id="offline-banner" class="hidden bg-matcha-green/30 border border-ink-black rounded-md px-md py-sm flex flex-wrap items-center justify-between gap-sm">
+        <div class="flex items-center gap-sm">
+          <span class="material-symbols-outlined text-ink-black" aria-hidden="true">check_circle</span>
+          <p class="font-body text-body-sm text-ink-black">
+            <strong>Saved to Offline Study Pack.</strong> To export a local copy of this screen or code, use <strong>Download (Shift+D)</strong> or <strong>Export (Cmd/Ctrl+Shift+E)</strong> in the canvas toolbar.
+          </p>
+        </div>
+        <button type="button" id="dismiss-offline-banner" class="font-label text-label-sm text-ink-black underline">Dismiss</button>
+      </div>
+
+      <!-- Mode 1: Kanji Explorer, Drawing Pad & Kanji Reference Chart -->
+      <section id="panel-kanji" class="grid grid-cols-1 lg:grid-cols-12 gap-xl">
+        <!-- Giant Character Display + Readings -->
+        <div class="lg:col-span-7 bg-pure-white border border-ink-black rounded-lg p-xl flex flex-col gap-lg">
+          <div class="flex flex-wrap items-center justify-between gap-md pb-md border-b border-light-outline-variant">
+            <div class="flex flex-wrap items-center gap-sm">
+              <button type="button" class="kanji-pick px-md py-xs bg-deep-indigo text-pure-white rounded-sm font-headline text-title-lg" data-ch="旅" data-on="リョ" data-kun="たび" data-mean="Journey, Travel" data-strokes="10" data-level="JLPT N4" data-rad="方 (direction) · 旅行 (travel), 旅館 (ryokan)">旅</button>
+              <button type="button" class="kanji-pick px-md py-xs bg-washi-white border border-ink-black rounded-sm font-headline text-title-lg" data-ch="駅" data-on="エキ" data-kun="—" data-mean="Train Station" data-strokes="14" data-level="JLPT N4" data-rad="馬 (horse) · 駅前 (station front), 東京駅 (Tokyo Station)">駅</button>
+              <button type="button" class="kanji-pick px-md py-xs bg-washi-white border border-ink-black rounded-sm font-headline text-title-lg" data-ch="桜" data-on="オウ" data-kun="さくら" data-mean="Cherry Blossom" data-strokes="10" data-level="JLPT N3" data-rad="木 (tree) · 桜餅 (sakuramochi), 花見 (flower viewing)">桜</button>
+              <button type="button" class="kanji-pick px-md py-xs bg-washi-white border border-ink-black rounded-sm font-headline text-title-lg" data-ch="音" data-on="オン・イン" data-kun="おと・ね" data-mean="Sound, Music" data-strokes="9" data-level="JLPT N4" data-rad="音 (sound) · 音楽 (music), 発音 (pronunciation)">音</button>
+            </div>
+            <span id="k-strokes" class="px-sm py-xs bg-golden-sand text-ink-black rounded-sm font-label text-label-sm tabular-nums">10 Strokes · JLPT N4</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-lg items-center">
+            <div class="md:col-span-5 min-w-0 bg-deep-indigo text-pure-white rounded-lg p-xl flex flex-col items-center justify-center aspect-square border border-ink-black">
+              <span id="k-char" class="font-headline text-[112px] leading-none text-golden-sand">旅</span>
+              <span id="k-mean" class="font-title text-title-md text-pure-white mt-md text-center">Journey, Travel</span>
+              <button type="button" id="speak-kanji-btn" class="mt-md inline-flex items-center gap-xs px-md py-xs bg-golden-sand text-ink-black rounded-sm font-label text-label-sm">
+                <span class="material-symbols-outlined text-title-sm" aria-hidden="true">volume_up</span>
+                <span id="speak-kanji-label">Listen (ja-JP)</span>
+              </button>
+            </div>
+
+            <div class="md:col-span-7 flex flex-col gap-md">
+              <div class="p-md bg-washi-white border border-ink-black rounded-sm">
+                <p class="font-label text-label-sm text-light-on-surface-variant">Onyomi (音読み)</p>
+                <p id="k-on" class="font-headline text-headline-sm text-ink-black">リョ</p>
+              </div>
+              <div class="p-md bg-washi-white border border-ink-black rounded-sm">
+                <p class="font-label text-label-sm text-light-on-surface-variant">Kunyomi (訓読み)</p>
+                <p id="k-kun" class="font-headline text-headline-sm text-ink-black">たび</p>
+              </div>
+              <div class="p-md bg-sakura-pink/40 border border-ink-black rounded-sm">
+                <p class="font-label text-label-sm text-ink-black">Radical &amp; Compounds</p>
+                <p id="k-rad" class="font-body text-body-md text-ink-black">Radical: 方 (direction) · 旅行 (travel), 旅館 (ryokan)</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Handwriting & Stroke Practice Pad -->
+        <div class="lg:col-span-5 bg-sky-blue/30 border border-ink-black rounded-lg p-xl flex flex-col justify-between gap-md">
+          <div>
+            <div class="flex items-center justify-between mb-xs gap-sm">
+              <h2 class="font-headline text-headline-md text-ink-black">Handwriting Studio · 手書き</h2>
+              <button type="button" id="toggle-guide-btn" aria-pressed="true" class="px-sm py-xs bg-deep-indigo text-pure-white rounded-sm font-label text-label-sm">Tracing Guide: On</button>
+            </div>
+            <p class="font-body text-body-sm text-ink-black mb-md">
+              Draw inside the four-quadrant grid following top-to-bottom, left-to-right stroke order.
+            </p>
+            <div class="relative bg-pure-white border-2 border-ink-black rounded-md overflow-hidden aspect-square max-w-[300px] mx-auto">
+              <span id="canvas-ghost-char" aria-hidden="true" class="pointer-events-none select-none absolute inset-0 flex items-center justify-center font-headline text-[210px] leading-none text-ink-black/10">旅</span>
+              <canvas id="kanji-canvas" width="300" height="300" class="relative z-10 w-full h-full cursor-crosshair block"></canvas>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between gap-sm pt-sm">
+            <button type="button" id="clear-canvas" class="px-md py-sm bg-pure-white border border-ink-black rounded-sm font-label text-label-md">Clear Grid</button>
+            <button type="button" id="check-stroke" class="px-md py-sm bg-light-primary text-light-on-primary rounded-sm font-label text-label-md">Check Stroke Order</button>
+          </div>
+          <p id="stroke-feedback" class="font-body text-body-sm text-deep-indigo hidden">
+            Stroke balance looks good! (Simulated demo feedback — keep strokes crisp from top-left.)
+          </p>
+        </div>
+
+        <!-- Full Kanji Reference Chart (JLPT N5 & N4 Core) -->
+        <div class="lg:col-span-12 bg-pure-white border border-ink-black rounded-lg p-xl flex flex-col gap-lg">
+          <div class="flex flex-wrap items-center justify-between gap-md pb-md border-b border-light-outline-variant">
+            <div>
+              <span class="inline-block px-sm py-xs bg-golden-sand text-ink-black rounded-sm font-label text-label-sm uppercase mb-xs">KANJI REFERENCE CHART · 漢字一覧表</span>
+              <h2 class="font-headline text-headline-md text-ink-black">Essential JLPT N5 &amp; N4 Kanji Chart</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant">Click any Kanji card to inspect its readings, radical, and practice strokes above.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-sm">
+              <div class="flex items-center gap-xs" role="group" aria-label="Filter Kanji by JLPT level">
+                <button type="button" data-kanji-filter="all" class="kanji-filter px-md py-xs rounded-sm bg-deep-indigo text-pure-white font-label text-label-sm">All (24)</button>
+                <button type="button" data-kanji-filter="N5" class="kanji-filter px-md py-xs rounded-sm bg-washi-white border border-ink-black text-ink-black font-label text-label-sm">JLPT N5</button>
+                <button type="button" data-kanji-filter="N4" class="kanji-filter px-md py-xs rounded-sm bg-washi-white border border-ink-black text-ink-black font-label text-label-sm">JLPT N4</button>
+              </div>
+              <button type="button" class="save-offline-btn inline-flex items-center gap-xs px-md py-xs bg-light-primary text-light-on-primary rounded-sm font-label text-label-sm">
+                <span class="material-symbols-outlined text-title-sm" aria-hidden="true">download</span>
+                <span>Save Chart Offline</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="kanji-chart-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-sm">
+            <!-- Populated cleanly via JS -->
+          </div>
+        </div>
+      </section>
+
+      <!-- Mode 2: Complete Hiragana & Katakana Reference Charts -->
+      <section id="panel-kana" class="bg-pure-white border border-ink-black rounded-lg p-xl flex flex-col gap-lg" hidden>
+        <div class="flex flex-wrap items-center justify-between gap-md pb-md border-b border-light-outline-variant">
+          <div>
+            <span class="inline-block px-sm py-xs bg-matcha-green text-ink-black rounded-sm font-label text-label-sm uppercase mb-xs">COMPLETE KANA CHARTS · 五十音図</span>
+            <h2 class="font-headline text-headline-md text-ink-black">Hiragana &amp; Katakana Reference Charts</h2>
+          </div>
+          <div class="flex flex-wrap items-center gap-sm">
+            <div class="flex items-center gap-xs" role="group" aria-label="Kana script display mode">
+              <button type="button" data-kana-view="both" class="kana-view-btn px-md py-xs rounded-sm bg-deep-indigo text-pure-white font-label text-label-sm">Both (あ / ア)</button>
+              <button type="button" data-kana-view="hiragana" class="kana-view-btn px-md py-xs rounded-sm bg-washi-white border border-ink-black text-ink-black font-label text-label-sm">Hiragana</button>
+              <button type="button" data-kana-view="katakana" class="kana-view-btn px-md py-xs rounded-sm bg-washi-white border border-ink-black text-ink-black font-label text-label-sm">Katakana</button>
+            </div>
+            <button type="button" class="save-offline-btn inline-flex items-center gap-xs px-md py-xs bg-light-primary text-light-on-primary rounded-sm font-label text-label-sm">
+              <span class="material-symbols-outlined text-title-sm" aria-hidden="true">download</span>
+              <span>Save Charts Offline</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Live Character Preview Strip -->
+        <div class="bg-deep-indigo text-pure-white border border-ink-black rounded-md p-md flex flex-wrap items-center justify-between gap-md">
+          <div class="flex items-center gap-md">
+            <div class="w-16 h-16 bg-golden-sand text-ink-black rounded-sm flex items-center justify-center font-headline text-headline-lg" id="kana-preview-char">あ</div>
+            <div>
+              <p class="font-label text-label-sm text-sky-blue uppercase">Selected Character</p>
+              <p class="font-headline text-title-lg text-pure-white" id="kana-preview-title">Hiragana あ · Katakana ア · Romaji &#34;a&#34;</p>
+              <p class="font-body text-body-sm text-washi-white" id="kana-preview-tip">Pronounced like &#34;a&#34; in &#34;father&#34;. Tap any character below to inspect.</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-sm">
+            <button type="button" id="speak-kana-btn" class="inline-flex items-center gap-xs px-md py-xs bg-golden-sand text-ink-black rounded-sm font-label text-label-sm">
+              <span class="material-symbols-outlined text-title-sm" aria-hidden="true">volume_up</span>
+              <span id="speak-kana-label">Listen (ja-JP)</span>
+            </button>
+            <span class="px-sm py-xs bg-ink-black border border-sky-blue/40 rounded-sm font-label text-label-sm text-golden-sand">46 Basic + 25 Dakuten + 33 Yōon</span>
+          </div>
+        </div>
+
+        <!-- 1. Basic Gojuon (46 Characters) -->
+        <div class="flex flex-col gap-sm">
+          <div class="flex items-center justify-between">
+            <h3 class="font-title text-title-md text-ink-black">1. Basic Gojūon (清音 · 46 Characters)</h3>
+            <span class="font-label text-label-sm text-light-on-surface-variant">a · i · u · e · o</span>
+          </div>
+          <div id="kana-gojuon-grid" class="grid grid-cols-5 gap-sm">
+            <!-- Populated via JS -->
+          </div>
+        </div>
+
+        <!-- 2. Dakuten & Handakuten (25 Characters) -->
+        <div class="flex flex-col gap-sm pt-md border-t border-light-outline-variant">
+          <div class="flex items-center justify-between">
+            <h3 class="font-title text-title-md text-ink-black">2. Dakuten &amp; Handakuten (濁音・半濁音 · 25 Characters)</h3>
+            <span class="font-label text-label-sm text-light-on-surface-variant">ga · za · da · ba · pa</span>
+          </div>
+          <div id="kana-dakuten-grid" class="grid grid-cols-5 gap-sm">
+            <!-- Populated via JS -->
+          </div>
+        </div>
+
+        <!-- 3. Yoon Combinations (33 Characters) -->
+        <div class="flex flex-col gap-sm pt-md border-t border-light-outline-variant">
+          <div class="flex items-center justify-between">
+            <h3 class="font-title text-title-md text-ink-black">3. Yōon Combinations (拗音 · 33 Characters)</h3>
+            <span class="font-label text-label-sm text-light-on-surface-variant">ya · yu · yo</span>
+          </div>
+          <div id="kana-yoon-grid" class="grid grid-cols-3 gap-sm">
+            <!-- Populated via JS -->
+          </div>
+        </div>
+      </section>
+
+      <!-- Mode 3: Japanese IME Keyboard Typing Guide -->
+      <section id="panel-ime" class="bg-deep-indigo text-pure-white border border-ink-black rounded-lg p-xl flex flex-col gap-md" hidden>
+        <span class="self-start px-sm py-xs bg-golden-sand text-ink-black rounded-sm font-label text-label-sm uppercase">JAPANESE IME TYPING GUIDE</span>
+        <h2 class="font-headline text-headline-md text-pure-white">How to type Japanese on macOS, Windows, iOS &amp; Android</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-md">
+          <div class="p-md bg-ink-black rounded-md border border-sky-blue/30">
+            <h3 class="font-title text-title-md text-golden-sand mb-xs">1. Romaji → Hiragana</h3>
+            <p class="font-body text-body-sm text-washi-white">Type <code class="text-sakura-pink">nihongo</code> to produce にほんご, then press <strong>Space</strong> to convert to 日本語.</p>
+          </div>
+          <div class="p-md bg-ink-black rounded-md border border-sky-blue/30">
+            <h3 class="font-title text-title-md text-golden-sand mb-xs">2. Small Tsu (っ) &amp; N (ん)</h3>
+            <p class="font-body text-body-sm text-washi-white">Double the consonant for っ (<code class="text-sakura-pink">kitte</code> → きって). Type <code class="text-sakura-pink">nn</code> for ん.</p>
+          </div>
+          <div class="p-md bg-ink-black rounded-md border border-sky-blue/30">
+            <h3 class="font-title text-title-md text-golden-sand mb-xs">3. Katakana Shortcut</h3>
+            <p class="font-body text-body-sm text-washi-white">Press <strong>F7</strong> (Windows) or <strong>Ctrl+K</strong> (macOS) to convert Hiragana directly to Katakana.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Mobile Bottom Navigation Dock -->
+  <nav aria-label="Mobile Navigation" class="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-deep-indigo text-pure-white border-t border-ink-black grid grid-cols-4 h-[60px]">
+    <a href="../app-dashboard/AppDashboard.html" class="flex flex-col items-center justify-center text-washi-white font-label text-label-sm">
+      <span class="material-symbols-outlined text-title-md" aria-hidden="true">dashboard</span>
+      <span>Home</span>
+    </a>
+    <a href="../kanji-studio/KanjiStudio.html" aria-current="page" class="flex flex-col items-center justify-center text-golden-sand font-label text-label-sm">
+      <span class="material-symbols-outlined text-title-md" aria-hidden="true">brush</span>
+      <span>Kanji</span>
+    </a>
+    <a href="../ai-sensei/AISensei.html" class="flex flex-col items-center justify-center text-washi-white font-label text-label-sm">
+      <span class="material-symbols-outlined text-title-md" aria-hidden="true">smart_toy</span>
+      <span>Sensei</span>
+    </a>
+    <a href="../community-hub/CommunityHub.html" class="flex flex-col items-center justify-center text-washi-white font-label text-label-sm">
+      <span class="material-symbols-outlined text-title-md" aria-hidden="true">forum</span>
+      <span>Community</span>
+    </a>
+  </nav>
+
+  <script>
+    (function () {
+      var modeTabs = document.querySelectorAll('.studio-tab');
+      var panels = {
+        kanji: document.getElementById('panel-kanji'),
+        kana: document.getElementById('panel-kana'),
+        ime: document.getElementById('panel-ime')
+      };
+      modeTabs.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var m = btn.getAttribute('data-mode');
+          modeTabs.forEach(function (b) {
+            b.setAttribute('aria-selected', 'false');
+            b.className = 'studio-tab px-md py-sm rounded-sm bg-pure-white text-ink-black border border-ink-black font-label text-label-md';
+          });
+          btn.setAttribute('aria-selected', 'true');
+          btn.className = 'studio-tab px-md py-sm rounded-sm bg-deep-indigo text-pure-white font-label text-label-md';
+          Object.keys(panels).forEach(function (k) { panels[k].hidden = (k !== m); });
+        });
+      });
+
+      var initialHash = (window.location.hash || '').replace('#', '');
+      if (initialHash && panels[initialHash]) {
+        var targetTab = document.querySelector('.studio-tab[data-mode="' + initialHash + '"]');
+        if (targetTab) targetTab.click();
+      }
+
+      function speakJapanese(text, labelEl, defaultLabel) {
+        if (labelEl) labelEl.textContent = 'Playing: ' + text;
+        if (typeof window.speechSynthesis !== 'undefined' && typeof SpeechSynthesisUtterance !== 'undefined') {
+          try {
+            window.speechSynthesis.cancel();
+            var utter = new SpeechSynthesisUtterance(text);
+            utter.lang = 'ja-JP';
+            utter.rate = 0.85;
+            utter.onend = function () { if (labelEl) labelEl.textContent = defaultLabel; };
+            utter.onerror = function () { if (labelEl) labelEl.textContent = defaultLabel; };
+            window.speechSynthesis.speak(utter);
+          } catch (e) {}
+        }
+        setTimeout(function () {
+          if (labelEl && labelEl.textContent.indexOf('Playing:') === 0) labelEl.textContent = defaultLabel;
+        }, 1200);
+      }
+
+      var speakKanjiBtn = document.getElementById('speak-kanji-btn');
+      if (speakKanjiBtn) {
+        speakKanjiBtn.addEventListener('click', function () {
+          var kun = document.getElementById('k-kun').textContent;
+          var on = document.getElementById('k-on').textContent;
+          var textToSpeak = (kun && kun !== '—') ? kun.split('・')[0].replace(/\(|\)/g, '') : on.split('・')[0];
+          speakJapanese(textToSpeak, document.getElementById('speak-kanji-label'), 'Listen (ja-JP)');
+        });
+      }
+
+      var speakKanaBtn = document.getElementById('speak-kana-btn');
+      if (speakKanaBtn) {
+        speakKanaBtn.addEventListener('click', function () {
+          var ch = document.getElementById('kana-preview-char').textContent;
+          speakJapanese(ch, document.getElementById('speak-kana-label'), 'Listen (ja-JP)');
+        });
+      }
+
+      var toggleGuideBtn = document.getElementById('toggle-guide-btn');
+      var ghostCharEl = document.getElementById('canvas-ghost-char');
+      if (toggleGuideBtn && ghostCharEl) {
+        toggleGuideBtn.addEventListener('click', function () {
+          var isOn = toggleGuideBtn.getAttribute('aria-pressed') === 'true';
+          toggleGuideBtn.setAttribute('aria-pressed', isOn ? 'false' : 'true');
+          ghostCharEl.classList.toggle('hidden', isOn);
+          toggleGuideBtn.textContent = isOn ? 'Tracing Guide: Off' : 'Tracing Guide: On';
+          toggleGuideBtn.className = isOn
+            ? 'px-sm py-xs bg-pure-white text-ink-black border border-ink-black rounded-sm font-label text-label-sm'
+            : 'px-sm py-xs bg-deep-indigo text-pure-white rounded-sm font-label text-label-sm';
+        });
+      }
+
+      function selectKanji(data) {
+        document.getElementById('k-char').textContent = data.ch;
+        if (ghostCharEl) ghostCharEl.textContent = data.ch;
+        document.getElementById('k-on').textContent = data.on;
+        document.getElementById('k-kun').textContent = data.kun;
+        document.getElementById('k-mean').textContent = data.mean;
+        document.getElementById('k-strokes').textContent = data.strokes + ' Strokes · ' + data.level;
+        document.getElementById('k-rad').textContent = 'Radical: ' + data.rad;
+        document.querySelectorAll('.kanji-pick').forEach(function (b) {
+          var active = b.getAttribute('data-ch') === data.ch;
+          b.className = active
+            ? 'kanji-pick px-md py-xs bg-deep-indigo text-pure-white rounded-sm font-headline text-title-lg'
+            : 'kanji-pick px-md py-xs bg-washi-white border border-ink-black rounded-sm font-headline text-title-lg';
+        });
+      }
+
+      document.querySelectorAll('.kanji-pick').forEach(function (p) {
+        p.addEventListener('click', function () {
+          selectKanji({
+            ch: p.getAttribute('data-ch'),
+            on: p.getAttribute('data-on'),
+            kun: p.getAttribute('data-kun'),
+            mean: p.getAttribute('data-mean'),
+            strokes: p.getAttribute('data-strokes'),
+            level: p.getAttribute('data-level') || 'JLPT N4',
+            rad: p.getAttribute('data-rad')
+          });
+        });
+      });
+
+      // Full JLPT N5 & N4 Kanji Reference Chart
+      var kanjiData = [
+        { ch: '日', on: 'ニチ・ジツ', kun: 'ひ・か', mean: 'Day, Sun', strokes: 4, level: 'JLPT N5', jlpt: 'N5', rad: '日 (sun) · 日本 (Japan), 毎日 (every day)' },
+        { ch: '月', on: 'ゲツ・ガツ', kun: 'つき', mean: 'Month, Moon', strokes: 4, level: 'JLPT N5', jlpt: 'N5', rad: '月 (moon) · 一月 (January), 今月 (this month)' },
+        { ch: '火', on: 'カ', kun: 'ひ', mean: 'Fire', strokes: 4, level: 'JLPT N5', jlpt: 'N5', rad: '火 (fire) · 火曜日 (Tuesday), 花火 (fireworks)' },
+        { ch: '水', on: 'スイ', kun: 'みず', mean: 'Water', strokes: 4, level: 'JLPT N5', jlpt: 'N5', rad: '水 (water) · 水曜日 (Wednesday), お水 (water)' },
+        { ch: '木', on: 'モク・ボク', kun: 'き', mean: 'Tree, Wood', strokes: 4, level: 'JLPT N5', jlpt: 'N5', rad: '木 (tree) · 木曜日 (Thursday), 大木 (big tree)' },
+        { ch: '金', on: 'キン・コン', kun: 'かね', mean: 'Gold, Money', strokes: 8, level: 'JLPT N5', jlpt: 'N5', rad: '金 (gold) · 金曜日 (Friday), お金 (money)' },
+        { ch: '土', on: 'ド・ト', kun: 'つち', mean: 'Earth, Soil', strokes: 3, level: 'JLPT N5', jlpt: 'N5', rad: '土 (earth) · 土曜日 (Saturday), 土地 (land)' },
+        { ch: '山', on: 'サン', kun: 'やま', mean: 'Mountain', strokes: 3, level: 'JLPT N5', jlpt: 'N5', rad: '山 (mountain) · 富士山 (Mt. Fuji), 登山 (climbing)' },
+        { ch: '川', on: 'セン', kun: 'かわ', mean: 'River', strokes: 3, level: 'JLPT N5', jlpt: 'N5', rad: '川 (river) · 小川 (stream), 川口 (river mouth)' },
+        { ch: '人', on: 'ジン・ニン', kun: 'ひと', mean: 'Person', strokes: 2, level: 'JLPT N5', jlpt: 'N5', rad: '人 (person) · 日本人 (Japanese person), 一人 (one person)' },
+        { ch: '口', on: 'コウ・ク', kun: 'くち', mean: 'Mouth, Gate', strokes: 3, level: 'JLPT N5', jlpt: 'N5', rad: '口 (mouth) · 入口 (entrance), 出口 (exit)' },
+        { ch: '本', on: 'ホン', kun: 'もと', mean: 'Book, Origin', strokes: 5, level: 'JLPT N5', jlpt: 'N5', rad: '木 (tree) · 日本 (Japan), 本屋 (bookstore)' },
+        { ch: '旅', on: 'リョ', kun: 'たび', mean: 'Journey, Travel', strokes: 10, level: 'JLPT N4', jlpt: 'N4', rad: '方 (direction) · 旅行 (travel), 旅館 (ryokan)' },
+        { ch: '駅', on: 'エキ', kun: '—', mean: 'Train Station', strokes: 14, level: 'JLPT N4', jlpt: 'N4', rad: '馬 (horse) · 駅前 (station front), 東京駅 (Tokyo Station)' },
+        { ch: '音', on: 'オン・イン', kun: 'おと・ね', mean: 'Sound, Music', strokes: 9, level: 'JLPT N4', jlpt: 'N4', rad: '音 (sound) · 音楽 (music), 発音 (pronunciation)' },
+        { ch: '空', on: 'クウ', kun: 'そら・あ(く)', mean: 'Sky, Empty', strokes: 8, level: 'JLPT N4', jlpt: 'N4', rad: '穴 (hole) · 空港 (airport), 青空 (blue sky)' },
+        { ch: '海', on: 'カイ', kun: 'うみ', mean: 'Sea, Ocean', strokes: 9, level: 'JLPT N4', jlpt: 'N4', rad: '水 (water) · 海外 (overseas), 日本海 (Sea of Japan)' },
+        { ch: '花', on: 'カ', kun: 'はな', mean: 'Flower', strokes: 7, level: 'JLPT N4', jlpt: 'N4', rad: '艹 (grass) · 花見 (flower viewing), 花火 (fireworks)' },
+        { ch: '雨', on: 'ウ', kun: 'あめ', mean: 'Rain', strokes: 8, level: 'JLPT N5', jlpt: 'N5', rad: '雨 (rain) · 大雨 (heavy rain), 雨天 (rainy weather)' },
+        { ch: '電', on: 'デン', kun: '—', mean: 'Electricity', strokes: 13, level: 'JLPT N5', jlpt: 'N5', rad: '雨 (rain) · 電車 (train), 電話 (telephone)' },
+        { ch: '車', on: 'シャ', kun: 'くるま', mean: 'Car, Vehicle', strokes: 7, level: 'JLPT N5', jlpt: 'N5', rad: '車 (vehicle) · 電車 (train), 自転車 (bicycle)' },
+        { ch: '読', on: 'ドク・トク', kun: 'よ(む)', mean: 'Read', strokes: 14, level: 'JLPT N5', jlpt: 'N5', rad: '言 (speech) · 読書 (reading), 読み方 (reading way)' },
+        { ch: '書', on: 'ショ', kun: 'か(く)', mean: 'Write', strokes: 10, level: 'JLPT N5', jlpt: 'N5', rad: '曰 (say) · 辞書 (dictionary), 図書館 (library)' },
+        { ch: '桜', on: 'オウ', kun: 'さくら', mean: 'Cherry Blossom', strokes: 10, level: 'JLPT N4', jlpt: 'N4', rad: '木 (tree) · 桜餅 (sakuramochi), 夜桜 (night sakura)' }
+      ];
+
+      var kanjiGrid = document.getElementById('kanji-chart-grid');
+      var activeKanjiFilter = 'all';
+      function renderKanjiChart() {
+        if (!kanjiGrid) return;
+        kanjiGrid.innerHTML = '';
+        kanjiData.forEach(function (item) {
+          if (activeKanjiFilter !== 'all' && item.jlpt !== activeKanjiFilter) return;
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'p-md bg-washi-white border border-ink-black rounded-sm text-left hover:bg-golden-sand transition-colors flex flex-col justify-between gap-xs';
+          btn.innerHTML =
+            '<div class="flex items-start justify-between w-full">' +
+              '<span class="font-headline text-headline-md text-ink-black leading-none">' + item.ch + '</span>' +
+              '<span class="px-xs py-[2px] bg-deep-indigo text-pure-white rounded-sm font-label text-label-sm">' + item.jlpt + '</span>' +
+            '</div>' +
+            '<div>' +
+              '<p class="font-title text-label-md text-ink-black">' + item.mean + '</p>' +
+              '<p class="font-body text-label-sm text-light-on-surface-variant">' + item.on + ' · ' + item.kun + '</p>' +
+            '</div>';
+          btn.addEventListener('click', function () {
+            selectKanji(item);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          });
+          kanjiGrid.appendChild(btn);
+        });
+      }
+      renderKanjiChart();
+
+      document.querySelectorAll('.kanji-filter').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activeKanjiFilter = btn.getAttribute('data-kanji-filter');
+          document.querySelectorAll('.kanji-filter').forEach(function (b) {
+            var isAct = b.getAttribute('data-kanji-filter') === activeKanjiFilter;
+            b.className = isAct
+              ? 'kanji-filter px-md py-xs rounded-sm bg-deep-indigo text-pure-white font-label text-label-sm'
+              : 'kanji-filter px-md py-xs rounded-sm bg-washi-white border border-ink-black text-ink-black font-label text-label-sm';
+          });
+          renderKanjiChart();
+        });
+      });
+
+      // Complete Hiragana & Katakana Reference Charts
+      var gojuonData = [
+        // a-row
+        ['あ','ア','a','bg-washi-white'], ['い','イ','i','bg-washi-white'], ['う','ウ','u','bg-washi-white'], ['え','エ','e','bg-washi-white'], ['お','オ','o','bg-washi-white'],
+        // k-row
+        ['か','カ','ka','bg-sakura-pink/25'], ['き','キ','ki','bg-sakura-pink/25'], ['く','ク','ku','bg-sakura-pink/25'], ['け','ケ','ke','bg-sakura-pink/25'], ['こ','コ','ko','bg-sakura-pink/25'],
+        // s-row
+        ['さ','サ','sa','bg-sky-blue/25'], ['し','シ','shi','bg-sky-blue/25'], ['す','ス','su','bg-sky-blue/25'], ['せ','セ','se','bg-sky-blue/25'], ['そ','ソ','so','bg-sky-blue/25'],
+        // t-row
+        ['た','タ','ta','bg-golden-sand/25'], ['ち','チ','chi','bg-golden-sand/25'], ['つ','ツ','tsu','bg-golden-sand/25'], ['て','テ','te','bg-golden-sand/25'], ['と','ト','to','bg-golden-sand/25'],
+        // n-row
+        ['な','ナ','na','bg-matcha-green/25'], ['に','ニ','ni','bg-matcha-green/25'], ['ぬ','ヌ','nu','bg-matcha-green/25'], ['ね','ネ','ne','bg-matcha-green/25'], ['の','ノ','no','bg-matcha-green/25'],
+        // h-row
+        ['は','ハ','ha','bg-washi-white'], ['ひ','ヒ','hi','bg-washi-white'], ['ふ','フ','fu','bg-washi-white'], ['へ','ヘ','he','bg-washi-white'], ['ほ','ホ','ho','bg-washi-white'],
+        // m-row
+        ['ま','マ','ma','bg-sakura-pink/25'], ['み','ミ','mi','bg-sakura-pink/25'], ['む','ム','mu','bg-sakura-pink/25'], ['め','メ','me','bg-sakura-pink/25'], ['も','モ','mo','bg-sakura-pink/25'],
+        // y-row
+        ['や','ヤ','ya','bg-sky-blue/25'], null, ['ゆ','ユ','yu','bg-sky-blue/25'], null, ['よ','ヨ','yo','bg-sky-blue/25'],
+        // r-row
+        ['ら','ラ','ra','bg-golden-sand/25'], ['り','リ','ri','bg-golden-sand/25'], ['る','ル','ru','bg-golden-sand/25'], ['れ','レ','re','bg-golden-sand/25'], ['ろ','ロ','ro','bg-golden-sand/25'],
+        // w-row + n
+        ['わ','ワ','wa','bg-matcha-green/25'], null, null, null, ['を','ヲ','wo','bg-matcha-green/25'],
+        ['ん','ン','n','bg-golden-sand/40'], null, null, null, null
+      ];
+
+      var dakutenData = [
+        ['が','ガ','ga','bg-washi-white'], ['ぎ','ギ','gi','bg-washi-white'], ['ぐ','グ','gu','bg-washi-white'], ['げ','ゲ','ge','bg-washi-white'], ['ご','ゴ','go','bg-washi-white'],
+        ['ざ','ザ','za','bg-sakura-pink/25'], ['じ','ジ','ji','bg-sakura-pink/25'], ['ず','ズ','zu','bg-sakura-pink/25'], ['ぜ','ゼ','ze','bg-sakura-pink/25'], ['ぞ','ゾ','zo','bg-sakura-pink/25'],
+        ['だ','ダ','da','bg-sky-blue/25'], ['ぢ','ヂ','ji (di)','bg-sky-blue/25'], ['づ','ヅ','zu (du)','bg-sky-blue/25'], ['で','デ','de','bg-sky-blue/25'], ['ど','ド','do','bg-sky-blue/25'],
+        ['ば','バ','ba','bg-golden-sand/25'], ['び','ビ','bi','bg-golden-sand/25'], ['ぶ','ブ','bu','bg-golden-sand/25'], ['べ','ベ','be','bg-golden-sand/25'], ['ぼ','ボ','bo','bg-golden-sand/25'],
+        ['ぱ','パ','pa','bg-matcha-green/25'], ['ぴ','ピ','pi','bg-matcha-green/25'], ['ぷ','プ','pu','bg-matcha-green/25'], ['ぺ','ペ','pe','bg-matcha-green/25'], ['ぽ','ポ','po','bg-matcha-green/25']
+      ];
+
+      var yoonData = [
+        ['きゃ','キャ','kya','bg-washi-white'], ['きゅ','キュ','kyu','bg-washi-white'], ['きょ','キョ','kyo','bg-washi-white'],
+        ['しゃ','シャ','sha','bg-sakura-pink/25'], ['しゅ','シュ','shu','bg-sakura-pink/25'], ['しょ','ショ','sho','bg-sakura-pink/25'],
+        ['ちゃ','チャ','cha','bg-sky-blue/25'], ['ちゅ','チュ','chu','bg-sky-blue/25'], ['ちょ','チョ','cho','bg-sky-blue/25'],
+        ['にゃ','ニャ','nya','bg-golden-sand/25'], ['にゅ','ニュ','nyu','bg-golden-sand/25'], ['にょ','ニョ','nyo','bg-golden-sand/25'],
+        ['ひゃ','ヒャ','hya','bg-matcha-green/25'], ['ひゅ','ヒュ','hyu','bg-matcha-green/25'], ['ひょ','ヒョ','hyo','bg-matcha-green/25'],
+        ['みゃ','ミャ','mya','bg-washi-white'], ['みゅ','ミュ','myu','bg-washi-white'], ['みょ','ミョ','myo','bg-washi-white'],
+        ['りゃ','リャ','rya','bg-sakura-pink/25'], ['りゅ','リュ','ryu','bg-sakura-pink/25'], ['りょ','リョ','ryo','bg-sakura-pink/25'],
+        ['ぎゃ','ギャ','gya','bg-sky-blue/25'], ['ぎゅ','ギュ','gyu','bg-sky-blue/25'], ['ぎょ','ギョ','gyo','bg-sky-blue/25'],
+        ['じゃ','ジャ','ja','bg-golden-sand/25'], ['じゅ','ジュ','ju','bg-golden-sand/25'], ['じょ','ジョ','jo','bg-golden-sand/25'],
+        ['びゃ','ビャ','bya','bg-matcha-green/25'], ['びゅ','ビュ','byu','bg-matcha-green/25'], ['びょ','ビョ','byo','bg-matcha-green/25'],
+        ['ぴゃ','ピャ','pya','bg-washi-white'], ['ぴゅ','ピュ','pyu','bg-washi-white'], ['ぴょ','ピョ','pyo','bg-washi-white']
+      ];
+
+      var kanaViewMode = 'both';
+      function renderKanaGrid(containerId, items) {
+        var el = document.getElementById(containerId);
+        if (!el) return;
+        el.innerHTML = '';
+        items.forEach(function (entry) {
+          if (!entry) {
+            var spacer = document.createElement('div');
+            spacer.className = 'p-sm rounded-sm border border-dashed border-light-outline-variant bg-washi-white/30';
+            spacer.setAttribute('aria-hidden', 'true');
+            el.appendChild(spacer);
+            return;
+          }
+          var hira = entry[0], kata = entry[1], roma = entry[2], bgClass = entry[3];
+          var mainGlyph = kanaViewMode === 'katakana' ? kata : hira;
+          var subLine = kanaViewMode === 'both'
+            ? (roma + ' · ' + kata)
+            : (kanaViewMode === 'hiragana' ? roma + ' · Hiragana' : roma + ' · Katakana');
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'kana-cell p-sm sm:p-md ' + bgClass + ' border border-ink-black rounded-sm text-center hover:bg-golden-sand transition-colors';
+          btn.innerHTML =
+            '<span class="block font-headline text-headline-sm sm:text-headline-md text-ink-black">' + mainGlyph + '</span>' +
+            '<span class="block font-label text-label-sm text-light-on-surface-variant">' + subLine + '</span>';
+          btn.addEventListener('click', function () {
+            document.getElementById('kana-preview-char').textContent = mainGlyph;
+            document.getElementById('kana-preview-title').textContent = 'Hiragana ' + hira + ' · Katakana ' + kata + ' · Romaji "' + roma + '"';
+            document.getElementById('kana-preview-tip').textContent = 'Tap any character below to compare Hiragana (' + hira + ') and Katakana (' + kata + ').';
+            speakJapanese(hira, document.getElementById('speak-kana-label'), 'Listen (ja-JP)');
+          });
+          el.appendChild(btn);
+        });
+      }
+
+      function renderAllKana() {
+        renderKanaGrid('kana-gojuon-grid', gojuonData);
+        renderKanaGrid('kana-dakuten-grid', dakutenData);
+        renderKanaGrid('kana-yoon-grid', yoonData);
+      }
+      renderAllKana();
+
+      document.querySelectorAll('.kana-view-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          kanaViewMode = btn.getAttribute('data-kana-view');
+          document.querySelectorAll('.kana-view-btn').forEach(function (b) {
+            var isAct = b.getAttribute('data-kana-view') === kanaViewMode;
+            b.className = isAct
+              ? 'kana-view-btn px-md py-xs rounded-sm bg-deep-indigo text-pure-white font-label text-label-sm'
+              : 'kana-view-btn px-md py-xs rounded-sm bg-washi-white border border-ink-black text-ink-black font-label text-label-sm';
+          });
+          renderAllKana();
+        });
+      });
+
+      // Offline Study Pack Save Interaction (no Blob / <a download> / window.print)
+      var offlineBanner = document.getElementById('offline-banner');
+      document.querySelectorAll('.save-offline-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          if (offlineBanner) offlineBanner.classList.remove('hidden');
+          btn.classList.remove('bg-light-primary', 'text-light-on-primary');
+          btn.classList.add('bg-matcha-green', 'text-ink-black');
+          btn.innerHTML = '<span class="material-symbols-outlined text-title-sm" aria-hidden="true">check</span><span>Saved Offline</span>';
+        });
+      });
+      var dismissBtn = document.getElementById('dismiss-offline-banner');
+      if (dismissBtn && offlineBanner) {
+        dismissBtn.addEventListener('click', function () {
+          offlineBanner.classList.add('hidden');
+        });
+      }
+
+      var canvas = document.getElementById('kanji-canvas');
+      if (canvas && canvas.getContext) {
+        var ctx = canvas.getContext('2d');
+        function drawGrid() {
+          ctx.clearRect(0, 0, 300, 300);
+          ctx.strokeStyle = '#E4D8C5';
+          ctx.lineWidth = 1;
+          ctx.setLineDash([4, 4]);
+          ctx.beginPath();
+          ctx.moveTo(150, 0); ctx.lineTo(150, 300);
+          ctx.moveTo(0, 150); ctx.lineTo(300, 150);
+          ctx.stroke();
+          ctx.setLineDash([]);
+        }
+        drawGrid();
+        var drawing = false;
+        canvas.addEventListener('pointerdown', function (e) {
+          drawing = true;
+          var r = canvas.getBoundingClientRect();
+          ctx.strokeStyle = '#24232B';
+          ctx.lineWidth = 6;
+          ctx.lineCap = 'round';
+          ctx.beginPath();
+          ctx.moveTo((e.clientX - r.left) * (300 / r.width), (e.clientY - r.top) * (300 / r.height));
+        });
+        canvas.addEventListener('pointermove', function (e) {
+          if (!drawing) return;
+          var r = canvas.getBoundingClientRect();
+          ctx.lineTo((e.clientX - r.left) * (300 / r.width), (e.clientY - r.top) * (300 / r.height));
+          ctx.stroke();
+        });
+        window.addEventListener('pointerup', function () { drawing = false; });
+        document.getElementById('clear-canvas').addEventListener('click', function () {
+          drawGrid();
+          document.getElementById('stroke-feedback').classList.add('hidden');
+        });
+        document.getElementById('check-stroke').addEventListener('click', function () {
+          document.getElementById('stroke-feedback').classList.remove('hidden');
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

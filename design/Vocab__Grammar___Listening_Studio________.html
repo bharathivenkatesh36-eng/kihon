@@ -1,0 +1,426 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vocab, Grammar &amp; Listening Studio — 単語・文法 | Nihongo Journey</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="ad6f326ee7dc14de===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'japanese-vermilion': '#E54836',
+        'deep-indigo': '#252B55',
+        'sakura-pink': '#F3A8B8',
+        'matcha-green': '#83A77C',
+        'golden-sand': '#E9BD69',
+        'washi-white': '#FFF8ED',
+        'ink-black': '#24232B',
+        'sky-blue': '#80B9D6',
+        'pure-white': '#FFFFFF',
+        'hairline': '#E4D8C5',
+        'light-primary': '#C83424',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#FFE6E2',
+        'light-on-primary-container': '#5C1008',
+        'light-secondary': '#252B55',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E2E5F5',
+        'light-on-secondary-container': '#161A38',
+        'light-surface': '#FFF8ED',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container': '#F5EAD8',
+        'light-surface-container-low': '#FFFDF9',
+        'light-on-surface': '#24232B',
+        'light-on-surface-variant': '#52505C',
+        'light-outline': '#73707E',
+        'light-outline-variant': '#E4D8C5',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#410002',
+        'light-warning': '#9A5B13',
+        'light-on-warning': '#FFFFFF',
+        'light-success': '#2D5A36',
+        'light-on-success': '#FFFFFF',
+      },
+      borderRadius: {
+        'none': '0px',
+        'xs': '2px',
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+        'section': '80px',
+      },
+      fontFamily: {
+        'display': ['"Noto Serif JP"', 'sans-serif'],
+        'headline': ['"Noto Serif JP"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '64px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'display-lg-mobile': ['34px', { lineHeight: '42px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'display-md': ['40px', { lineHeight: '48px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'display-md-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '500' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-washi-white text-ink-black font-body antialiased min-h-screen flex">
+
+  <!-- Persistent Left Sidebar (V2 Deep Indigo Authenticated Shell) -->
+  <aside aria-label="Workspace Navigation" class="w-[240px] min-h-screen hidden lg:flex flex-col justify-between bg-deep-indigo text-pure-white border-r border-ink-black shrink-0">
+    <div class="flex flex-col gap-lg p-lg">
+      <a href="../app-dashboard/AppDashboard.html" class="flex items-center gap-sm">
+        <span class="w-7 h-7 bg-japanese-vermilion text-pure-white rounded-xs flex items-center justify-center font-headline text-label-md" aria-hidden="true">日</span>
+        <span class="font-headline text-title-md text-pure-white tracking-tight" data-design-text-token="title-md">NIHONGO</span>
+        <span class="px-xs py-xs bg-golden-sand text-ink-black rounded-xs font-label text-label-sm">N4</span>
+      </a>
+
+      <nav class="flex flex-col gap-lg">
+        <div class="flex flex-col gap-xs">
+          <span class="font-label text-label-sm text-golden-sand uppercase px-sm" data-design-text-token="label-sm">LEARN · 学習</span>
+          <a href="../app-dashboard/AppDashboard.html" class="flex items-center gap-sm px-sm py-sm rounded-sm text-washi-white hover:bg-ink-black font-label text-label-md">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">dashboard</span>
+            <span>Dashboard</span>
+          </a>
+          <a href="../learning-paths/LearningPaths.html" class="flex items-center gap-sm px-sm py-sm rounded-sm text-washi-white hover:bg-ink-black font-label text-label-md">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">route</span>
+            <span>Learning Paths</span>
+          </a>
+          <a href="../kanji-studio/KanjiStudio.html" class="flex items-center gap-sm px-sm py-sm rounded-sm text-washi-white hover:bg-ink-black font-label text-label-md">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">brush</span>
+            <span>Kana &amp; Kanji</span>
+          </a>
+          <a href="../vocab-grammar-reading/VocabGrammarReading.html" aria-current="page" class="flex items-center gap-sm px-sm py-sm rounded-sm bg-light-primary text-pure-white font-label text-label-md">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu_book</span>
+            <span>Vocab, Grammar &amp; Lab</span>
+          </a>
+        </div>
+
+        <div class="flex flex-col gap-xs">
+          <span class="font-label text-label-sm text-sky-blue uppercase px-sm" data-design-text-token="label-sm">PRACTICE · 練習</span>
+          <a href="../quiz-jlpt-revision/QuizJLPTRevision.html" class="flex items-center gap-sm px-sm py-sm rounded-sm text-washi-white hover:bg-ink-black font-label text-label-md">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">quiz</span>
+            <span>Quiz, Revision &amp; JLPT</span>
+          </a>
+        </div>
+
+        <div class="flex flex-col gap-xs">
+          <span class="font-label text-label-sm text-sakura-pink uppercase px-sm" data-design-text-token="label-sm">COMMUNITY · コミュニティ</span>
+          <a href="../community-hub/CommunityHub.html" class="flex items-center gap-sm px-sm py-sm rounded-sm text-washi-white hover:bg-ink-black font-label text-label-md">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">forum</span>
+            <span>Voice Rooms &amp; Partners</span>
+          </a>
+        </div>
+
+        <div class="flex flex-col gap-xs">
+          <span class="font-label text-label-sm text-matcha-green uppercase px-sm" data-design-text-token="label-sm">PERSONAL · 個人</span>
+          <a href="../ai-sensei/AISensei.html" class="flex items-center gap-sm px-sm py-sm rounded-sm text-washi-white hover:bg-ink-black font-label text-label-md">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">smart_toy</span>
+            <span>AI Sensei · 先生</span>
+          </a>
+          <a href="../profile-progress-settings/ProfileProgressSettings.html" class="flex items-center gap-sm px-sm py-sm rounded-sm text-washi-white hover:bg-ink-black font-label text-label-md">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">person</span>
+            <span>Progress &amp; Settings</span>
+          </a>
+        </div>
+      </nav>
+    </div>
+
+    <div class="p-lg border-t border-sky-blue/20 flex flex-col gap-xs">
+      <a href="../admin-console/AdminConsole.html" class="flex items-center gap-sm px-sm py-xs rounded-sm text-washi-white hover:text-golden-sand font-label text-label-sm">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">admin_panel_settings</span>
+        <span>Admin Console</span>
+      </a>
+      <a href="../public-home/PublicHome.html" class="flex items-center gap-sm px-sm py-xs rounded-sm text-washi-white hover:text-golden-sand font-label text-label-sm">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">public</span>
+        <span>Public Website</span>
+      </a>
+    </div>
+  </aside>
+
+  <div class="flex-1 flex flex-col min-w-0 pb-24 lg:pb-0">
+    <!-- Top Bar -->
+    <header class="h-[64px] bg-pure-white border-b border-ink-black px-lg flex items-center justify-between gap-md sticky top-0 z-20">
+      <div class="relative flex items-center w-full max-w-md">
+        <span class="material-symbols-outlined text-title-md text-light-on-surface-variant absolute left-md pointer-events-none" aria-hidden="true">search</span>
+        <input type="search" placeholder="Search Kanji, 単語, romaji, or grammar..." class="w-full pl-2xl pr-md py-xs min-h-[36px] bg-washi-white text-ink-black border border-ink-black rounded-sm font-body text-body-sm placeholder:text-light-on-surface-variant">
+      </div>
+
+      <div class="flex items-center gap-md shrink-0">
+        <span class="hidden sm:inline-flex items-center gap-xs px-sm py-xs bg-golden-sand text-ink-black rounded-full font-label text-label-sm tabular-nums">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">local_fire_department</span>
+          <span>14 Days</span>
+        </span>
+        <a href="../profile-progress-settings/ProfileProgressSettings.html" class="relative p-xs text-ink-black hover:text-light-primary" aria-label="Notifications">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">notifications</span>
+          <span class="absolute top-0 right-0 min-w-4 h-4 px-xs bg-light-primary text-pure-white rounded-full font-label text-label-sm flex items-center justify-center tabular-nums">3</span>
+        </a>
+        <a href="../profile-progress-settings/ProfileProgressSettings.html" class="flex items-center gap-sm">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrC3B6B2ebA740928yBZ9aoTgWZd3_tN5joZrqhTimeKN6Kg3qiFFfgNMrYb1s_rjy_G6l0I8BimhI7IpTLgIBxtQhZd3_HAlFHlPFms56anhyGAFIZpUPlLXho6W3I0q-Z9URxafDHJuL4KQiPNd9inLLi_1VlXlczheB9I3M2sTz1XpOlJxoRgGx1SOb8BU-MM9Z7805-5nG-mUmiuI4Sm0xskDB4lMKt9Y3aWEvnp-FeXCcCNzWw" alt="Aoi Sato" class="w-8 h-8 rounded-full object-cover border border-ink-black" data-stitch-original-src="d45de8571dd91516===../../images/avatar_haruka.jpg">
+          <div class="hidden md:block">
+            <p class="font-label text-label-md text-ink-black leading-none">Aoi Sato</p>
+            <p class="font-body text-body-sm text-light-on-surface-variant">JLPT N4 Track</p>
+          </div>
+        </a>
+      </div>
+    </header>
+
+    <main class="max-w-6xl w-full mx-auto p-lg pb-24 lg:p-xl lg:pb-xl flex flex-col gap-xl">
+      <!-- Module Header & Switcher -->
+      <div class="flex flex-wrap items-center justify-between gap-md">
+        <div>
+          <span class="inline-block px-sm py-xs bg-golden-sand text-ink-black rounded-sm font-label text-label-sm uppercase mb-xs">IMMERSION STUDIO · 単語・文法・聴解・読解</span>
+          <h1 class="font-headline text-headline-lg text-ink-black">Vocabulary, Grammar, Listening &amp; Reading</h1>
+        </div>
+        <div role="tablist" aria-label="Learning Modules" class="flex flex-wrap gap-sm">
+          <button type="button" role="tab" aria-selected="true" data-mod="vocab" class="mod-tab px-md py-sm rounded-sm bg-deep-indigo text-pure-white font-label text-label-md">Vocabulary · 単語</button>
+          <button type="button" role="tab" aria-selected="false" data-mod="grammar" class="mod-tab px-md py-sm rounded-sm bg-pure-white border border-ink-black text-ink-black font-label text-label-md">Grammar &amp; Builder</button>
+          <button type="button" role="tab" aria-selected="false" data-mod="listening" class="mod-tab px-md py-sm rounded-sm bg-pure-white border border-ink-black text-ink-black font-label text-label-md">Listening Lab</button>
+          <button type="button" role="tab" aria-selected="false" data-mod="reading" class="mod-tab px-md py-sm rounded-sm bg-pure-white border border-ink-black text-ink-black font-label text-label-md">Reading &amp; Culture</button>
+        </div>
+      </div>
+
+      <!-- Module 1: Editorial Vocabulary Dictionary + Counters & Pitch -->
+      <section id="mod-vocab" class="grid grid-cols-1 lg:grid-cols-12 gap-lg">
+        <div class="lg:col-span-7 bg-pure-white border border-ink-black rounded-lg p-xl flex flex-col gap-md">
+          <div class="flex items-center justify-between border-b border-light-outline-variant pb-sm">
+            <h2 class="font-headline text-headline-md text-ink-black">Editorial Dictionary · 語彙</h2>
+            <span class="px-sm py-xs bg-sakura-pink text-ink-black rounded-sm font-label text-label-sm">Pitch Accent Included</span>
+          </div>
+
+          <article class="p-md bg-washi-white border border-ink-black rounded-md flex flex-col gap-xs">
+            <div class="flex items-center justify-between">
+              <span class="font-headline text-headline-sm text-ink-black">お土産 (おみやげ)</span>
+              <span class="px-sm py-xs bg-deep-indigo text-pure-white rounded-sm font-label text-label-sm">Pitch [0] Heiban</span>
+            </div>
+            <p class="font-body text-body-md text-ink-black">Souvenir, gift brought back from a trip.</p>
+            <p class="font-body text-body-sm text-light-on-surface-variant">京都でお土産を買いました。— I bought souvenirs in Kyoto.</p>
+          </article>
+
+          <article class="p-md bg-washi-white border border-ink-black rounded-md flex flex-col gap-xs">
+            <div class="flex items-center justify-between">
+              <span class="font-headline text-headline-sm text-ink-black">予約 (よやく)</span>
+              <span class="px-sm py-xs bg-deep-indigo text-pure-white rounded-sm font-label text-label-sm">Pitch [0] Noun / する</span>
+            </div>
+            <p class="font-body text-body-md text-ink-black">Reservation, booking (hotels, restaurants, trains).</p>
+            <p class="font-body text-body-sm text-light-on-surface-variant">明日の夜、二人で予約したいです。</p>
+          </article>
+        </div>
+
+        <div class="lg:col-span-5 bg-golden-sand text-ink-black border border-ink-black rounded-lg p-xl flex flex-col gap-md">
+          <span class="font-label text-label-sm uppercase">COUNTERS &amp; NUMBERS · 助数詞</span>
+          <h3 class="font-headline text-headline-md text-ink-black">Essential Japanese Counters</h3>
+          <div class="flex flex-col gap-sm">
+            <div class="p-sm bg-pure-white border border-ink-black rounded-sm flex justify-between">
+              <span class="font-headline text-title-md">〜つ (ひとつ・ふたつ)</span>
+              <span class="font-body text-body-sm">General items</span>
+            </div>
+            <div class="p-sm bg-pure-white border border-ink-black rounded-sm flex justify-between">
+              <span class="font-headline text-title-md">〜本 (いっぽん・にほん)</span>
+              <span class="font-body text-body-sm">Long cylindrical objects</span>
+            </div>
+            <div class="p-sm bg-pure-white border border-ink-black rounded-sm flex justify-between">
+              <span class="font-headline text-title-md">〜枚 (いちまい・にまい)</span>
+              <span class="font-body text-body-sm">Flat sheets, tickets</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Module 2: Grammar Academy & Sentence Builder -->
+      <section id="mod-grammar" class="grid grid-cols-1 lg:grid-cols-12 gap-lg" hidden>
+        <div class="lg:col-span-7 bg-matcha-green/30 border border-ink-black rounded-lg p-xl flex flex-col gap-md">
+          <span class="self-start px-sm py-xs bg-pure-white border border-ink-black rounded-sm font-label text-label-sm uppercase">GRAMMAR ACADEMY · 文法</span>
+          <h2 class="font-headline text-headline-md text-ink-black">Visual Sentence Breakdown: 〜ていただけませんか</h2>
+          <div class="flex flex-wrap gap-sm items-center">
+            <span class="px-md py-sm bg-deep-indigo text-pure-white rounded-sm font-headline text-title-md">駅まで</span>
+            <span class="px-md py-sm bg-pure-white border border-ink-black rounded-sm font-headline text-title-md">送って</span>
+            <span class="px-md py-sm bg-golden-sand border border-ink-black rounded-sm font-headline text-title-md">いただけませんか。</span>
+          </div>
+          <p class="font-body text-body-md text-ink-black">
+            Use <strong>Verb て-form + いただけませんか</strong> for polite, respectful requests to superiors, hosts, or service staff (Keigo register).
+          </p>
+        </div>
+
+        <div class="lg:col-span-5 bg-pure-white border border-ink-black rounded-lg p-xl flex flex-col gap-md">
+          <h3 class="font-headline text-headline-md text-ink-black">Sentence Builder · 文を作ろう</h3>
+          <p class="font-body text-body-sm text-light-on-surface-variant">Tap tiles to assemble: “I want to go to Kyoto.”</p>
+          <div id="built-sentence" class="min-h-[48px] p-md bg-washi-white border border-ink-black rounded-sm font-headline text-headline-sm text-deep-indigo">
+            京都へ 行きたい です。
+          </div>
+        </div>
+      </section>
+
+      <!-- Module 3: Audio Studio & Listening Lab -->
+      <section id="mod-listening" class="bg-sky-blue text-ink-black border border-ink-black rounded-lg p-xl flex flex-col gap-lg" hidden>
+        <div class="flex flex-wrap items-center justify-between gap-md">
+          <div>
+            <span class="px-sm py-xs bg-pure-white border border-ink-black rounded-sm font-label text-label-sm uppercase">LISTENING STUDIO · 聴解ラボ</span>
+            <h2 class="font-headline text-headline-lg text-ink-black mt-sm">Kyoto Shinkansen Platform Dialogue</h2>
+          </div>
+          <span class="px-sm py-xs bg-deep-indigo text-pure-white rounded-sm font-label text-label-sm">0.85x · 1.0x · 1.2x</span>
+        </div>
+
+        <!-- Simulated Audio Waveform -->
+        <div class="bg-deep-indigo text-pure-white border border-ink-black rounded-md p-lg flex flex-col gap-md">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-md text-golden-sand">Track 04 · Normal Tokyo Speed (Demo Player)</span>
+            <span class="font-label text-label-sm tabular-nums">01:14 / 02:30</span>
+          </div>
+          <div class="grid grid-cols-12 gap-xs items-center h-12">
+            <div class="bg-sky-blue h-4 rounded-xs"></div>
+            <div class="bg-sky-blue h-8 rounded-xs"></div>
+            <div class="bg-golden-sand h-12 rounded-xs"></div>
+            <div class="bg-golden-sand h-6 rounded-xs"></div>
+            <div class="bg-sakura-pink h-10 rounded-xs"></div>
+            <div class="bg-sakura-pink h-5 rounded-xs"></div>
+            <div class="bg-sky-blue h-9 rounded-xs"></div>
+            <div class="bg-sky-blue h-7 rounded-xs"></div>
+            <div class="bg-golden-sand h-11 rounded-xs"></div>
+            <div class="bg-sky-blue h-4 rounded-xs"></div>
+            <div class="bg-sky-blue h-8 rounded-xs"></div>
+            <div class="bg-sky-blue h-3 rounded-xs"></div>
+          </div>
+          <div class="flex flex-wrap gap-sm">
+            <button type="button" class="px-md py-sm bg-golden-sand text-ink-black rounded-sm font-label text-label-md">Play Dialogue</button>
+            <button type="button" class="px-md py-sm bg-sakura-pink text-ink-black rounded-sm font-label text-label-md">Record Shadowing (Demo)</button>
+          </div>
+        </div>
+
+        <div class="bg-pure-white border border-ink-black rounded-md p-lg">
+          <p class="font-label text-label-sm text-light-primary uppercase mb-xs">SYNCED TRANSCRIPT &amp; CAPTIONS</p>
+          <p class="font-headline text-body-lg text-ink-black">「すみません、京都行きの新幹線は何番線ですか。」</p>
+          <p class="font-body text-body-sm text-light-on-surface-variant">“Excuse me, which platform is the Shinkansen bound for Kyoto?”</p>
+        </div>
+      </section>
+
+      <!-- Module 4: Reading Library & Culture/Etiquette -->
+      <section id="mod-reading" class="grid grid-cols-1 lg:grid-cols-12 gap-lg" hidden>
+        <div class="lg:col-span-8 bg-pure-white border border-ink-black rounded-lg p-xl flex flex-col gap-md">
+          <div class="flex items-center justify-between border-b border-light-outline-variant pb-sm">
+            <h2 class="font-headline text-headline-md text-ink-black">Reading Library · 秋の京都 (Autumn in Kyoto)</h2>
+            <button type="button" id="toggle-furigana" class="px-sm py-xs bg-sakura-pink border border-ink-black rounded-sm font-label text-label-sm">Toggle Furigana</button>
+          </div>
+          <p id="reading-passage" class="font-headline text-headline-sm text-ink-black leading-relaxed">
+            十月になると、京都(きょうと)の寺(てら)や庭(にわ)は赤(あか)や金色(きんいろ)の葉(は)でとてもきれいになります。朝(あさ)早(はや)く歩(ある)くと、静(しず)かな空気(くうき)を感(かん)じることができます。
+          </p>
+        </div>
+        <div class="lg:col-span-4 bg-sakura-pink text-ink-black border border-ink-black rounded-lg p-xl flex flex-col gap-sm">
+          <span class="font-label text-label-sm uppercase">CULTURE &amp; ETIQUETTE · 文化</span>
+          <h3 class="font-headline text-headline-md text-ink-black">Temple &amp; Ryokan Etiquette</h3>
+          <p class="font-body text-body-md text-ink-black">
+            Remove shoes at the genkan before stepping onto tatami, and bow slightly when entering temple grounds.
+          </p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Mobile Bottom Navigation Dock -->
+  <nav aria-label="Mobile Navigation" class="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-deep-indigo text-pure-white border-t border-ink-black grid grid-cols-4 h-[60px]">
+    <a href="../app-dashboard/AppDashboard.html" class="flex flex-col items-center justify-center text-washi-white font-label text-label-sm">
+      <span class="material-symbols-outlined text-title-md" aria-hidden="true">dashboard</span>
+      <span>Home</span>
+    </a>
+    <a href="../kanji-studio/KanjiStudio.html" class="flex flex-col items-center justify-center text-washi-white font-label text-label-sm">
+      <span class="material-symbols-outlined text-title-md" aria-hidden="true">brush</span>
+      <span>Kanji</span>
+    </a>
+    <a href="../ai-sensei/AISensei.html" class="flex flex-col items-center justify-center text-washi-white font-label text-label-sm">
+      <span class="material-symbols-outlined text-title-md" aria-hidden="true">smart_toy</span>
+      <span>Sensei</span>
+    </a>
+    <a href="../community-hub/CommunityHub.html" class="flex flex-col items-center justify-center text-washi-white font-label text-label-sm">
+      <span class="material-symbols-outlined text-title-md" aria-hidden="true">forum</span>
+      <span>Community</span>
+    </a>
+  </nav>
+
+  <script>
+    (function () {
+      var tabs = document.querySelectorAll('.mod-tab');
+      var panels = {
+        vocab: document.getElementById('mod-vocab'),
+        grammar: document.getElementById('mod-grammar'),
+        listening: document.getElementById('mod-listening'),
+        reading: document.getElementById('mod-reading')
+      };
+      tabs.forEach(function (t) {
+        t.addEventListener('click', function () {
+          var m = t.getAttribute('data-mod');
+          tabs.forEach(function (b) {
+            b.setAttribute('aria-selected', 'false');
+            b.className = 'mod-tab px-md py-sm rounded-sm bg-pure-white border border-ink-black text-ink-black font-label text-label-md';
+          });
+          t.setAttribute('aria-selected', 'true');
+          t.className = 'mod-tab px-md py-sm rounded-sm bg-deep-indigo text-pure-white font-label text-label-md';
+          Object.keys(panels).forEach(function (k) { panels[k].hidden = (k !== m); });
+        });
+      });
+
+      var furiBtn = document.getElementById('toggle-furigana');
+      var passage = document.getElementById('reading-passage');
+      var withFuri = '十月になると、京都(きょうと)の寺(てら)や庭(にわ)は赤(あか)や金色(きんいろ)の葉(は)でとてもきれいになります。朝(あさ)早(はや)く歩(ある)くと、静(しず)かな空気(くうき)を感(かん)じることができます。';
+      var plain = '十月になると、京都の寺や庭は赤や金色の葉でとてもきれいになります。朝早く歩くと、静かな空気を感じることができます。';
+      var showing = true;
+      if (furiBtn && passage) {
+        furiBtn.addEventListener('click', function () {
+          showing = !showing;
+          passage.textContent = showing ? withFuri : plain;
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

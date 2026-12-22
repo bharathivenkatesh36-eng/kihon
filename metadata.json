@@ -1,0 +1,6 @@
+{
+  "name": "Nihongo Journey",
+  "description": "Your journey to understanding Japanese — JLPT N5–N1 learning paths, Kana & Kanji handwriting studio, vocab, grammar & listening labs, quiz arena, AI Sensei tutor, and live community voice rooms.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
