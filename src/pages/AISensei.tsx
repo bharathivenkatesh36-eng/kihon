@@ -138,7 +138,7 @@ export function AISensei({ user }: AISenseiProps) {
             先生
           </div>
           <div>
-            <h1 className="font-headline text-headline-md text-pure-white">
+            <h1 className="font-headline text-headline-md text-pure-white text-balance">
               AI Sensei · 日本語チューター
             </h1>
             <p className="font-body text-body-sm text-washi-white">
@@ -183,7 +183,7 @@ export function AISensei({ user }: AISenseiProps) {
               className="bg-pure-white border border-ink-black rounded-lg p-6 sm:p-8 flex flex-col gap-4"
             >
               <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-light-outline-variant">
-                <span className="px-2 py-1 bg-deep-indigo text-pure-white rounded-sm font-label text-label-sm uppercase">
+                <span className="px-2.5 py-1 bg-deep-indigo text-pure-white rounded-sm font-label text-label-sm tracking-wide">
                   Sensei Breakdown
                 </span>
                 <span className="font-label text-label-sm text-light-on-surface-variant">
@@ -214,10 +214,10 @@ export function AISensei({ user }: AISenseiProps) {
                       <p className="font-body text-body-sm text-ink-black mb-2">
                         {card.explanation}
                       </p>
-                      <p className="font-headline text-body-lg text-ink-black">
+                      <p className="font-jp text-title-md font-medium text-ink-black leading-relaxed">
                         {card.exampleJp}
                       </p>
-                      <p className="font-body text-body-sm text-light-on-surface-variant">
+                      <p className="font-body text-body-sm text-light-on-surface-variant mt-0.5">
                         {card.exampleEn}
                       </p>
                     </div>
@@ -228,17 +228,17 @@ export function AISensei({ user }: AISenseiProps) {
               {r.pitchAccent && (
                 <div className="p-4 bg-washi-white border border-ink-black rounded-md flex flex-wrap items-center justify-between gap-4">
                   <div>
-                    <span className="font-label text-label-sm text-light-primary uppercase">
+                    <span className="font-label text-label-sm text-light-primary tracking-wide">
                       Pitch Accent · アクセント
                     </span>
-                    <p className="font-body text-body-md text-ink-black">
-                      <strong>
+                    <p className="font-body text-body-md text-ink-black leading-relaxed mt-0.5">
+                      <strong className="font-jp">
                         {r.pitchAccent.word} ({r.pitchAccent.reading})
                       </strong>{' '}
                       — {r.pitchAccent.patternName}: {r.pitchAccent.note}
                     </p>
                   </div>
-                  <span className="px-2 py-1 bg-sakura-pink text-ink-black rounded-sm font-label text-label-sm whitespace-nowrap">
+                  <span className="px-2.5 py-1 bg-sakura-pink text-ink-black rounded-sm font-label text-label-sm tracking-wide tabular-nums whitespace-nowrap">
                     {r.pitchAccent.moraPattern}
                   </span>
                 </div>

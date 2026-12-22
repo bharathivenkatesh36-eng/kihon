@@ -173,12 +173,12 @@ export function KanaKanjiStudio({
               });
               void handleSpeakKana(hira);
             }}
-            className={`p-2 sm:p-4 ${bgClass} border border-ink-black rounded-sm text-center hover:bg-golden-sand transition-colors`}
+            className={`p-2 sm:p-3.5 ${bgClass} border border-ink-black rounded-sm text-center hover:bg-golden-sand transition-colors flex flex-col items-center justify-center gap-1`}
           >
-            <span className="block font-headline text-headline-sm sm:text-headline-md text-ink-black">
+            <span className="block font-headline text-headline-sm sm:text-headline-md leading-tight text-ink-black">
               {mainGlyph}
             </span>
-            <span className="block font-label text-label-sm text-light-on-surface-variant">
+            <span className="block font-jp text-xs font-medium leading-snug text-light-on-surface-variant">
               {subLine}
             </span>
           </button>
@@ -192,10 +192,10 @@ export function KanaKanjiStudio({
       {/* Studio Mode Tabs */}
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <span className="inline-block px-2 py-1 bg-sakura-pink text-ink-black rounded-sm font-label text-label-sm uppercase mb-1">
+          <span className="inline-block px-2.5 py-1 bg-sakura-pink text-ink-black rounded-sm font-label text-label-sm tracking-wide mb-1">
             Character Studio · 文字と漢字
           </span>
-          <h1 className="font-headline text-headline-lg text-ink-black">
+          <h1 className="font-headline text-headline-lg text-ink-black text-balance">
             Kana, Kanji &amp; Handwriting Studio
           </h1>
         </div>
@@ -275,11 +275,11 @@ export function KanaKanjiStudio({
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
-              <div className="md:col-span-5 min-w-0 bg-deep-indigo text-pure-white rounded-lg p-6 flex flex-col items-center justify-center aspect-square border border-ink-black">
-                <span className="font-headline text-[96px] sm:text-[112px] leading-none text-golden-sand">
+              <div className="md:col-span-5 min-w-0 bg-deep-indigo text-pure-white rounded-lg p-6 flex flex-col items-center justify-center min-h-[248px] border border-ink-black">
+                <span className="font-headline text-[clamp(4.25rem,7vw,6rem)] leading-none text-golden-sand">
                   {selectedKanji.ch}
                 </span>
-                <span className="font-title text-title-md text-pure-white mt-3 text-center">
+                <span className="font-title text-title-md text-pure-white mt-3 text-center leading-snug">
                   {selectedKanji.mean}
                 </span>
                 <button
@@ -347,7 +347,7 @@ export function KanaKanjiStudio({
                 {showGuide && (
                   <span
                     aria-hidden="true"
-                    className="pointer-events-none select-none absolute inset-0 flex items-center justify-center font-headline text-[210px] leading-none text-ink-black/10"
+                    className="pointer-events-none select-none absolute inset-0 flex items-center justify-center font-headline text-[180px] sm:text-[210px] leading-none text-ink-black/10"
                   >
                     {selectedKanji.ch}
                   </span>
@@ -393,7 +393,7 @@ export function KanaKanjiStudio({
           <div className="lg:col-span-12 bg-pure-white border border-ink-black rounded-lg p-6 sm:p-8 flex flex-col gap-6">
             <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-light-outline-variant">
               <div>
-                <span className="inline-block px-2 py-1 bg-golden-sand text-ink-black rounded-sm font-label text-label-sm uppercase mb-1">
+                <span className="inline-block px-2.5 py-1 bg-golden-sand text-ink-black rounded-sm font-label text-label-sm tracking-wide mb-1">
                   Kanji Reference Chart · 漢字一覧表
                 </span>
                 <h2 className="font-headline text-headline-md text-ink-black">
@@ -469,9 +469,9 @@ export function KanaKanjiStudio({
                       {item.jlpt}
                     </span>
                   </div>
-                  <div>
-                    <p className="font-title text-label-md text-ink-black">{item.mean}</p>
-                    <p className="font-body text-label-sm text-light-on-surface-variant truncate">
+                  <div className="min-w-0">
+                    <p className="font-title text-label-lg text-ink-black leading-snug">{item.mean}</p>
+                    <p className="font-jp text-xs text-light-on-surface-variant leading-snug truncate mt-0.5">
                       {item.on} · {item.kun}
                     </p>
                   </div>
@@ -487,7 +487,7 @@ export function KanaKanjiStudio({
         <section className="bg-pure-white border border-ink-black rounded-lg p-6 sm:p-8 flex flex-col gap-6">
           <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-light-outline-variant">
             <div>
-              <span className="inline-block px-2 py-1 bg-matcha-green text-ink-black rounded-sm font-label text-label-sm uppercase mb-1">
+              <span className="inline-block px-2.5 py-1 bg-matcha-green text-ink-black rounded-sm font-label text-label-sm tracking-wide mb-1">
                 Complete Kana Charts · 五十音図
               </span>
               <h2 className="font-headline text-headline-md text-ink-black">
@@ -543,10 +543,10 @@ export function KanaKanjiStudio({
                 {previewKana.glyph}
               </div>
               <div>
-                <p className="font-label text-label-sm text-sky-blue uppercase">
+                <p className="font-label text-label-sm text-sky-blue tracking-wide">
                   Selected Character
                 </p>
-                <p className="font-headline text-title-lg text-pure-white">{previewKana.title}</p>
+                <p className="font-title text-title-lg text-pure-white">{previewKana.title}</p>
                 <p className="font-body text-body-sm text-washi-white">{previewKana.tip}</p>
               </div>
             </div>
@@ -606,10 +606,10 @@ export function KanaKanjiStudio({
       {/* Mode 3: Japanese IME Typing Guide */}
       {tab === 'ime' && (
         <section className="bg-deep-indigo text-pure-white border border-ink-black rounded-lg p-6 sm:p-8 flex flex-col gap-4">
-          <span className="self-start px-2 py-1 bg-golden-sand text-ink-black rounded-sm font-label text-label-sm uppercase">
+          <span className="self-start px-2.5 py-1 bg-golden-sand text-ink-black rounded-sm font-label text-label-sm tracking-wide">
             Japanese IME Typing Guide
           </span>
-          <h2 className="font-headline text-headline-md text-pure-white">
+          <h2 className="font-headline text-headline-md text-pure-white text-balance">
             How to type Japanese on macOS, Windows, iOS &amp; Android
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -617,8 +617,8 @@ export function KanaKanjiStudio({
               <h3 className="font-title text-title-md text-golden-sand mb-1">
                 1. Romaji → Hiragana
               </h3>
-              <p className="font-body text-body-sm text-washi-white">
-                Type <code className="text-sakura-pink">nihongo</code> to produce にほんご, then
+              <p className="font-body text-body-sm text-washi-white leading-relaxed">
+                Type <code className="font-mono text-sakura-pink bg-deep-indigo px-1.5 py-0.5 rounded-xs">nihongo</code> to produce にほんご, then
                 press <strong>Space</strong> to convert to 日本語.
               </p>
             </div>
@@ -626,9 +626,9 @@ export function KanaKanjiStudio({
               <h3 className="font-title text-title-md text-golden-sand mb-1">
                 2. Small Tsu (っ) &amp; N (ん)
               </h3>
-              <p className="font-body text-body-sm text-washi-white">
-                Double the consonant for っ (<code className="text-sakura-pink">kitte</code> →
-                きって). Type <code className="text-sakura-pink">nn</code> for ん.
+              <p className="font-body text-body-sm text-washi-white leading-relaxed">
+                Double the consonant for っ (<code className="font-mono text-sakura-pink bg-deep-indigo px-1.5 py-0.5 rounded-xs">kitte</code> →
+                きって). Type <code className="font-mono text-sakura-pink bg-deep-indigo px-1.5 py-0.5 rounded-xs">nn</code> for ん.
               </p>
             </div>
             <div className="p-4 bg-ink-black rounded-md border border-sky-blue/30">

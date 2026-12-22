@@ -14,8 +14,8 @@ export function PublicHome({ onNavigate }: PublicHomeProps) {
       <section className="bg-deep-indigo text-pure-white border-b border-ink-black">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           <div className="lg:col-span-6 flex flex-col gap-6">
-            <div className="inline-flex items-center gap-2 self-start px-4 py-1 bg-golden-sand text-ink-black rounded-full">
-              <span className="font-label text-label-sm uppercase">
+            <div className="inline-flex items-center gap-2 self-start px-3.5 py-1.5 bg-golden-sand text-ink-black rounded-sm">
+              <span className="font-label text-label-sm tracking-wide">
                 日本語の旅 · Complete Learning Ecosystem
               </span>
             </div>
@@ -87,7 +87,7 @@ export function PublicHome({ onNavigate }: PublicHomeProps) {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mb-12">
             <div className="lg:col-span-7">
-              <span className="inline-block px-2 py-1 bg-sakura-pink text-ink-black rounded-sm font-label text-label-sm uppercase mb-2">
+              <span className="inline-block px-2.5 py-1 bg-sakura-pink text-ink-black rounded-sm font-label text-label-sm tracking-wide mb-2">
                 Five Core Skills · 五つの基礎
               </span>
               <h2 className="font-headline text-display-md-mobile md:text-display-md text-ink-black text-balance">
@@ -107,7 +107,7 @@ export function PublicHome({ onNavigate }: PublicHomeProps) {
               className="text-left bg-pure-white border border-ink-black rounded-md p-6 flex flex-col justify-between gap-4 hover:-translate-y-0.5 transition-transform"
             >
               <div>
-                <span className="inline-block px-2 py-1 bg-light-primary/10 text-light-primary border border-light-primary rounded-sm font-headline text-headline-md mb-4">
+                <span className="inline-flex items-center justify-center px-2.5 py-1.5 bg-light-primary/10 text-light-primary border border-light-primary rounded-sm font-headline text-headline-md leading-none mb-4">
                   文字
                 </span>
                 <h3 className="font-title text-title-md text-ink-black mb-1">Kana &amp; Kanji</h3>
@@ -127,7 +127,7 @@ export function PublicHome({ onNavigate }: PublicHomeProps) {
               className="text-left bg-deep-indigo text-pure-white border border-ink-black rounded-md p-6 flex flex-col justify-between gap-4 hover:-translate-y-0.5 transition-transform"
             >
               <div>
-                <span className="inline-block px-2 py-1 bg-golden-sand text-ink-black rounded-sm font-headline text-headline-md mb-4">
+                <span className="inline-flex items-center justify-center px-2.5 py-1.5 bg-golden-sand text-ink-black rounded-sm font-headline text-headline-md leading-none mb-4">
                   単語
                 </span>
                 <h3 className="font-title text-title-md text-pure-white mb-1">Vocabulary</h3>
@@ -147,7 +147,7 @@ export function PublicHome({ onNavigate }: PublicHomeProps) {
               className="text-left bg-matcha-green text-ink-black border border-ink-black rounded-md p-6 flex flex-col justify-between gap-4 hover:-translate-y-0.5 transition-transform"
             >
               <div>
-                <span className="inline-block px-2 py-1 bg-pure-white text-ink-black rounded-sm font-headline text-headline-md mb-4">
+                <span className="inline-flex items-center justify-center px-2.5 py-1.5 bg-pure-white text-ink-black rounded-sm font-headline text-headline-md leading-none mb-4">
                   文法
                 </span>
                 <h3 className="font-title text-title-md text-ink-black mb-1">Grammar</h3>
@@ -165,7 +165,7 @@ export function PublicHome({ onNavigate }: PublicHomeProps) {
               className="text-left bg-sky-blue text-ink-black border border-ink-black rounded-md p-6 flex flex-col justify-between gap-4 hover:-translate-y-0.5 transition-transform"
             >
               <div>
-                <span className="inline-block px-2 py-1 bg-deep-indigo text-pure-white rounded-sm font-headline text-headline-md mb-4">
+                <span className="inline-flex items-center justify-center px-2.5 py-1.5 bg-deep-indigo text-pure-white rounded-sm font-headline text-headline-md leading-none mb-4">
                   聴解
                 </span>
                 <h3 className="font-title text-title-md text-ink-black mb-1">Listening Lab</h3>
@@ -184,7 +184,7 @@ export function PublicHome({ onNavigate }: PublicHomeProps) {
               className="text-left bg-sakura-pink text-ink-black border border-ink-black rounded-md p-6 flex flex-col justify-between gap-4 hover:-translate-y-0.5 transition-transform"
             >
               <div>
-                <span className="inline-block px-2 py-1 bg-ink-black text-pure-white rounded-sm font-headline text-headline-md mb-4">
+                <span className="inline-flex items-center justify-center px-2.5 py-1.5 bg-ink-black text-pure-white rounded-sm font-headline text-headline-md leading-none mb-4">
                   読解
                 </span>
                 <h3 className="font-title text-title-md text-ink-black mb-1">
@@ -221,7 +221,7 @@ export function PublicHome({ onNavigate }: PublicHomeProps) {
           </div>
 
           <div className="lg:col-span-6 flex flex-col gap-6">
-            <span className="inline-block self-start px-2 py-1 bg-golden-sand text-ink-black rounded-sm font-label text-label-sm uppercase">
+            <span className="inline-block self-start px-2.5 py-1 bg-golden-sand text-ink-black rounded-sm font-label text-label-sm tracking-wide">
               Roadmap · 進捗の道
             </span>
             <h2 className="font-headline text-display-md-mobile md:text-display-md text-pure-white text-balance">
@@ -294,12 +294,12 @@ export function PublicHome({ onNavigate }: PublicHomeProps) {
           <div className="lg:col-span-6 bg-deep-indigo text-pure-white rounded-lg border border-ink-black p-8 flex flex-col justify-between gap-8">
             <div className="flex flex-col gap-4">
               <div className="flex items-center justify-between">
-                <span className="px-2 py-1 bg-sakura-pink text-ink-black rounded-sm font-label text-label-sm uppercase">
+                <span className="px-2.5 py-1 bg-sakura-pink text-ink-black rounded-sm font-label text-label-sm tracking-wide">
                   AI Sensei · 先生
                 </span>
-                <span className="font-headline text-headline-md text-golden-sand">先生</span>
+                <span className="font-headline text-headline-md leading-none text-golden-sand">先生</span>
               </div>
-              <h2 className="font-headline text-headline-lg text-pure-white">
+              <h2 className="font-headline text-headline-lg text-pure-white text-balance">
                 A personal Japanese tutor that explains nuance, not just definitions.
               </h2>
               <p className="font-body text-body-md text-washi-white">
@@ -315,10 +315,10 @@ export function PublicHome({ onNavigate }: PublicHomeProps) {
                 </span>
                 <span className="font-body text-body-sm text-sky-blue">Polite · N4</span>
               </div>
-              <p className="font-headline text-headline-sm text-pure-white">
+              <p className="font-headline text-headline-sm text-pure-white leading-relaxed">
                 駅まで送っていただけませんか。
               </p>
-              <p className="font-body text-body-sm text-washi-white">
+              <p className="font-body text-body-sm text-washi-white leading-relaxed">
                 <strong>〜ていただけませんか</strong> politely asks someone to do a favor (&ldquo;Could
                 you kindly take me to the station?&rdquo;). Softer than 〜てください.
               </p>
@@ -336,12 +336,12 @@ export function PublicHome({ onNavigate }: PublicHomeProps) {
           <div className="lg:col-span-6 bg-sky-blue text-ink-black rounded-lg border border-ink-black p-8 flex flex-col justify-between gap-8">
             <div className="flex flex-col gap-4">
               <div className="flex items-center justify-between">
-                <span className="px-2 py-1 bg-pure-white text-ink-black rounded-sm font-label text-label-sm uppercase">
+                <span className="px-2.5 py-1 bg-pure-white text-ink-black rounded-sm font-label text-label-sm tracking-wide">
                   Community · コミュニティ
                 </span>
-                <span className="font-headline text-headline-md text-deep-indigo">会話</span>
+                <span className="font-headline text-headline-md leading-none text-deep-indigo">会話</span>
               </div>
-              <h2 className="font-headline text-headline-lg text-ink-black">
+              <h2 className="font-headline text-headline-lg text-ink-black text-balance">
                 Live voice rooms, language partners, and Kyoto study groups.
               </h2>
               <p className="font-body text-body-md text-ink-black">
@@ -381,10 +381,10 @@ export function PublicHome({ onNavigate }: PublicHomeProps) {
       <section id="faq" className="bg-pure-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16 grid grid-cols-1 lg:grid-cols-12 gap-12">
           <div className="lg:col-span-5 flex flex-col gap-6">
-            <span className="inline-block self-start px-2 py-1 bg-matcha-green text-ink-black rounded-sm font-label text-label-sm uppercase">
+            <span className="inline-block self-start px-2.5 py-1 bg-matcha-green text-ink-black rounded-sm font-label text-label-sm tracking-wide">
               Learner Stories · 体験談
             </span>
-            <h2 className="font-headline text-headline-lg text-ink-black">
+            <h2 className="font-headline text-headline-lg text-ink-black text-balance">
               Built for serious, joyful mastery.
             </h2>
             <figure className="border border-ink-black rounded-md overflow-hidden">
@@ -408,7 +408,7 @@ export function PublicHome({ onNavigate }: PublicHomeProps) {
           </div>
 
           <div className="lg:col-span-7 flex flex-col gap-4">
-            <span className="font-label text-label-sm uppercase text-light-primary">
+            <span className="font-label text-label-sm tracking-wide text-light-primary">
               Frequently Asked · よくある質問
             </span>
             <h3 className="font-headline text-headline-md text-ink-black mb-2">

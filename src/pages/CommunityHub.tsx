@@ -38,16 +38,16 @@ export function CommunityHub({ user, onNavigate }: CommunityHubProps) {
       <section className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         <div className="lg:col-span-8 bg-sky-blue text-ink-black border border-ink-black rounded-lg p-6 sm:p-8 flex flex-col justify-between gap-6">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <span className="px-2 py-1 bg-pure-white border border-ink-black rounded-sm font-label text-label-sm uppercase">
+            <span className="px-2.5 py-1 bg-pure-white border border-ink-black rounded-sm font-label text-label-sm tracking-wide">
               Live Voice Stage · 会話ルーム
             </span>
-            <span className="px-2.5 py-1 bg-matcha-green border border-ink-black rounded-full font-label text-label-sm">
+            <span className="px-2.5 py-1 bg-matcha-green border border-ink-black rounded-sm font-label text-label-sm">
               {videoMode ? 'Video Mode Preview' : 'Demo Audio Preview'}
             </span>
           </div>
 
           <div>
-            <h1 className="font-headline text-headline-lg text-ink-black mb-1">
+            <h1 className="font-headline text-headline-lg text-ink-black text-balance mb-1">
               Kyoto Izakaya Ordering &amp; Polite Requests
             </h1>
             <p className="font-body text-body-md text-ink-black">
@@ -109,7 +109,7 @@ export function CommunityHub({ user, onNavigate }: CommunityHubProps) {
               className="w-12 h-12 rounded-full object-cover border border-ink-black shrink-0"
             />
             <div>
-              <span className="font-label text-label-sm uppercase">
+              <span className="font-label text-label-sm tracking-wide">
                 Native Partner · 言語交換
               </span>
               <h2 className="font-title text-title-lg text-ink-black">Kenji Takahashi</h2>
@@ -135,8 +135,8 @@ export function CommunityHub({ user, onNavigate }: CommunityHubProps) {
       <section className="grid grid-cols-1 md:grid-cols-3 gap-6">
         <article className="bg-pure-white border border-ink-black rounded-lg p-6 flex flex-col justify-between gap-4">
           <div>
-            <span className="px-2 py-1 bg-golden-sand text-ink-black rounded-sm font-label text-label-sm">
-              STUDY GROUP
+            <span className="px-2 py-1 bg-golden-sand text-ink-black rounded-sm font-label text-label-sm tracking-wide">
+              Study Group
             </span>
             <h3 className="font-title text-title-md text-ink-black mt-3 mb-1">
               N4 Autumn Cohort · 東京組
@@ -158,8 +158,8 @@ export function CommunityHub({ user, onNavigate }: CommunityHubProps) {
 
         <article className="bg-pure-white border border-ink-black rounded-lg p-6 flex flex-col justify-between gap-4">
           <div>
-            <span className="px-2 py-1 bg-matcha-green text-ink-black rounded-sm font-label text-label-sm">
-              DISCUSSION
+            <span className="px-2 py-1 bg-matcha-green text-ink-black rounded-sm font-label text-label-sm tracking-wide">
+              Discussion
             </span>
             <h3 className="font-title text-title-md text-ink-black mt-3 mb-1">
               Pitch Accent Tips for Verbs
@@ -179,8 +179,8 @@ export function CommunityHub({ user, onNavigate }: CommunityHubProps) {
 
         <article className="bg-deep-indigo text-pure-white border border-ink-black rounded-lg p-6 flex flex-col justify-between gap-4">
           <div>
-            <span className="px-2 py-1 bg-sakura-pink text-ink-black rounded-sm font-label text-label-sm">
-              LEADERBOARD
+            <span className="px-2 py-1 bg-sakura-pink text-ink-black rounded-sm font-label text-label-sm tracking-wide">
+              Leaderboard
             </span>
             <h3 className="font-title text-title-md text-pure-white mt-3 mb-1">
               Weekly Study Challenge
@@ -220,7 +220,7 @@ export function CommunityHub({ user, onNavigate }: CommunityHubProps) {
                 <p className="font-label text-label-sm text-deep-indigo">
                   {p.author} · {p.time}
                 </p>
-                <p className="font-body text-body-md text-ink-black mt-1">{p.text}</p>
+                <p className="font-body text-body-md text-ink-black leading-relaxed mt-1">{p.text}</p>
               </div>
             ))}
           </div>

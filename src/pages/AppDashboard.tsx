@@ -62,7 +62,7 @@ export function AppDashboard({
   onOpenKanjiTab,
 }: AppDashboardProps) {
   const [hoveredDay, setHoveredDay] = useState<string | null>(null);
-  const firstName = user.name.split(' ')[0].toUpperCase();
+  const firstName = user.name.split(' ')[0];
   const remainingCount = STUDY_PLAN.length - completedTasks.filter((id) => STUDY_PLAN.some((t) => t.id === id)).length;
 
   return (
@@ -72,14 +72,14 @@ export function AppDashboard({
         <div className="lg:col-span-8 bg-deep-indigo text-pure-white border border-ink-black rounded-lg p-6 sm:p-8 flex flex-col justify-between gap-6">
           <div className="flex flex-wrap items-start justify-between gap-4">
             <div>
-              <span className="inline-block px-2 py-1 bg-sakura-pink text-ink-black rounded-sm font-label text-label-sm uppercase mb-2">
+              <span className="inline-block px-2.5 py-1 bg-sakura-pink text-ink-black rounded-sm font-label text-label-sm tracking-wide mb-2">
                 おはようございます · Good Morning, {firstName}
               </span>
-              <h1 className="font-headline text-headline-lg text-pure-white">
+              <h1 className="font-headline text-headline-lg text-pure-white text-balance">
                 Continue JLPT {user.level}: Polite Requests &amp; Travel Kanji
               </h1>
             </div>
-            <span className="font-headline text-display-md text-golden-sand" aria-hidden="true">
+            <span className="font-headline text-display-md leading-none text-golden-sand" aria-hidden="true">
               旅
             </span>
           </div>
@@ -114,7 +114,7 @@ export function AppDashboard({
         <div className="lg:col-span-4 bg-golden-sand text-ink-black border border-ink-black rounded-lg p-6 sm:p-8 flex flex-col justify-between gap-4">
           <div>
             <div className="flex items-center justify-between gap-2 mb-2">
-              <span className="font-label text-label-sm uppercase">
+              <span className="font-label text-label-sm tracking-wide">
                 Recommended Next · 弱点対策
               </span>
               <span className="px-2 py-0.5 bg-pure-white text-ink-black rounded-sm font-label text-label-sm tabular-nums whitespace-nowrap">
@@ -167,7 +167,7 @@ export function AppDashboard({
                     className="flex items-center gap-4 text-left min-w-0 flex-1"
                   >
                     <span
-                      className={`w-10 h-10 shrink-0 rounded-sm flex items-center justify-center font-headline text-headline-sm ${task.stampClass}`}
+                      className={`w-10 h-10 shrink-0 rounded-sm flex items-center justify-center font-headline text-headline-sm leading-none ${task.stampClass}`}
                     >
                       {task.stamp}
                     </span>
@@ -262,7 +262,7 @@ export function AppDashboard({
             </div>
             <div className="grid grid-cols-7 gap-2 text-center mt-1">
               {WEEKLY_BARS.map((b) => (
-                <span key={b.day} className="font-label text-[11px] text-light-on-surface-variant">
+                <span key={b.day} className="font-label text-label-sm text-light-on-surface-variant">
                   {b.day.slice(0, 1)}
                 </span>
               ))}
@@ -275,7 +275,7 @@ export function AppDashboard({
       <section className="bg-washi-white border border-ink-black rounded-lg p-6 sm:p-8 flex flex-col gap-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <span className="inline-block px-2 py-1 bg-golden-sand text-ink-black rounded-sm font-label text-label-sm uppercase mb-1">
+            <span className="inline-block px-2.5 py-1 bg-golden-sand text-ink-black rounded-sm font-label text-label-sm tracking-wide mb-1">
               Quick Reference Charts · 文字一覧
             </span>
             <h2 className="font-headline text-headline-md text-ink-black">
@@ -355,7 +355,7 @@ export function AppDashboard({
       <section className="grid grid-cols-1 md:grid-cols-2 gap-6">
         <div className="bg-sakura-pink text-ink-black border border-ink-black rounded-lg p-6 sm:p-8 flex flex-col justify-between gap-4">
           <div>
-            <span className="px-2 py-1 bg-pure-white text-ink-black rounded-sm font-label text-label-sm uppercase">
+            <span className="px-2.5 py-1 bg-pure-white text-ink-black rounded-sm font-label text-label-sm tracking-wide">
               AI Sensei · 先生
             </span>
             <h2 className="font-headline text-headline-md text-ink-black mt-2 mb-1">
@@ -377,7 +377,7 @@ export function AppDashboard({
 
         <div className="bg-sky-blue text-ink-black border border-ink-black rounded-lg p-6 sm:p-8 flex flex-col justify-between gap-4">
           <div>
-            <span className="px-2 py-1 bg-pure-white text-ink-black rounded-sm font-label text-label-sm uppercase">
+            <span className="px-2.5 py-1 bg-pure-white text-ink-black rounded-sm font-label text-label-sm tracking-wide">
               Live Voice Room · 会話
             </span>
             <h2 className="font-headline text-headline-md text-ink-black mt-2 mb-1">

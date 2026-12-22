@@ -69,12 +69,14 @@ export function AuthOnboarding({
             className="flex items-center gap-2 text-left"
           >
             <span
-              className="w-7 h-7 bg-japanese-vermilion text-pure-white rounded-xs flex items-center justify-center font-headline text-label-md"
+              className="w-7 h-7 bg-japanese-vermilion text-pure-white rounded-xs flex items-center justify-center font-headline text-sm font-bold leading-none"
               aria-hidden="true"
             >
               日
             </span>
-            <span className="font-headline text-title-md text-pure-white">NIHONGO JOURNEY</span>
+            <span className="font-headline text-title-md text-pure-white tracking-[0.06em]">
+              NIHONGO JOURNEY
+            </span>
           </button>
           <button
             type="button"
@@ -86,10 +88,10 @@ export function AuthOnboarding({
         </div>
 
         <div className="flex flex-col gap-6">
-          <span className="inline-block self-start px-2 py-1 bg-sakura-pink text-ink-black rounded-sm font-label text-label-sm uppercase">
+          <span className="inline-block self-start px-2.5 py-1 bg-sakura-pink text-ink-black rounded-sm font-label text-label-sm tracking-wide">
             ようこそ · Welcome
           </span>
-          <h1 className="font-headline text-display-md-mobile md:text-display-md text-pure-white">
+          <h1 className="font-headline text-display-md-mobile md:text-display-md text-pure-white text-balance">
             Shape your daily Japanese study ritual.
           </h1>
           <p className="font-body text-body-md text-washi-white">
@@ -126,7 +128,7 @@ export function AuthOnboarding({
               role="tab"
               aria-selected={tab === 'register'}
               onClick={() => setTab('register')}
-              className={`px-4 py-2 rounded-sm font-label text-label-md transition-colors ${
+              className={`px-4 py-2 rounded-sm font-label text-label-md whitespace-nowrap transition-colors ${
                 tab === 'register'
                   ? 'bg-deep-indigo text-pure-white'
                   : 'bg-washi-white text-ink-black border border-ink-black hover:bg-hairline/40'
@@ -139,7 +141,7 @@ export function AuthOnboarding({
               role="tab"
               aria-selected={tab === 'signin'}
               onClick={() => setTab('signin')}
-              className={`px-4 py-2 rounded-sm font-label text-label-md transition-colors ${
+              className={`px-4 py-2 rounded-sm font-label text-label-md whitespace-nowrap transition-colors ${
                 tab === 'signin'
                   ? 'bg-deep-indigo text-pure-white'
                   : 'bg-washi-white text-ink-black border border-ink-black hover:bg-hairline/40'
@@ -152,7 +154,7 @@ export function AuthOnboarding({
               role="tab"
               aria-selected={tab === 'placement'}
               onClick={() => setTab('placement')}
-              className={`px-4 py-2 rounded-sm font-label text-label-md transition-colors ${
+              className={`px-4 py-2 rounded-sm font-label text-label-md whitespace-nowrap transition-colors ${
                 tab === 'placement'
                   ? 'bg-golden-sand text-ink-black border border-ink-black'
                   : 'bg-golden-sand/70 text-ink-black hover:bg-golden-sand'
@@ -215,7 +217,7 @@ export function AuthOnboarding({
                       key={pace.minutes}
                       type="button"
                       onClick={() => setSelectedPace(pace)}
-                      className={`p-2 rounded-sm border border-ink-black font-body text-body-sm transition-colors ${
+                      className={`p-2.5 rounded-sm border border-ink-black font-label text-label-md transition-colors ${
                         selectedPace.minutes === pace.minutes
                           ? 'bg-matcha-green text-ink-black'
                           : 'bg-washi-white text-ink-black hover:bg-hairline/40'

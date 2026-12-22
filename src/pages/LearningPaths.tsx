@@ -31,10 +31,10 @@ export function LearningPaths({
           } mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center`}
         >
           <div className="lg:col-span-7 flex flex-col gap-4">
-            <span className="inline-block self-start px-2 py-1 bg-golden-sand text-ink-black rounded-sm font-label text-label-sm uppercase">
+            <span className="inline-block self-start px-2.5 py-1 bg-golden-sand text-ink-black rounded-sm font-label text-label-sm tracking-wide">
               Curriculum Explorer · 学習コース
             </span>
-            <h1 className="font-headline text-display-md-mobile md:text-display-md text-pure-white">
+            <h1 className="font-headline text-display-md-mobile md:text-display-md text-pure-white text-balance">
               Structured JLPT Learning Paths (N5–N1)
             </h1>
             <p className="font-body text-body-lg text-washi-white">
@@ -95,7 +95,7 @@ export function LearningPaths({
                 >
                   {current.badge}
                 </span>
-                <h2 className="font-headline text-headline-lg text-ink-black">{current.title}</h2>
+                <h2 className="font-headline text-headline-lg text-ink-black text-balance">{current.title}</h2>
               </div>
               <button
                 type="button"
@@ -108,30 +108,30 @@ export function LearningPaths({
 
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
               <div className="p-4 bg-washi-white border border-ink-black rounded-sm">
-                <p className="font-label text-label-sm text-light-on-surface-variant">Kanji</p>
-                <p className="font-headline text-headline-md text-ink-black tabular-nums">
+                <p className="font-label text-label-sm text-light-on-surface-variant mb-1">Kanji</p>
+                <p className="font-headline text-title-lg xl:text-headline-md text-ink-black tabular-nums whitespace-nowrap">
                   {current.kanji}
                 </p>
               </div>
               <div className="p-4 bg-washi-white border border-ink-black rounded-sm">
-                <p className="font-label text-label-sm text-light-on-surface-variant">Vocabulary</p>
-                <p className="font-headline text-headline-md text-ink-black tabular-nums">
+                <p className="font-label text-label-sm text-light-on-surface-variant mb-1">Vocabulary</p>
+                <p className="font-headline text-title-lg xl:text-headline-md text-ink-black tabular-nums whitespace-nowrap">
                   {current.vocab}
                 </p>
               </div>
               <div className="p-4 bg-washi-white border border-ink-black rounded-sm">
-                <p className="font-label text-label-sm text-light-on-surface-variant">
-                  Grammar Patterns
+                <p className="font-label text-label-sm text-light-on-surface-variant mb-1">
+                  Grammar
                 </p>
-                <p className="font-headline text-headline-md text-ink-black tabular-nums">
+                <p className="font-headline text-title-lg xl:text-headline-md text-ink-black tabular-nums whitespace-nowrap">
                   {current.grammar}
                 </p>
               </div>
               <div className="p-4 bg-washi-white border border-ink-black rounded-sm">
-                <p className="font-label text-label-sm text-light-on-surface-variant">
-                  Study Duration
+                <p className="font-label text-label-sm text-light-on-surface-variant mb-1">
+                  Duration
                 </p>
-                <p className="font-headline text-headline-md text-ink-black tabular-nums">
+                <p className="font-headline text-title-lg xl:text-headline-md text-ink-black tabular-nums whitespace-nowrap">
                   {current.duration}
                 </p>
               </div>
@@ -172,7 +172,7 @@ export function LearningPaths({
 
           <aside className="lg:col-span-4 flex flex-col gap-6">
             <div className="bg-deep-indigo text-pure-white border border-ink-black rounded-md p-6 sm:p-8 flex flex-col gap-4">
-              <span className="px-2 py-1 self-start bg-golden-sand text-ink-black rounded-sm font-label text-label-sm uppercase">
+              <span className="px-2.5 py-1 self-start bg-golden-sand text-ink-black rounded-sm font-label text-label-sm tracking-wide">
                 Mock Exam · 模擬試験
               </span>
               <h3 className="font-headline text-headline-md text-pure-white">
@@ -189,7 +189,7 @@ export function LearningPaths({
             </div>
 
             <div className="bg-sky-blue text-ink-black border border-ink-black rounded-md p-6 sm:p-8 flex flex-col gap-2">
-              <span className="font-label text-label-sm uppercase">
+              <span className="font-label text-label-sm tracking-wide">
                 Progression · 次のステップ
               </span>
               <h3 className="font-title text-title-md text-ink-black">Next Milestone</h3>

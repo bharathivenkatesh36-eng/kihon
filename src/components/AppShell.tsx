@@ -115,22 +115,22 @@ export function AppShell({
             className="flex items-center gap-2 text-left"
           >
             <span
-              className="w-7 h-7 bg-japanese-vermilion text-pure-white rounded-xs flex items-center justify-center font-headline text-label-md shrink-0"
+              className="w-7 h-7 bg-japanese-vermilion text-pure-white rounded-xs flex items-center justify-center font-headline text-sm font-bold leading-none shrink-0"
               aria-hidden="true"
             >
               日
             </span>
-            <span className="font-headline text-title-md text-pure-white tracking-tight">
+            <span className="font-headline text-title-md text-pure-white tracking-[0.06em]">
               NIHONGO
             </span>
-            <span className="px-1.5 py-0.5 bg-golden-sand text-ink-black rounded-xs font-label text-label-sm">
+            <span className="px-1.5 py-0.5 bg-golden-sand text-ink-black rounded-xs font-label text-label-sm leading-none tabular-nums">
               {user.level}
             </span>
           </button>
 
           <nav className="flex flex-col gap-6">
             <div className="flex flex-col gap-1">
-              <span className="font-label text-label-sm text-golden-sand uppercase px-2 mb-0.5">
+              <span className="font-label text-label-sm text-golden-sand tracking-wide px-2 mb-0.5">
                 Learn · 学習
               </span>
               <button
@@ -172,7 +172,7 @@ export function AppShell({
             </div>
 
             <div className="flex flex-col gap-1">
-              <span className="font-label text-label-sm text-sky-blue uppercase px-2 mb-0.5">
+              <span className="font-label text-label-sm text-sky-blue tracking-wide px-2 mb-0.5">
                 Practice · 練習
               </span>
               <button
@@ -187,7 +187,7 @@ export function AppShell({
             </div>
 
             <div className="flex flex-col gap-1">
-              <span className="font-label text-label-sm text-sakura-pink uppercase px-2 mb-0.5">
+              <span className="font-label text-label-sm text-sakura-pink tracking-wide px-2 mb-0.5">
                 Community · コミュニティ
               </span>
               <button
@@ -202,7 +202,7 @@ export function AppShell({
             </div>
 
             <div className="flex flex-col gap-1">
-              <span className="font-label text-label-sm text-matcha-green uppercase px-2 mb-0.5">
+              <span className="font-label text-label-sm text-matcha-green tracking-wide px-2 mb-0.5">
                 Personal · 個人
               </span>
               <button
@@ -285,7 +285,7 @@ export function AppShell({
                           className="w-full px-3 py-2.5 flex items-center justify-between gap-3 text-left hover:bg-washi-white transition-colors"
                         >
                           <div className="min-w-0">
-                            <p className="font-title text-label-lg text-ink-black truncate">
+                            <p className="font-title text-title-md text-ink-black truncate">
                               {item.title}
                             </p>
                             <p className="font-body text-body-sm text-light-on-surface-variant truncate">
@@ -319,7 +319,7 @@ export function AppShell({
               >
                 <Bell className="w-5 h-5" aria-hidden="true" />
                 {unreadCount > 0 && (
-                  <span className="absolute -top-0.5 -right-0.5 min-w-4 h-4 px-1 bg-light-primary text-pure-white rounded-full font-label text-[11px] leading-none flex items-center justify-center tabular-nums">
+                  <span className="absolute -top-0.5 -right-0.5 min-w-[18px] h-[18px] px-1 bg-light-primary text-pure-white rounded-full font-label text-xs font-semibold leading-none flex items-center justify-center tabular-nums">
                     {unreadCount}
                   </span>
                 )}
@@ -384,10 +384,10 @@ export function AppShell({
                 className="w-8 h-8 rounded-full object-cover border border-ink-black"
               />
               <div className="hidden md:block">
-                <p className="font-label text-label-md text-ink-black leading-none whitespace-nowrap">
+                <p className="font-label text-label-md font-semibold text-ink-black leading-snug whitespace-nowrap">
                   {displayName}
                 </p>
-                <p className="font-body text-body-sm text-light-on-surface-variant whitespace-nowrap">
+                <p className="font-body text-body-sm text-light-on-surface-variant leading-snug whitespace-nowrap">
                   JLPT {user.level} Track
                 </p>
               </div>
@@ -407,7 +407,7 @@ export function AppShell({
           type="button"
           onClick={() => onNavigate('dashboard')}
           aria-current={currentRoute === 'dashboard' ? 'page' : undefined}
-          className={`flex flex-col items-center justify-center font-label text-label-sm ${
+          className={`flex flex-col items-center justify-center gap-0.5 font-label text-label-sm leading-none ${
             currentRoute === 'dashboard' ? 'text-golden-sand' : 'text-washi-white'
           }`}
         >
@@ -418,7 +418,7 @@ export function AppShell({
           type="button"
           onClick={() => onNavigate('kanji')}
           aria-current={currentRoute === 'kanji' ? 'page' : undefined}
-          className={`flex flex-col items-center justify-center font-label text-label-sm ${
+          className={`flex flex-col items-center justify-center gap-0.5 font-label text-label-sm leading-none ${
             currentRoute === 'kanji' ? 'text-golden-sand' : 'text-washi-white'
           }`}
         >
@@ -429,7 +429,7 @@ export function AppShell({
           type="button"
           onClick={() => onNavigate('sensei')}
           aria-current={currentRoute === 'sensei' ? 'page' : undefined}
-          className={`flex flex-col items-center justify-center font-label text-label-sm ${
+          className={`flex flex-col items-center justify-center gap-0.5 font-label text-label-sm leading-none ${
             currentRoute === 'sensei' ? 'text-golden-sand' : 'text-washi-white'
           }`}
         >
@@ -440,7 +440,7 @@ export function AppShell({
           type="button"
           onClick={() => onNavigate('community')}
           aria-current={currentRoute === 'community' ? 'page' : undefined}
-          className={`flex flex-col items-center justify-center font-label text-label-sm ${
+          className={`flex flex-col items-center justify-center gap-0.5 font-label text-label-sm leading-none ${
             currentRoute === 'community' ? 'text-golden-sand' : 'text-washi-white'
           }`}
         >

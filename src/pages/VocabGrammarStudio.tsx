@@ -104,10 +104,10 @@ export function VocabGrammarStudio({ initialMod = 'vocab' }: VocabGrammarStudioP
       {/* Module Header & Switcher */}
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <span className="inline-block px-2 py-1 bg-golden-sand text-ink-black rounded-sm font-label text-label-sm uppercase mb-1">
+          <span className="inline-block px-2.5 py-1 bg-golden-sand text-ink-black rounded-sm font-label text-label-sm tracking-wide mb-1">
             Immersion Studio · 単語・文法・聴解・読解
           </span>
-          <h1 className="font-headline text-headline-lg text-ink-black">
+          <h1 className="font-headline text-headline-lg text-ink-black text-balance">
             Vocabulary, Grammar, Listening &amp; Reading
           </h1>
         </div>
@@ -157,15 +157,18 @@ export function VocabGrammarStudio({ initialMod = 'vocab' }: VocabGrammarStudioP
                 className="p-4 bg-washi-white border border-ink-black rounded-md flex flex-col gap-1.5"
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div className="flex items-center gap-3">
+                  <div className="flex items-baseline gap-2.5">
                     <span className="font-headline text-headline-sm text-ink-black">
-                      {entry.word} ({entry.reading})
+                      {entry.word}
+                    </span>
+                    <span className="font-jp text-body-md text-light-on-surface-variant">
+                      {entry.reading}
                     </span>
                     <button
                       type="button"
                       onClick={() => void handleSpeakVocab(entry.word, entry.reading)}
                       aria-label={`Play pronunciation for ${entry.word}`}
-                      className="p-1 text-deep-indigo hover:text-light-primary transition-colors"
+                      className="p-1 text-deep-indigo hover:text-light-primary transition-colors self-center"
                     >
                       <Volume2
                         className={`w-4 h-4 ${speakingWord === entry.word ? 'text-light-primary' : ''}`}
@@ -179,16 +182,21 @@ export function VocabGrammarStudio({ initialMod = 'vocab' }: VocabGrammarStudioP
                     </span>
                   </div>
                 </div>
-                <p className="font-body text-body-md text-ink-black">{entry.meaning}</p>
-                <p className="font-body text-body-sm text-light-on-surface-variant">
-                  {entry.exampleJp} — {entry.exampleEn}
-                </p>
+                <p className="font-body text-body-md font-medium text-ink-black">{entry.meaning}</p>
+                <div className="pt-1 border-t border-hairline/70 flex flex-col gap-0.5">
+                  <p className="font-jp text-body-md text-ink-black leading-relaxed">
+                    {entry.exampleJp}
+                  </p>
+                  <p className="font-body text-body-sm text-light-on-surface-variant">
+                    {entry.exampleEn}
+                  </p>
+                </div>
               </article>
             ))}
           </div>
 
           <div className="lg:col-span-5 bg-golden-sand text-ink-black border border-ink-black rounded-lg p-6 sm:p-8 flex flex-col gap-4 self-start">
-            <span className="font-label text-label-sm uppercase">
+            <span className="font-label text-label-sm tracking-wide">
               Counters &amp; Numbers · 助数詞
             </span>
             <h3 className="font-headline text-headline-md text-ink-black">
@@ -196,17 +204,22 @@ export function VocabGrammarStudio({ initialMod = 'vocab' }: VocabGrammarStudioP
             </h3>
             <div className="flex flex-col gap-2">
               {[
-                { c: '〜つ (ひとつ・ふたつ)', d: 'General items' },
-                { c: '〜本 (いっぽん・にほん)', d: 'Long cylindrical objects' },
-                { c: '〜枚 (いちまい・にまい)', d: 'Flat sheets, tickets' },
-                { c: '〜人 (ひとり・ふたり)', d: 'People & guests' },
-                { c: '〜杯 (いっぱい・にはい)', d: 'Cups, bowls, drinks' },
+                { c: '〜つ', r: 'ひとつ・ふたつ', d: 'General items' },
+                { c: '〜本', r: 'いっぽん・にほん', d: 'Long cylindrical objects' },
+                { c: '〜枚', r: 'いちまい・にまい', d: 'Flat sheets, tickets' },
+                { c: '〜人', r: 'ひとり・ふたり', d: 'People & guests' },
+                { c: '〜杯', r: 'いっぱい・にはい', d: 'Cups, bowls, drinks' },
               ].map((item) => (
                 <div
                   key={item.c}
-                  className="p-3 bg-pure-white border border-ink-black rounded-sm flex flex-wrap justify-between gap-2 items-center"
+                  className="p-3 bg-pure-white border border-ink-black rounded-sm flex flex-wrap justify-between gap-2 items-baseline"
                 >
-                  <span className="font-headline text-title-md">{item.c}</span>
+                  <div className="flex items-baseline gap-2">
+                    <span className="font-headline text-title-lg text-ink-black">{item.c}</span>
+                    <span className="font-jp text-body-sm text-light-on-surface-variant">
+                      {item.r}
+                    </span>
+                  </div>
                   <span className="font-body text-body-sm text-light-on-surface-variant">
                     {item.d}
                   </span>
@@ -221,10 +234,10 @@ export function VocabGrammarStudio({ initialMod = 'vocab' }: VocabGrammarStudioP
       {mod === 'grammar' && (
         <section className="grid grid-cols-1 lg:grid-cols-12 gap-6">
           <div className="lg:col-span-7 bg-matcha-green/30 border border-ink-black rounded-lg p-6 sm:p-8 flex flex-col gap-4">
-            <span className="self-start px-2 py-1 bg-pure-white border border-ink-black rounded-sm font-label text-label-sm uppercase">
+            <span className="self-start px-2.5 py-1 bg-pure-white border border-ink-black rounded-sm font-label text-label-sm tracking-wide">
               Grammar Academy · 文法
             </span>
-            <h2 className="font-headline text-headline-md text-ink-black">
+            <h2 className="font-headline text-headline-md text-ink-black text-balance">
               Visual Sentence Breakdown: 〜ていただけませんか
             </h2>
             <div className="flex flex-wrap gap-2 items-center">
@@ -313,10 +326,10 @@ export function VocabGrammarStudio({ initialMod = 'vocab' }: VocabGrammarStudioP
         <section className="bg-sky-blue text-ink-black border border-ink-black rounded-lg p-6 sm:p-8 flex flex-col gap-6">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div>
-              <span className="px-2 py-1 bg-pure-white border border-ink-black rounded-sm font-label text-label-sm uppercase">
+              <span className="px-2.5 py-1 bg-pure-white border border-ink-black rounded-sm font-label text-label-sm tracking-wide">
                 Listening Studio · 聴解ラボ
               </span>
-              <h2 className="font-headline text-headline-lg text-ink-black mt-2">
+              <h2 className="font-headline text-headline-lg text-ink-black text-balance mt-2">
                 Kyoto Shinkansen Platform Dialogue
               </h2>
             </div>
@@ -392,13 +405,13 @@ export function VocabGrammarStudio({ initialMod = 'vocab' }: VocabGrammarStudioP
           </div>
 
           <div className="bg-pure-white border border-ink-black rounded-md p-6">
-            <p className="font-label text-label-sm text-light-primary uppercase mb-1">
+            <p className="font-label text-label-sm text-light-primary tracking-wide mb-1.5">
               Synced Transcript &amp; Captions
             </p>
-            <p className="font-headline text-body-lg text-ink-black">
+            <p className="font-jp text-title-lg font-medium text-ink-black leading-relaxed">
               「すみません、京都行きの新幹線は何番線ですか。」
             </p>
-            <p className="font-body text-body-sm text-light-on-surface-variant">
+            <p className="font-body text-body-md text-light-on-surface-variant mt-1">
               &ldquo;Excuse me, which platform is the Shinkansen bound for Kyoto?&rdquo;
             </p>
           </div>
@@ -421,23 +434,33 @@ export function VocabGrammarStudio({ initialMod = 'vocab' }: VocabGrammarStudioP
                 {showFurigana ? 'Hide Furigana' : 'Show Furigana'}
               </button>
             </div>
-            <p className="font-headline text-headline-sm text-ink-black leading-relaxed">
-              {showFurigana
-                ? '十月になると、京都(きょうと)の寺(てら)や庭(にわ)は赤(あか)や金色(きんいろ)の葉(は)でとてもきれいになります。朝(あさ)早(はや)く歩(ある)くと、静(しず)かな空気(くうき)を感(かん)じることができます。'
-                : '十月になると、京都の寺や庭は赤や金色の葉でとてもきれいになります。朝早く歩くと、静かな空気を感じることができます。'}
+            <p className="font-jp text-lg sm:text-xl text-ink-black leading-[2.25] tracking-wide">
+              {showFurigana ? (
+                <>
+                  十月になると、<ruby>京都<rt>きょうと</rt></ruby>の<ruby>寺<rt>てら</rt></ruby>や
+                  <ruby>庭<rt>にわ</rt></ruby>は<ruby>赤<rt>あか</rt></ruby>や
+                  <ruby>金色<rt>きんいろ</rt></ruby>の<ruby>葉<rt>は</rt></ruby>でとてもきれいになります。
+                  <ruby>朝<rt>あさ</rt></ruby>
+                  <ruby>早<rt>はや</rt></ruby>く<ruby>歩<rt>ある</rt></ruby>くと、
+                  <ruby>静<rt>しず</rt></ruby>かな<ruby>空気<rt>くうき</rt></ruby>を
+                  <ruby>感<rt>かん</rt></ruby>じることができます。
+                </>
+              ) : (
+                '十月になると、京都の寺や庭は赤や金色の葉でとてもきれいになります。朝早く歩くと、静かな空気を感じることができます。'
+              )}
             </p>
-            <p className="font-body text-body-sm text-light-on-surface-variant pt-3 border-t border-hairline">
+            <p className="font-body text-body-md text-light-on-surface-variant pt-3 border-t border-hairline leading-relaxed">
               Translation: &ldquo;When October arrives, the temples and gardens of Kyoto become
               striking with red and golden leaves. Walking early in the morning, you can feel the
               quiet air.&rdquo;
             </p>
           </div>
           <div className="lg:col-span-4 bg-sakura-pink text-ink-black border border-ink-black rounded-lg p-6 sm:p-8 flex flex-col gap-2">
-            <span className="font-label text-label-sm uppercase">Culture &amp; Etiquette · 文化</span>
+            <span className="font-label text-label-sm tracking-wide">Culture &amp; Etiquette · 文化</span>
             <h3 className="font-headline text-headline-md text-ink-black">
               Temple &amp; Ryokan Etiquette
             </h3>
-            <p className="font-body text-body-md text-ink-black">
+            <p className="font-body text-body-md text-ink-black leading-relaxed">
               Remove shoes at the genkan before stepping onto tatami, and bow slightly when entering
               temple grounds.
             </p>

@@ -109,10 +109,10 @@ export function QuizArena({ onOpenKanjiTab, onGainXp }: QuizArenaProps) {
   return (
     <div className="max-w-6xl w-full mx-auto p-4 sm:p-6 lg:p-8 flex flex-col gap-8">
       <div>
-        <span className="inline-block px-2 py-1 bg-sakura-pink text-ink-black border border-ink-black rounded-sm font-label text-label-sm uppercase mb-1">
+        <span className="inline-block px-2.5 py-1 bg-sakura-pink text-ink-black border border-ink-black rounded-sm font-label text-label-sm tracking-wide mb-1">
           Exam &amp; SRS · クイズ・復習・JLPT
         </span>
-        <h1 className="font-headline text-headline-lg text-ink-black">
+        <h1 className="font-headline text-headline-lg text-ink-black text-balance">
           Quiz Arena, SRS Revision &amp; JLPT Mock Exams
         </h1>
       </div>
@@ -130,7 +130,7 @@ export function QuizArena({ onOpenKanjiTab, onGainXp }: QuizArenaProps) {
           </div>
 
           <div>
-            <h2 className="font-headline text-headline-md text-pure-white mb-4">
+            <h2 className="font-headline text-headline-md text-pure-white text-balance leading-snug mb-4">
               {currentQ.prompt}
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -198,13 +198,13 @@ export function QuizArena({ onOpenKanjiTab, onGainXp }: QuizArenaProps) {
             onClick={() => setCardFlipped((f) => !f)}
             className="p-8 bg-washi-white border border-ink-black rounded-md text-center hover:border-light-primary transition-colors"
           >
-            <p className="font-headline text-display-md text-ink-black">{currentCard.word}</p>
+            <p className="font-headline text-5xl leading-tight text-ink-black">{currentCard.word}</p>
             {cardFlipped ? (
-              <p className="font-body text-body-md text-light-primary mt-2">
+              <p className="font-jp text-body-md font-medium text-light-primary mt-3">
                 {currentCard.reading} · {currentCard.meaning} ({currentCard.level})
               </p>
             ) : (
-              <p className="font-body text-body-sm text-light-on-surface-variant mt-2">
+              <p className="font-body text-body-sm text-light-on-surface-variant mt-3">
                 Tap card to reveal reading &amp; meaning
               </p>
             )}
@@ -246,7 +246,7 @@ export function QuizArena({ onOpenKanjiTab, onGainXp }: QuizArenaProps) {
       <section className="bg-washi-white border border-ink-black rounded-lg p-6 sm:p-8 flex flex-col gap-6">
         <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-light-outline-variant">
           <div>
-            <span className="inline-block px-2 py-1 bg-golden-sand text-ink-black rounded-sm font-label text-label-sm uppercase mb-1">
+            <span className="inline-block px-2.5 py-1 bg-golden-sand text-ink-black rounded-sm font-label text-label-sm tracking-wide mb-1">
               Kana Speed Drill · かな練習
             </span>
             <h2 className="font-headline text-headline-md text-ink-black">
@@ -334,24 +334,24 @@ export function QuizArena({ onOpenKanjiTab, onGainXp }: QuizArenaProps) {
         </h2>
         <div className="grid grid-cols-1 sm:grid-cols-5 gap-4">
           <div className="p-4 bg-matcha-green border border-ink-black rounded-md">
-            <span className="font-label text-label-sm uppercase">N5 · Passed</span>
-            <p className="font-headline text-headline-md tabular-nums">92%</p>
+            <span className="font-label text-label-sm tracking-wide">N5 · Passed</span>
+            <p className="font-headline text-headline-md tabular-nums mt-0.5">92%</p>
           </div>
           <div className="p-4 bg-sky-blue border border-ink-black rounded-md">
-            <span className="font-label text-label-sm uppercase">N4 · In Progress</span>
-            <p className="font-headline text-headline-md tabular-nums">71%</p>
+            <span className="font-label text-label-sm tracking-wide">N4 · In Progress</span>
+            <p className="font-headline text-headline-md tabular-nums mt-0.5">71%</p>
           </div>
           <div className="p-4 bg-washi-white border border-ink-black rounded-md">
-            <span className="font-label text-label-sm uppercase">N3 · Locked</span>
-            <p className="font-body text-body-sm">Requires N4 80%</p>
+            <span className="font-label text-label-sm tracking-wide">N3 · Locked</span>
+            <p className="font-body text-body-sm mt-1">Requires N4 80%</p>
           </div>
           <div className="p-4 bg-washi-white border border-ink-black rounded-md">
-            <span className="font-label text-label-sm uppercase">N2 · Locked</span>
-            <p className="font-body text-body-sm">Requires N3 80%</p>
+            <span className="font-label text-label-sm tracking-wide">N2 · Locked</span>
+            <p className="font-body text-body-sm mt-1">Requires N3 80%</p>
           </div>
           <div className="p-4 bg-washi-white border border-ink-black rounded-md">
-            <span className="font-label text-label-sm uppercase">N1 · Locked</span>
-            <p className="font-body text-body-sm">Requires N2 80%</p>
+            <span className="font-label text-label-sm tracking-wide">N1 · Locked</span>
+            <p className="font-body text-body-sm mt-1">Requires N2 80%</p>
           </div>
         </div>
       </section>

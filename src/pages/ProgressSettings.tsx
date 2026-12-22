@@ -61,8 +61,10 @@ export function ProgressSettings({
               className="w-16 h-16 rounded-full object-cover border-2 border-golden-sand shrink-0"
             />
             <div>
-              <h1 className="font-headline text-headline-lg text-pure-white">{user.name}</h1>
-              <p className="font-body text-body-sm text-washi-white">
+              <h1 className="font-headline text-headline-lg text-pure-white leading-tight text-balance">
+                {user.name}
+              </h1>
+              <p className="font-body text-body-sm text-washi-white mt-1 tabular-nums">
                 JLPT {user.level} Track · {user.streakDays}-Day Streak · {user.kanjiMastered} Kanji
                 Mastered
               </p>
@@ -71,7 +73,7 @@ export function ProgressSettings({
 
           <div className="p-4 bg-ink-black border border-golden-sand/40 rounded-md flex flex-col gap-2">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="font-label text-label-sm text-golden-sand uppercase">
+              <span className="font-label text-label-sm text-golden-sand tracking-wide">
                 Platform Completion Certificate
               </span>
               <button
@@ -93,7 +95,7 @@ export function ProgressSettings({
         {/* Offline Downloads */}
         <div className="lg:col-span-5 bg-golden-sand text-ink-black border border-ink-black rounded-lg p-6 sm:p-8 flex flex-col justify-between gap-4">
           <div>
-            <span className="font-label text-label-sm uppercase">
+            <span className="font-label text-label-sm tracking-wide">
               Offline Study · オフライン学習
             </span>
             <h2 className="font-headline text-headline-md text-ink-black mt-1 mb-2">
@@ -104,7 +106,7 @@ export function ProgressSettings({
             </p>
           </div>
           <div className="flex flex-wrap items-center justify-between gap-2 p-3 bg-pure-white border border-ink-black rounded-sm">
-            <span className="font-label text-label-md">JLPT N4 Core Pack (42 MB)</span>
+            <span className="font-label text-label-md tabular-nums">JLPT N4 Core Pack (42 MB)</span>
             <button
               type="button"
               onClick={toggleN4Pack}
@@ -200,7 +202,7 @@ export function ProgressSettings({
             <div className="w-12 h-12 bg-japanese-vermilion text-pure-white rounded-sm flex items-center justify-center">
               <Award className="w-6 h-6" aria-hidden="true" />
             </div>
-            <span className="font-label text-label-sm text-deep-indigo uppercase">
+            <span className="font-label text-label-sm text-deep-indigo tracking-wide">
               Platform Completion Certificate
             </span>
             <h3 className="font-headline text-headline-lg text-ink-black">

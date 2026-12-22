@@ -32,12 +32,12 @@ export function PublicLayout({ currentRoute, onNavigate, children }: PublicLayou
             className="flex items-center gap-2 min-w-0 shrink-0 text-left"
           >
             <span
-              className="w-7 h-7 shrink-0 bg-japanese-vermilion text-pure-white rounded-xs flex items-center justify-center font-headline text-label-md"
+              className="w-7 h-7 shrink-0 bg-japanese-vermilion text-pure-white rounded-xs flex items-center justify-center font-headline text-sm font-bold leading-none"
               aria-hidden="true"
             >
               日
             </span>
-            <span className="font-headline text-title-md text-pure-white tracking-tight whitespace-nowrap truncate">
+            <span className="font-headline text-title-md text-pure-white tracking-[0.06em] whitespace-nowrap truncate">
               NIHONGO JOURNEY
             </span>
           </button>
@@ -127,12 +127,12 @@ export function PublicLayout({ currentRoute, onNavigate, children }: PublicLayou
             <div className="md:col-span-2 flex flex-col gap-2">
               <div className="flex items-center gap-2">
                 <span
-                  className="w-6 h-6 bg-japanese-vermilion text-pure-white rounded-xs flex items-center justify-center font-headline text-label-sm"
+                  className="w-6 h-6 bg-japanese-vermilion text-pure-white rounded-xs flex items-center justify-center font-headline text-xs font-bold leading-none"
                   aria-hidden="true"
                 >
                   日
                 </span>
-                <span className="font-headline text-title-md text-pure-white">
+                <span className="font-headline text-title-md text-pure-white tracking-[0.06em]">
                   NIHONGO JOURNEY
                 </span>
               </div>
@@ -142,7 +142,7 @@ export function PublicLayout({ currentRoute, onNavigate, children }: PublicLayou
               </p>
             </div>
             <div className="flex flex-col items-start gap-1">
-              <span className="font-label text-label-sm text-golden-sand uppercase mb-1">
+              <span className="font-label text-label-md text-golden-sand tracking-wide mb-1">
                 Platform
               </span>
               <button
@@ -168,7 +168,7 @@ export function PublicLayout({ currentRoute, onNavigate, children }: PublicLayou
               </button>
             </div>
             <div className="flex flex-col items-start gap-1">
-              <span className="font-label text-label-sm text-sakura-pink uppercase mb-1">
+              <span className="font-label text-label-md text-sakura-pink tracking-wide mb-1">
                 Administration
               </span>
               <button

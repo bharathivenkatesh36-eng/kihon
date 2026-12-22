@@ -60,12 +60,12 @@ export function AdminConsole({ onNavigate }: AdminConsoleProps) {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-[64px] flex items-center justify-between gap-4">
           <div className="flex items-center gap-2 min-w-0">
             <span
-              className="w-7 h-7 shrink-0 bg-japanese-vermilion text-pure-white rounded-xs flex items-center justify-center font-headline text-label-md"
+              className="w-7 h-7 shrink-0 bg-japanese-vermilion text-pure-white rounded-xs flex items-center justify-center font-headline text-sm font-bold leading-none"
               aria-hidden="true"
             >
               管
             </span>
-            <span className="font-headline text-title-md text-pure-white truncate">
+            <span className="font-headline text-title-md text-pure-white tracking-[0.05em] truncate">
               NIHONGO JOURNEY · ADMIN CONSOLE
             </span>
           </div>
@@ -92,7 +92,7 @@ export function AdminConsole({ onNavigate }: AdminConsoleProps) {
         {/* Top Metrics */}
         <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           <div className="bg-deep-indigo text-pure-white border border-ink-black rounded-md p-6">
-            <span className="font-label text-label-sm text-sky-blue uppercase">
+            <span className="font-label text-label-sm text-sky-blue tracking-wide">
               Active Learners (30D)
             </span>
             <p className="font-headline text-headline-lg text-pure-white tabular-nums mt-1">
@@ -100,17 +100,18 @@ export function AdminConsole({ onNavigate }: AdminConsoleProps) {
             </p>
           </div>
           <div className="bg-matcha-green text-ink-black border border-ink-black rounded-md p-6">
-            <span className="font-label text-label-sm uppercase">Published Modules</span>
+            <span className="font-label text-label-sm tracking-wide">Published Modules</span>
             <p className="font-headline text-headline-lg tabular-nums mt-1">{publishedCount}</p>
           </div>
           <div className="bg-golden-sand text-ink-black border border-ink-black rounded-md p-6">
-            <span className="font-label text-label-sm uppercase">Live Voice Rooms</span>
+            <span className="font-label text-label-sm tracking-wide">Live Voice Rooms</span>
             <p className="font-headline text-headline-lg tabular-nums mt-1">14</p>
           </div>
           <div className="bg-sakura-pink text-ink-black border border-ink-black rounded-md p-6">
-            <span className="font-label text-label-sm uppercase">Moderation Queue</span>
-            <p className="font-headline text-headline-lg tabular-nums mt-1">
-              {pendingItems.length} Pending
+            <span className="font-label text-label-sm tracking-wide">Moderation Queue</span>
+            <p className="font-headline text-headline-lg tabular-nums mt-1 flex items-baseline gap-2">
+              <span>{pendingItems.length}</span>
+              <span className="font-body text-body-sm font-medium">pending</span>
             </p>
           </div>
         </section>
