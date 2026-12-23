@@ -140,7 +140,11 @@ export default function App() {
       }
     };
     window.addEventListener('hashchange', onHashChange);
-    return () => window.removeEventListener('hashchange', onHashChange);
+    window.addEventListener('popstate', onHashChange);
+    return () => {
+      window.removeEventListener('hashchange', onHashChange);
+      window.removeEventListener('popstate', onHashChange);
+    };
   }, []);
 
   const navigate = useCallback((nextRoute: RouteId, sub?: string) => {
@@ -173,6 +177,20 @@ export default function App() {
       window.scrollTo({ top: 0, behavior: 'auto' });
     }
   }, []);
+
+  useEffect(() => {
+    const onMessage = (event: MessageEvent) => {
+      if (event.origin !== window.location.origin) return;
+      const data = event.data;
+      if (!data || typeof data !== 'object' || data.type !== 'nihongo-nav') return;
+      const nextRoute = data.route;
+      if (typeof nextRoute !== 'string' || !VALID_ROUTES.includes(nextRoute as RouteId)) return;
+      const sub = typeof data.sub === 'string' ? data.sub : undefined;
+      navigate(nextRoute as RouteId, sub);
+    };
+    window.addEventListener('message', onMessage);
+    return () => window.removeEventListener('message', onMessage);
+  }, [navigate]);
 
   const updateUser = useCallback((updates: Partial<UserProfile>) => {
     setUser((prev) => ({ ...prev, ...updates }));
@@ -247,19 +265,19 @@ export default function App() {
     return <AdminConsole onNavigate={navigate} />;
   }
 
-  if (route === 'home' || (route === 'paths' && !insideApp)) {
+  if (route === 'home') {
+    return <PublicHome />;
+  }
+
+  if (route === 'paths' && !insideApp) {
     return (
       <PublicLayout currentRoute={route} onNavigate={navigate}>
-        {route === 'home' ? (
-          <PublicHome onNavigate={navigate} />
-        ) : (
-          <LearningPaths
-            initialLevel="N5"
-            insideApp={false}
-            onStartPath={handleStartPath}
-            onNavigate={navigate}
-          />
-        )}
+        <LearningPaths
+          initialLevel="N5"
+          insideApp={false}
+          onStartPath={handleStartPath}
+          onNavigate={navigate}
+        />
       </PublicLayout>
     );
   }

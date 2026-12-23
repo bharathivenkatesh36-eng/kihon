@@ -8,22 +8,10 @@ import type {
 } from '../types';
 
 export const DESIGN_IMAGES = {
-  mtFujiHero:
-    'https://lh3.googleusercontent.com/aida/ALJJyrCxn_SIipXZUO_Sbgro_pQ8vCn9gwHi79BkuP5yA8FoDSTHsjAZ_V0A0sQ9H7hD2L1Gtm6sXmh29cq5e0fFhwgObMPIj8Rf7NmvKCfzVRKU7LwHSjqj9RjPtGjOQb7WSFKI529kPz4sAYfAONGHrwYp6jK4KjZ6CUHqLL9g8hyzeMYc_Fe-czbV-0X51mS53TfRV09poX-VendTWtMqGCkYDMJSQ1KBzbjaonYtq3RoVWJaHKcvev6WxU48',
-  tokyoTwilight:
-    'https://lh3.googleusercontent.com/aida/ALJJyrDqxxUv-3Xh7rl89PEA45Ic2Z4A9GqurS-LhFJy6La1udGcFJTPhEcxSF9x-V4Zu-AcYq3Nkce6ZQ7CM7k5Jl0Dh8kkCrDyWAScZcebGKJcxN6YLZZTmH09X9pp7G3_jEPD2FT8gh1GfbHqV7gcwlbexDapDOm64TZbGKwFvqUNmFpJ8GLfJdmO1Dy3yU-Yf2NY9gs7_Z_gk_OowwSvElx3yzGSkKDWOpHbhM1bwtSk96Me6lTHyeL7cLUGxsmNncmX6LE',
-  audioStudio:
-    'https://lh3.googleusercontent.com/aida/ALJJyrDmVP7796CzTPm7NrObYdsfr3yRWBqLSaXqBzpA46K-ND0tsqHvPlOoimgZzTM_yUiEaw8We_v_ceSMfm9alswKoEnAXCucfSQSUPbY7tiPtThvAXuzvHtlm8BaOZ3QL3Uozlc1rUEoxUhLgzhLeRESV-VaVUtiX02tp4bmEiTZTc4aXLGgS5Y3WJGWK2xIdzni5FyrxcHRim_WfGHxOWrXAA9snlb5iR44bqDD0Uwxn3yebu-JHRsnG20dCg',
-  matchaCafe:
-    'https://lh3.googleusercontent.com/aida/ALJJyrDCvzufB5zUcR9ukxqzcAAbJCidSI11VBTXuZCnMfJyhIZ3AXCaeWrTPRXJnLl49KXAr60H32L_NiU57D8zB80wqxJFzKbqi0syVuGV52Sh0kjQwI03j8Thdk0_Smini8a75I4i2wU0ZBSB51A410VeP9KqMUBoBZC6Bez8ayQn32VwmiYsmkkAE2OVmzOTF55kPIx_pBqIX948oZqwjXozttzMeD_ywVWUcXhLIueKE0VaL4dNZndRRMJPw-8A',
-  toriiSakura:
-    'https://lh3.googleusercontent.com/aida/ALJJyrClzoGxjhZv7rLJEj9m6bmUljOH6mKmlsSlDud9ANWqD5h-G5H2eHkmzjXmCM52lBXVwFY315nJjRbkLoXOsdoSJ2j8yjpjisbhvU6bIHR7BRGeXcVw_0REW4cWliCUn_YTrC4C8PqHCbe_MEYE6iqwK_398L9J3XMrkSLqR42tAqJtluPcXinevhX59efL2AOxUEOEJo2WQY9CdwQk9nE9g028esqKLEC6SEA4zwswGa45UVJ28-zjk3RTmVqx',
-  kyotoGarden:
-    'https://lh3.googleusercontent.com/aida/ALJJyrDgaR4qTKz7Y5_PCcZ0JQiC1cJiHE8m4RV4MP42NZKGv9_8Kl9qW1E_YZOgcMcY4F5xEVddIJgzqQxFQUhDTzDj5GkthLPeyOKKOf10ypsg_ZVLJnQnfw-d5t3js3up2b6dNKtgOJheitxVLsYdboTP28vn0s6rSueJcfhB7FXG5YzaJefpy7Cxa47TO38IfdbEmD1eqDo_v5DIWDhtqModUDSsYPPx4G7FWNtpjtdPMgCjwVcYtq5BvMWGEA',
-  avatarAoi:
-    'https://lh3.googleusercontent.com/aida/ALJJyrC3B6B2ebA740928yBZ9aoTgWZd3_tN5joZrqhTimeKN6Kg3qiFFfgNMrYb1s_rjy_G6l0I8BimhI7IpTLgIBxtQhZd3_HAlFHlPFms56anhyGAFIZpUPlLXho6W3I0q-Z9URxafDHJuL4KQiPNd9inLLi_1VlXlczheB9I3M2sTz1XpOlJxoRgGx1SOb8BU-MM9Z7805-5nG-mUmiuI4Sm0xskDB4lMKt9Y3aWEvnp-FeXCcCNzWw',
-  avatarKenji:
-    'https://lh3.googleusercontent.com/aida/ALJJyrDXzCRtBPzzokvfnOnTqq-65wws7XBe4kYnYm0uh65pAE8R4yLZw3i4b8nxutjjtjOrTNyZDnTr27E9cBmkojY5LS-1Su8ApjUbfEikHQePB-fECZzfK4BZ6sD17nhfjFo1ocv-isoBY_MpnkfL24Aa8xvg-UjfQ0XlgJ_N54XPg8ugP0e3LprBjTBqr0vPq541dmWIHsVtwJya33IZnNE0n798nms-D4TstxQ8156krYcTOi35ZA',
+  toriiSakura: '/images/torii-sakura.jpg',
+  kyotoGarden: '/images/kyoto-garden.jpg',
+  avatarAoi: '/images/avatar-aoi.png',
+  avatarKenji: '/images/avatar-kenji.jpg',
 };
 
 export const DEFAULT_USER_PROFILE: UserProfile = {

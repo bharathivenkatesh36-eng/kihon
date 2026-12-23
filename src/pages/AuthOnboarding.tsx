@@ -1,4 +1,4 @@
-import { type FormEvent, useState } from 'react';
+import { type FormEvent, useEffect, useState } from 'react';
 import { ArrowRight } from 'lucide-react';
 import type { JLPTLevel, RouteId, UserProfile } from '../types';
 import { DESIGN_IMAGES } from '../data/nihongoData';
@@ -25,6 +25,9 @@ export function AuthOnboarding({
   onNavigate,
 }: AuthOnboardingProps) {
   const [tab, setTab] = useState<'register' | 'signin' | 'placement'>(initialTab);
+  useEffect(() => {
+    setTab(initialTab);
+  }, [initialTab]);
   const [name, setName] = useState(user.name);
   const [email, setEmail] = useState(user.email);
   const [password, setPassword] = useState('••••••••••••');
