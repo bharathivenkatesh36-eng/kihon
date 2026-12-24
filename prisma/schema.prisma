@@ -1,0 +1,102 @@
+generator client {
+  provider   = "prisma-client-js"
+  engineType = "client"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  USER
+  ADMIN
+}
+
+enum UserStatus {
+  ACTIVE
+  SUSPENDED
+}
+
+enum JLPTLevel {
+  N5
+  N4
+  N3
+  N2
+  N1
+}
+
+model User {
+  id              String           @id @default(cuid())
+  email           String           @unique @db.VarChar(254)
+  passwordHash    String
+  role            UserRole         @default(USER)
+  status          UserStatus       @default(ACTIVE)
+  emailVerifiedAt DateTime?
+  createdAt       DateTime         @default(now())
+  updatedAt       DateTime         @updatedAt
+  profile         LearnerProfile?
+  sessions        Session[]
+  enrollments     PathEnrollment[]
+  placementAttempts PlacementAttempt[]
+
+  @@index([createdAt])
+}
+
+model LearnerProfile {
+  id                    String    @id @default(cuid())
+  userId                String    @unique
+  displayName           String    @db.VarChar(80)
+  currentLevel          JLPTLevel @default(N5)
+  targetLevel           JLPTLevel @default(N5)
+  dailyMinutesGoal      Int       @default(30)
+  paceLabel             String    @default("30 min · Steady")
+  dailyReminder         Boolean   @default(true)
+  voiceRoomAlerts       Boolean   @default(true)
+  onboardingCompletedAt DateTime?
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
+  user                  User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Session {
+  id        String   @id @default(cuid())
+  tokenHash String   @unique
+  userId    String
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+  lastSeenAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([expiresAt])
+}
+
+model PlacementAttempt {
+  id                String    @id @default(cuid())
+  userId            String
+  score             Int
+  totalQuestions    Int
+  recommendedLevel JLPTLevel
+  answers           Json
+  createdAt         DateTime  @default(now())
+  user              User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
+}
+
+model LearningPath {
+  level       JLPTLevel        @id
+  content     Json
+  enrollments PathEnrollment[]
+}
+
+model PathEnrollment {
+  userId    String
+  level     JLPTLevel
+  startedAt DateTime     @default(now())
+  user      User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  path      LearningPath @relation(fields: [level], references: [level])
+
+  @@id([userId, level])
+}

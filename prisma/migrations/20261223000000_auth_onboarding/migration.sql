@@ -1,0 +1,17 @@
+CREATE TYPE "UserRole" AS ENUM ('USER','ADMIN');
+CREATE TYPE "UserStatus" AS ENUM ('ACTIVE','SUSPENDED');
+CREATE TYPE "JLPTLevel" AS ENUM ('N5','N4','N3','N2','N1');
+CREATE TABLE "User" ("id" TEXT NOT NULL,"email" VARCHAR(254) NOT NULL,"passwordHash" TEXT NOT NULL,"role" "UserRole" NOT NULL DEFAULT 'USER',"status" "UserStatus" NOT NULL DEFAULT 'ACTIVE',"emailVerifiedAt" TIMESTAMP(3),"createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,"updatedAt" TIMESTAMP(3) NOT NULL,CONSTRAINT "User_pkey" PRIMARY KEY ("id"));
+CREATE TABLE "LearnerProfile" ("id" TEXT NOT NULL,"userId" TEXT NOT NULL,"displayName" VARCHAR(80) NOT NULL,"currentLevel" "JLPTLevel" NOT NULL DEFAULT 'N5',"targetLevel" "JLPTLevel" NOT NULL DEFAULT 'N5',"dailyMinutesGoal" INTEGER NOT NULL DEFAULT 30,"paceLabel" TEXT NOT NULL DEFAULT '30 min · Steady',"dailyReminder" BOOLEAN NOT NULL DEFAULT true,"voiceRoomAlerts" BOOLEAN NOT NULL DEFAULT true,"onboardingCompletedAt" TIMESTAMP(3),"createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,"updatedAt" TIMESTAMP(3) NOT NULL,CONSTRAINT "LearnerProfile_pkey" PRIMARY KEY ("id"));
+CREATE TABLE "Session" ("id" TEXT NOT NULL,"tokenHash" TEXT NOT NULL,"userId" TEXT NOT NULL,"expiresAt" TIMESTAMP(3) NOT NULL,"createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,"lastSeenAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,CONSTRAINT "Session_pkey" PRIMARY KEY ("id"));
+CREATE TABLE "PlacementAttempt" ("id" TEXT NOT NULL,"userId" TEXT NOT NULL,"score" INTEGER NOT NULL,"totalQuestions" INTEGER NOT NULL,"recommendedLevel" "JLPTLevel" NOT NULL,"answers" JSONB NOT NULL,"createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,CONSTRAINT "PlacementAttempt_pkey" PRIMARY KEY ("id"));
+CREATE UNIQUE INDEX "User_email_key" ON "User"("email");
+CREATE INDEX "User_createdAt_idx" ON "User"("createdAt");
+CREATE UNIQUE INDEX "LearnerProfile_userId_key" ON "LearnerProfile"("userId");
+CREATE UNIQUE INDEX "Session_tokenHash_key" ON "Session"("tokenHash");
+CREATE INDEX "Session_userId_idx" ON "Session"("userId");
+CREATE INDEX "Session_expiresAt_idx" ON "Session"("expiresAt");
+CREATE INDEX "PlacementAttempt_userId_createdAt_idx" ON "PlacementAttempt"("userId","createdAt");
+ALTER TABLE "LearnerProfile" ADD CONSTRAINT "LearnerProfile_userId_fkey" FOREIGN KEY ("userId") REFERENCES "User"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+ALTER TABLE "Session" ADD CONSTRAINT "Session_userId_fkey" FOREIGN KEY ("userId") REFERENCES "User"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+ALTER TABLE "PlacementAttempt" ADD CONSTRAINT "PlacementAttempt_userId_fkey" FOREIGN KEY ("userId") REFERENCES "User"("id") ON DELETE CASCADE ON UPDATE CASCADE;

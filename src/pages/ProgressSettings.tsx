@@ -8,12 +8,14 @@ interface ProgressSettingsProps {
   user: UserProfile;
   onUpdateUser: (updates: Partial<UserProfile>) => void;
   onResetWorkspace: () => void;
+  onSignOut: () => void;
 }
 
 export function ProgressSettings({
   user,
   onUpdateUser,
   onResetWorkspace,
+  onSignOut,
 }: ProgressSettingsProps) {
   const [showCertModal, setShowCertModal] = useState(false);
   const [showDeleteModal, setShowDeleteModal] = useState(false);
@@ -257,6 +259,13 @@ export function ProgressSettings({
           </div>
         </div>
       )}
+      <button
+        type="button"
+        onClick={onSignOut}
+        className="self-start px-6 py-2.5 min-h-[44px] border border-ink-black rounded-sm font-label text-label-lg"
+      >
+        Sign Out
+      </button>
     </div>
   );
 }

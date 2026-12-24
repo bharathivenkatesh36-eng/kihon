@@ -1,12 +1,13 @@
-import { useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
+import { authApi } from '../lib/authApi';
 import type { JLPTLevel, RouteId } from '../types';
-import { DESIGN_IMAGES, JLPT_PATHS } from '../data/nihongoData';
+import { DESIGN_IMAGES, type JLPTPathInfo } from '../data/nihongoData';
 import { SafeImage } from '../components/SafeImage';
 
 interface LearningPathsProps {
   initialLevel?: JLPTLevel;
   insideApp?: boolean;
-  onStartPath: (level: JLPTLevel) => void;
+  onStartPath: (level: JLPTLevel) => void | Promise<void>;
   onNavigate: (route: RouteId) => void;
 }
 
@@ -19,7 +20,45 @@ export function LearningPaths({
   onNavigate,
 }: LearningPathsProps) {
   const [activeLevel, setActiveLevel] = useState<JLPTLevel>(initialLevel);
-  const current = JLPT_PATHS[activeLevel];
+  const [paths, setPaths] = useState<Awaited<ReturnType<typeof authApi.paths>>['paths'] | null>(null);
+  const [error, setError] = useState('');
+  const [busy, setBusy] = useState(false);
+
+  const load = useCallback(() => {
+    setError('');
+    authApi.paths().then((r) => setPaths(r.paths)).catch(() => setError('Could not load learning paths.'));
+  }, []);
+  useEffect(load, [load]);
+
+  const active = paths?.find((p) => p.level === activeLevel);
+  const current: JLPTPathInfo | undefined = active?.content;
+
+  const start = async () => {
+    setBusy(true);
+    setError('');
+    try {
+      await onStartPath(activeLevel);
+    } catch {
+      setError('Could not start this path. Please try again.');
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  if (!paths || !current) {
+    return (
+      <div className="flex-1 p-8 font-body">
+        {error ? (
+          <div role="alert">
+            <p>{error}</p>
+            <button type="button" onClick={load} className="mt-2 underline">Retry</button>
+          </div>
+        ) : (
+          <p role="status">{paths ? 'No learning paths are available yet.' : 'Loading learning paths…'}</p>
+        )}
+      </div>
+    );
+  }
 
   return (
     <div className="flex-1">
@@ -64,7 +103,8 @@ export function LearningPaths({
           className="flex flex-wrap items-center gap-3 border-b border-ink-black pb-4 mb-8"
         >
           {LEVELS.map((lvl) => {
-            const info = JLPT_PATHS[lvl];
+            const info = paths.find((p) => p.level === lvl)?.content;
+            if (!info) return null;
             const isSelected = activeLevel === lvl;
             return (
               <button
@@ -85,6 +125,8 @@ export function LearningPaths({
           })}
         </div>
 
+        {error && <p role="alert" className="mb-4 p-3 bg-sakura-pink rounded-sm">{error}</p>}
+
         {/* Active Level Detail Sheet */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
           <div className="lg:col-span-8 bg-pure-white border border-ink-black rounded-md p-6 sm:p-8 flex flex-col gap-8">
@@ -99,10 +141,11 @@ export function LearningPaths({
               </div>
               <button
                 type="button"
-                onClick={() => onStartPath(current.level)}
+                onClick={start}
+                disabled={busy}
                 className="inline-flex items-center justify-center px-6 py-2 min-h-[40px] bg-light-primary text-light-on-primary rounded-sm font-label text-label-lg hover:opacity-90 whitespace-nowrap"
               >
-                Start This Path
+                {active?.startedAt ? 'Continue This Path' : 'Start This Path'}
               </button>
             </div>
 

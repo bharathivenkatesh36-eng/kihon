@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import type { JLPTLevel, KanjiTab, RouteId, UserProfile } from './types';
 import { DEFAULT_USER_PROFILE } from './data/nihongoData';
+import { authApi, toUserProfile, type AuthUser } from './lib/authApi';
 import { PublicLayout } from './components/PublicLayout';
 import { AppShell } from './components/AppShell';
 import { PublicHome } from './pages/PublicHome';
@@ -17,6 +18,8 @@ import { AdminConsole } from './pages/AdminConsole';
 
 const STORAGE_USER_KEY = 'nihongo_journey_user_v1';
 const STORAGE_TASKS_KEY = 'nihongo_journey_tasks_v1';
+
+const PROTECTED: RouteId[] = ['dashboard', 'kanji', 'studio', 'quiz', 'community', 'sensei', 'settings', 'admin'];
 
 const VALID_ROUTES: RouteId[] = [
   'home',
@@ -69,11 +72,6 @@ function loadCompletedTasks(): string[] {
 export default function App() {
   const initial = parseHashRoute();
   const [route, setRoute] = useState<RouteId>(initial.route);
-  const [insideApp, setInsideApp] = useState<boolean>(() =>
-    ['dashboard', 'kanji', 'studio', 'quiz', 'community', 'sensei', 'settings'].includes(
-      initial.route,
-    ),
-  );
   const [authTab, setAuthTab] = useState<'register' | 'signin' | 'placement'>(
     initial.route === 'auth' &&
       (initial.sub === 'signin' || initial.sub === 'placement' || initial.sub === 'register')
@@ -99,6 +97,23 @@ export default function App() {
 
   const [user, setUser] = useState<UserProfile>(() => loadUserProfile());
   const [completedTasks, setCompletedTasks] = useState<string[]>(() => loadCompletedTasks());
+
+  const [account, setAccount] = useState<AuthUser | null>(null);
+  const [sessionReady, setSessionReady] = useState(false);
+  const insideApp = account !== null;
+
+  // Server data wins; local-only demo stats are kept only for the same account.
+  const signIn = useCallback((next: AuthUser) => {
+    setAccount(next);
+    setUser((prev) => ({
+      ...(prev.email === next.email ? prev : DEFAULT_USER_PROFILE),
+      ...toUserProfile(next),
+    }));
+  }, []);
+
+  useEffect(() => {
+    authApi.me().then((r) => signIn(r.user)).catch(() => {}).finally(() => setSessionReady(true));
+  }, [signIn]);
 
   useEffect(() => {
     try {
@@ -149,13 +164,6 @@ export default function App() {
 
   const navigate = useCallback((nextRoute: RouteId, sub?: string) => {
     setRoute(nextRoute);
-    if (nextRoute === 'home') {
-      setInsideApp(false);
-    } else if (
-      ['dashboard', 'kanji', 'studio', 'quiz', 'community', 'sensei', 'settings'].includes(nextRoute)
-    ) {
-      setInsideApp(true);
-    }
 
     if (nextRoute === 'auth') {
       setAuthTab(sub === 'signin' || sub === 'placement' ? sub : 'register');
@@ -196,6 +204,19 @@ export default function App() {
     setUser((prev) => ({ ...prev, ...updates }));
   }, []);
 
+  const signOut = useCallback(async () => {
+    try {
+      await authApi.logout();
+    } catch {
+      window.alert('Could not sign out. Please try again.');
+      return;
+    }
+    setAccount(null);
+    setUser(DEFAULT_USER_PROFILE);
+    setCompletedTasks([]);
+    navigate('home');
+  }, [navigate]);
+
   const gainXp = useCallback((amount: number) => {
     setUser((prev) => ({ ...prev, xp: prev.xp + amount }));
   }, []);
@@ -207,15 +228,16 @@ export default function App() {
   }, []);
 
   const handleStartPath = useCallback(
-    (level: JLPTLevel) => {
-      updateUser({ level });
+    async (level: JLPTLevel) => {
       if (insideApp) {
+        signIn((await authApi.startPath(level)).user);
         navigate('dashboard');
       } else {
+        updateUser({ level });
         navigate('auth', 'register');
       }
     },
-    [insideApp, navigate, updateUser],
+    [insideApp, navigate, signIn, updateUser],
   );
 
   const handleOpenKanjiTab = useCallback(
@@ -250,18 +272,26 @@ export default function App() {
     }
   }, []);
 
-  if (route === 'auth') {
+  if (route !== 'home' && !sessionReady) {
+    return <p role="status" className="p-8 font-body">Loading…</p>;
+  }
+
+  const needsSignIn = PROTECTED.includes(route) && !account;
+
+  if (route === 'auth' || needsSignIn) {
     return (
       <AuthOnboarding
-        initialTab={authTab}
+        initialTab={needsSignIn ? 'signin' : authTab}
         user={user}
         onSaveProfile={updateUser}
+        onAuthenticated={signIn}
+        signedIn={insideApp}
         onNavigate={navigate}
       />
     );
   }
 
-  if (route === 'admin') {
+  if (route === 'admin' && account?.role === 'ADMIN') {
     return <AdminConsole onNavigate={navigate} />;
   }
 
@@ -289,6 +319,7 @@ export default function App() {
       onNavigate={navigate}
       onSelectKanjiFromSearch={handleSelectKanjiFromSearch}
     >
+      {route === 'admin' && <p className="p-8 font-body">Admin access is required.</p>}
       {route === 'dashboard' && (
         <AppDashboard
           user={user}
@@ -320,7 +351,16 @@ export default function App() {
       {route === 'settings' && (
         <ProgressSettings
           user={user}
-          onUpdateUser={updateUser}
+          onUpdateUser={(updates) => {
+            updateUser(updates);
+            const { dailyReminder, voiceRoomAlerts } = updates;
+            if (dailyReminder !== undefined || voiceRoomAlerts !== undefined) {
+              authApi.updateProfile({ dailyReminder, voiceRoomAlerts }).catch(() => {
+                window.alert('Could not save that setting.');
+              });
+            }
+          }}
+          onSignOut={signOut}
           onResetWorkspace={handleResetWorkspace}
         />
       )}

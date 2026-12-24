@@ -1,13 +1,34 @@
+import 'dotenv/config';
 import express from 'express';
+import cookieParser from 'cookie-parser';
+import { authRouter } from './src/routes/auth';
+import { onboardingRouter } from './src/routes/onboarding';
+import { pathsRouter } from './src/routes/paths';
+import { rateLimit } from 'express-rate-limit';
+import { requireAuth, requireSameOrigin } from './src/auth/middleware';
 import path from 'path';
 import fs from 'fs';
-import dotenv from 'dotenv';
 import { GoogleGenAI } from '@google/genai';
 
-dotenv.config();
 
-const app = express();
+export const app = express();
+app.disable('x-powered-by');
+// Set TRUST_PROXY=1 behind one reverse proxy so rate limits see real client IPs.
+if (process.env.TRUST_PROXY) app.set('trust proxy', Number(process.env.TRUST_PROXY));
+app.use((req, res, next) => {
+  res.set({
+    'X-Content-Type-Options': 'nosniff',
+    'X-Frame-Options': 'SAMEORIGIN',
+    'Referrer-Policy': 'strict-origin-when-cross-origin',
+  });
+  if (req.path.startsWith('/api/')) res.set('Cache-Control', 'no-store');
+  next();
+});
 app.use(express.json({ limit: '1mb' }));
+app.use(cookieParser());
+app.use('/api/auth', authRouter);
+app.use('/api/onboarding', onboardingRouter);
+app.use('/api/paths', pathsRouter);
 
 const PORT = Number(process.env.PORT) || 3000;
 
@@ -65,9 +86,9 @@ const senseiResponseSchema = {
   required: ['badge', 'summary', 'cards'],
 };
 
-app.post('/api/sensei', async (req, res) => {
-  const question = typeof req.body?.question === 'string' ? req.body.question.trim() : '';
-  const level = typeof req.body?.level === 'string' ? req.body.level.trim() : 'JLPT N4';
+app.post('/api/sensei', requireSameOrigin, requireAuth, rateLimit({ windowMs: 60 * 1000, limit: 15, message: { error: 'Too many questions. Please wait a minute.' } }), async (req, res) => {
+  const question = typeof req.body?.question === 'string' ? req.body.question.trim().slice(0, 1000) : '';
+  const level = typeof req.body?.level === 'string' ? req.body.level.trim().slice(0, 20) : 'JLPT N4';
   const history = Array.isArray(req.body?.history) ? req.body.history.slice(-6) : [];
 
   if (!question) {
@@ -91,7 +112,7 @@ app.post('/api/sensei', async (req, res) => {
         const r = m as { role?: unknown; text?: unknown };
         return typeof r.role === 'string' && typeof r.text === 'string';
       })
-      .map((m: { role: string; text: string }) => `${m.role === 'user' ? 'Learner' : 'Sensei'}: ${m.text}`)
+      .map((m: { role: string; text: string }) => `${m.role === 'user' ? 'Learner' : 'Sensei'}: ${m.text.slice(0, 1000)}`)
       .join('\n');
 
     const prompt = contextText
@@ -122,11 +143,24 @@ app.post('/api/sensei', async (req, res) => {
   } catch (err: unknown) {
     const message = err instanceof Error ? err.message : 'Unable to reach AI Sensei right now.';
     console.error('[api/sensei] error:', message);
-    res.status(500).json({ error: `AI Sensei request failed: ${message}` });
+    res.status(500).json({ error: 'AI Sensei request failed. Please try again.' });
   }
 });
 
+app.use('/api', (_req, res) => {
+  res.status(404).json({ error: 'Not found.' });
+});
+app.use((err: Error & { status?: number }, _req: express.Request, res: express.Response, _next: express.NextFunction) => {
+  const status = err.status && err.status < 500 ? err.status : 500;
+  if (status === 500) console.error('[server]', err.message);
+  res.status(status).json({ error: status === 500 ? 'Something went wrong. Please try again.' : 'Invalid request body.' });
+});
+
 async function startServer() {
+  const production = process.env.NODE_ENV === 'production';
+  const missing = ['DATABASE_URL', ...(production ? ['APP_ORIGIN'] : [])].filter((key) => !process.env[key]);
+  if (missing.length) throw new Error(`Missing environment variables: ${missing.join(', ')}`);
+  if (production && !fs.existsSync(path.resolve('dist/index.html'))) throw new Error('Run "npm run build" first.');
   const isProd = process.env.NODE_ENV === 'production';
 
   if (!isProd) {
@@ -140,7 +174,7 @@ async function startServer() {
     const distPath = path.resolve(process.cwd(), 'dist');
     if (fs.existsSync(distPath)) {
       app.use(express.static(distPath));
-      app.get('/{*splat}', (_req, res) => {
+      app.get('*', (_req, res) => {
         res.sendFile(path.join(distPath, 'index.html'));
       });
     }
@@ -151,7 +185,9 @@ async function startServer() {
   });
 }
 
-startServer().catch((err) => {
-  console.error('Failed to start server:', err);
-  process.exit(1);
-});
+if (process.env.NODE_ENV !== 'test') {
+  startServer().catch((err) => {
+    console.error('Failed to start server:', err);
+    process.exit(1);
+  });
+}

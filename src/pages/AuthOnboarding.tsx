@@ -3,13 +3,18 @@ import { ArrowRight } from 'lucide-react';
 import type { JLPTLevel, RouteId, UserProfile } from '../types';
 import { DESIGN_IMAGES } from '../data/nihongoData';
 import { SafeImage } from '../components/SafeImage';
+import { authApi, type AuthUser } from '../lib/authApi';
 
 interface AuthOnboardingProps {
   initialTab?: 'register' | 'signin' | 'placement';
   user: UserProfile;
   onSaveProfile: (updates: Partial<UserProfile>) => void;
   onNavigate: (route: RouteId) => void;
+  onAuthenticated: (user: AuthUser) => void;
+  signedIn: boolean;
 }
+
+type Questions = Awaited<ReturnType<typeof authApi.placementQuestions>>['questions'];
 
 const LEVELS: JLPTLevel[] = ['N5', 'N4', 'N3', 'N2', 'N1'];
 const PACES = [
@@ -23,43 +28,77 @@ export function AuthOnboarding({
   user,
   onSaveProfile,
   onNavigate,
+  onAuthenticated,
+  signedIn,
 }: AuthOnboardingProps) {
   const [tab, setTab] = useState<'register' | 'signin' | 'placement'>(initialTab);
   useEffect(() => {
     setTab(initialTab);
   }, [initialTab]);
-  const [name, setName] = useState(user.name);
-  const [email, setEmail] = useState(user.email);
-  const [password, setPassword] = useState('••••••••••••');
+  const [name, setName] = useState('');
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
   const [selectedLevel, setSelectedLevel] = useState<JLPTLevel>(user.level);
   const [selectedPace, setSelectedPace] = useState(
     PACES.find((p) => p.minutes === user.dailyMinutesGoal) ?? PACES[1],
   );
-  const [placementAnswer, setPlacementAnswer] = useState<number | null>(null);
+  const [questions, setQuestions] = useState<Questions>([]);
+  const [answers, setAnswers] = useState<Record<string, string>>({});
+  const [result, setResult] = useState<{ score: number; total: number; level: JLPTLevel } | null>(null);
+  const [error, setError] = useState('');
+  const [busy, setBusy] = useState(false);
+
+  useEffect(() => setError(''), [tab]);
+  useEffect(() => {
+    if (tab !== 'placement' || questions.length) return;
+    authApi.placementQuestions().then((r) => setQuestions(r.questions)).catch((e) => setError(e.message));
+  }, [tab, questions.length]);
+
+  const run = async (task: () => Promise<void>) => {
+    setBusy(true);
+    setError('');
+    try {
+      await task();
+    } catch (e) {
+      setError(e instanceof Error ? e.message : 'Something went wrong. Please try again.');
+    } finally {
+      setBusy(false);
+    }
+  };
+  const toAnswers = () => Object.entries(answers).map(([questionId, choiceId]) => ({ questionId, choiceId }));
 
   const handleRegister = (e: FormEvent) => {
     e.preventDefault();
-    onSaveProfile({
-      name: name.trim() || user.name,
-      email: email.trim() || user.email,
-      level: selectedLevel,
-      dailyMinutesGoal: selectedPace.minutes,
-      paceLabel: selectedPace.label,
+    run(async () => {
+      const minutes = selectedPace.minutes;
+      let { user: account } = await authApi.register({ name, email, password, targetLevel: selectedLevel, dailyMinutesGoal: minutes });
+      // The account exists now, so a failure below must not send the user back to registration.
+      try {
+        account = (await authApi.completeOnboarding(selectedLevel, minutes)).user;
+        // A placement taken before signing up is saved to the new account.
+        if (result) account = (await authApi.submitPlacement(toAnswers())).user ?? account;
+      } catch (e) {
+        console.warn('Onboarding was not fully saved', e);
+      }
+      onAuthenticated(account);
+      onNavigate('dashboard');
     });
-    onNavigate('dashboard');
   };
 
   const handleSignIn = (e: FormEvent) => {
     e.preventDefault();
-    onSaveProfile({ email: email.trim() || user.email });
-    onNavigate('dashboard');
+    run(async () => {
+      onAuthenticated((await authApi.login(email, password)).user);
+      onNavigate('dashboard');
+    });
   };
 
-  const handlePlacementStart = () => {
-    const recommended: JLPTLevel = placementAnswer === 1 ? 'N4' : 'N5';
-    onSaveProfile({ level: recommended });
-    onNavigate('dashboard');
-  };
+  const handlePlacementSubmit = () =>
+    run(async () => {
+      const r = await authApi.submitPlacement(toAnswers());
+      setResult({ score: r.score, total: r.totalQuestions, level: r.recommendedLevel });
+      if (r.user) onAuthenticated(r.user);
+    });
 
   return (
     <div className="bg-washi-white text-ink-black font-body min-h-screen grid grid-cols-1 lg:grid-cols-12">
@@ -113,8 +152,7 @@ export function AuthOnboarding({
         </div>
 
         <p className="font-body text-body-sm text-washi-white">
-          Preview workspace: your account &amp; placement selections are saved locally in your
-          browser.
+          Your account and placement results are saved securely to your profile.
         </p>
       </aside>
 
@@ -167,6 +205,10 @@ export function AuthOnboarding({
             </button>
           </div>
 
+          {error && (
+            <p role="alert" className="p-3 bg-sakura-pink rounded-sm font-body text-body-sm">{error}</p>
+          )}
+
           {tab === 'register' && (
             <form onSubmit={handleRegister} className="flex flex-col gap-6">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -174,6 +216,9 @@ export function AuthOnboarding({
                   <span className="font-label text-label-md text-ink-black">Learner Name</span>
                   <input
                     type="text"
+                    required
+                    minLength={2}
+                    maxLength={80}
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     className="w-full px-4 py-2 min-h-[40px] bg-pure-white border border-ink-black rounded-sm font-body text-body-md"
@@ -183,12 +228,27 @@ export function AuthOnboarding({
                   <span className="font-label text-label-md text-ink-black">Email Address</span>
                   <input
                     type="email"
+                  required
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     className="w-full px-4 py-2 min-h-[40px] bg-pure-white border border-ink-black rounded-sm font-body text-body-md"
                   />
                 </label>
               </div>
+
+              <label className="flex flex-col gap-1">
+                <span className="font-label text-label-md text-ink-black">Password (12+ characters)</span>
+                <input
+                  type="password"
+                  required
+                  minLength={12}
+                  maxLength={128}
+                  autoComplete="new-password"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  className="w-full px-4 py-2 min-h-[40px] bg-pure-white border border-ink-black rounded-sm font-body text-body-md"
+                />
+              </label>
 
               <div className="flex flex-col gap-2">
                 <span className="font-label text-label-md text-ink-black">
@@ -235,6 +295,7 @@ export function AuthOnboarding({
               <div className="pt-2 flex flex-wrap items-center justify-between gap-4">
                 <button
                   type="submit"
+                  disabled={busy}
                   className="inline-flex items-center justify-center gap-2 px-6 py-2.5 min-h-[44px] bg-light-primary text-light-on-primary rounded-sm font-label text-label-lg hover:opacity-90"
                 >
                   <span>Enter Learning Workspace</span>
@@ -257,6 +318,7 @@ export function AuthOnboarding({
                 <span className="font-label text-label-md text-ink-black">Email Address</span>
                 <input
                   type="email"
+                  required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   className="w-full px-4 py-2 min-h-[40px] bg-pure-white border border-ink-black rounded-sm font-body text-body-md"
@@ -266,6 +328,8 @@ export function AuthOnboarding({
                 <span className="font-label text-label-md text-ink-black">Password</span>
                 <input
                   type="password"
+                  required
+                  autoComplete="current-password"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   className="w-full px-4 py-2 min-h-[40px] bg-pure-white border border-ink-black rounded-sm font-body text-body-md"
@@ -273,6 +337,7 @@ export function AuthOnboarding({
               </label>
               <button
                 type="submit"
+                  disabled={busy}
                 className="inline-flex items-center justify-center gap-2 px-6 py-2.5 min-h-[44px] bg-light-primary text-light-on-primary rounded-sm font-label text-label-lg hover:opacity-90"
               >
                 Sign In to Workspace
@@ -282,58 +347,45 @@ export function AuthOnboarding({
 
           {tab === 'placement' && (
             <div className="flex flex-col gap-4">
-              <span className="inline-block self-start px-2 py-1 bg-sakura-pink text-ink-black rounded-sm font-label text-label-sm">
-                Quick Placement · 実力チェック
-              </span>
-              <h2 className="font-headline text-headline-md text-ink-black">
-                Which sentence politely asks someone to wait a moment?
-              </h2>
-              <div className="flex flex-col gap-2">
-                {[
-                  'A. ちょっと待て！',
-                  'B. 少々お待ちいただけますか。',
-                  'C. 待たない方がいい。',
-                ].map((opt, idx) => {
-                  const isPicked = placementAnswer === idx;
-                  const isCorrect = idx === 1;
-                  return (
-                    <button
-                      key={opt}
-                      type="button"
-                      onClick={() => setPlacementAnswer(idx)}
-                      className={`text-left p-4 border border-ink-black rounded-sm font-body text-body-md transition-colors ${
-                        isPicked
-                          ? isCorrect
-                            ? 'bg-matcha-green text-ink-black'
-                            : 'bg-sakura-pink text-ink-black'
-                          : 'bg-washi-white hover:bg-sky-blue/30'
-                      }`}
-                    >
-                      {opt}
-                    </button>
-                  );
-                })}
-              </div>
-              {placementAnswer !== null && (
-                <p className="font-body text-body-sm text-deep-indigo">
-                  {placementAnswer === 1 ? (
-                    <>
-                      Recommended track: <strong>JLPT N4 Elementary</strong> — you already
-                      recognize polite Keigo requests!
-                    </>
-                  ) : (
-                    <>
-                      Recommended track: <strong>JLPT N5 Beginner</strong> — option B (少々お待ちいただけますか) is the polite Keigo request.
-                    </>
-                  )}
+              <h2 className="font-headline text-headline-md">Quick Placement · 実力チェック</h2>
+              {questions.map((q, i) => (
+                <fieldset key={q.id} className="flex flex-col gap-2">
+                  <legend className="font-body text-body-md mb-2">{i + 1}. {q.prompt}</legend>
+                  <div className="flex flex-wrap gap-2">
+                    {q.choices.map((c) => (
+                      <button
+                        key={c.id}
+                        type="button"
+                        aria-pressed={answers[q.id] === c.id}
+                        onClick={() => {
+                          setAnswers((prev) => ({ ...prev, [q.id]: c.id }));
+                          setResult(null);
+                        }}
+                        className={`px-4 py-2 border border-ink-black rounded-sm ${answers[q.id] === c.id ? 'bg-sky-blue' : 'bg-washi-white'}`}
+                      >
+                        {c.text}
+                      </button>
+                    ))}
+                  </div>
+                </fieldset>
+              ))}
+              {result && (
+                <p role="status" className="font-body text-body-md text-deep-indigo">
+                  Score {result.score}/{result.total}. Recommended track: <strong>JLPT {result.level}</strong>
                 </p>
               )}
               <button
                 type="button"
-                onClick={handlePlacementStart}
-                className="inline-flex items-center justify-center px-6 py-2.5 min-h-[44px] bg-deep-indigo text-pure-white rounded-sm font-label text-label-lg hover:opacity-90"
+                disabled={busy || (!result && (!questions.length || Object.keys(answers).length < questions.length))}
+                onClick={() => {
+                  if (!result) return handlePlacementSubmit();
+                  setSelectedLevel(result.level);
+                  if (signedIn) onNavigate('dashboard');
+                  else setTab('register');
+                }}
+                className="px-6 py-2.5 min-h-[44px] bg-deep-indigo text-pure-white rounded-sm font-label text-label-lg disabled:opacity-50"
               >
-                Start Recommended Track
+                {!result ? 'Check My Level' : signedIn ? 'Start Recommended Track' : 'Create Account to Save'}
               </button>
             </div>
           )}
