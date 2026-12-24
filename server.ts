@@ -27,10 +27,19 @@ app.use((req, res, next) => {
 });
 app.use(express.json({ limit: '1mb' }));
 app.use(cookieParser());
-app.use('/api/auth', authRouter);
-app.use('/api/onboarding', onboardingRouter);
-app.use('/api/paths', pathsRouter);
-app.use('/api/social', socialRouter);
+const requireDatabase: express.RequestHandler = (_req, res, next) => {
+  if (!process.env.DATABASE_URL) {
+    res.status(503).json({
+      error: 'Database is not configured. Set DATABASE_URL in Settings > Secrets to enable accounts and saved data.',
+    });
+    return;
+  }
+  next();
+};
+app.use('/api/auth', requireDatabase, authRouter);
+app.use('/api/onboarding', requireDatabase, onboardingRouter);
+app.use('/api/paths', requireDatabase, pathsRouter);
+app.use('/api/social', requireDatabase, socialRouter);
 
 const PORT = Number(process.env.PORT) || 3000;
 
@@ -88,7 +97,7 @@ const senseiResponseSchema = {
   required: ['badge', 'summary', 'cards'],
 };
 
-app.post('/api/sensei', requireSameOrigin, requireAuth, rateLimit({ windowMs: 60 * 1000, limit: 15, message: { error: 'Too many questions. Please wait a minute.' } }), async (req, res) => {
+app.post('/api/sensei', requireSameOrigin, requireDatabase, requireAuth, rateLimit({ windowMs: 60 * 1000, limit: 15, message: { error: 'Too many questions. Please wait a minute.' } }), async (req, res) => {
   const question = typeof req.body?.question === 'string' ? req.body.question.trim().slice(0, 1000) : '';
   const level = typeof req.body?.level === 'string' ? req.body.level.trim().slice(0, 20) : 'JLPT N4';
   const history = Array.isArray(req.body?.history) ? req.body.history.slice(-6) : [];
@@ -161,7 +170,10 @@ app.use((err: Error & { status?: number }, _req: express.Request, res: express.R
 async function startServer() {
   const production = process.env.NODE_ENV === 'production';
   const missing = ['DATABASE_URL', ...(production ? ['APP_ORIGIN'] : [])].filter((key) => !process.env[key]);
-  if (missing.length) throw new Error(`Missing environment variables: ${missing.join(', ')}`);
+  if (missing.length) {
+    if (production) throw new Error(`Missing environment variables: ${missing.join(', ')}`);
+    console.warn(`[server] Missing environment variables (${missing.join(', ')}). Database-backed API routes will return 503 until configured.`);
+  }
   if (production && !fs.existsSync(path.resolve('dist/index.html'))) throw new Error('Run "npm run build" first.');
   const isProd = process.env.NODE_ENV === 'production';
 
