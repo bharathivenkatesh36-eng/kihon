@@ -11,4 +11,4 @@
 | POST | /api/sensei | yes | tutor reply |
 
 ## Friends and study groups (sign-in required, under /api/social)
-`GET /me` · `POST /friends {code}` · `PATCH|DELETE /friends/:id` · `POST /groups {name,level,description?}` · `GET /groups/:id` · `POST /groups/:id/invites {userId}` · `POST /groups/:id/respond {accept}` · `PATCH|DELETE /groups/:id/members/:userId` · `GET /groups/:id/messages?before=` · `POST /groups/:id/messages {body}`
+`POST /blocks {userId}` · `DELETE /blocks/:userId` · `PATCH|DELETE /groups/:id` (owner) · `POST /groups/:id/owner {userId}` · `GET /me` · `POST /friends {code}` · `PATCH|DELETE /friends/:id` · `POST /groups {name,level,description?}` · `GET /groups/:id` · `POST /groups/:id/invites {userId}` · `POST /groups/:id/respond {accept}` · `PATCH|DELETE /groups/:id/members/:userId` · `GET /groups/:id/messages?before=` · `POST /groups/:id/messages {body}`

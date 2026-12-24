@@ -3,6 +3,7 @@ import { useCallback, useEffect, useState, type FormEvent } from 'react';
 type Overview = {
   friendCode: string;
   friends: Array<{ id: string; name: string; linkId: string; status: 'friend' | 'sent' | 'received' }>;
+  blocked?: Array<{ id: string; name: string }>;
   groups: Array<{ id: string; name: string; level: string; joined: boolean }>;
 };
 type Group = {
@@ -28,7 +29,7 @@ const field = 'px-3 py-1.5 border border-ink-black rounded-sm bg-pure-white font
 
 export function StudyGroups() {
   const [data, setData] = useState<Overview | null>(null);
-  const [openId, setOpenId] = useState('');
+  const [openId, setOpenId] = useState(() => sessionStorage.getItem('kihon.group') ?? '');
   const [group, setGroup] = useState<Group | null>(null);
   const [messages, setMessages] = useState<Message[]>([]);
   const [error, setError] = useState('');
@@ -51,6 +52,8 @@ export function StudyGroups() {
     }
   }, [openId]);
 
+  useEffect(() => sessionStorage.setItem('kihon.group', openId), [openId]);
+
   const refresh = useCallback(() => load().catch((e: Error) => setError(e.message)), [load]);
   useEffect(() => {
     refresh();
@@ -63,7 +66,7 @@ export function StudyGroups() {
     setError('');
     try {
       await task();
-      await load();
+      await load().catch(() => {});
       return true;
     } catch (e) {
       setError((e as Error).message);
@@ -86,6 +89,9 @@ export function StudyGroups() {
     );
   }
 
+  const block = (userId: string, who: string) => {
+    if (window.confirm(`Block ${who}? This ends your friendship and hides your messages from each other.`)) act(() => call('/blocks', 'POST', { userId }));
+  };
   const invitable = data.friends.filter((f) => f.status === 'friend' && !group?.members.some((m) => m.id === f.id));
 
   return (
@@ -105,7 +111,14 @@ export function StudyGroups() {
             <span className="flex gap-2">
               {f.status === 'received' && <button type="button" disabled={busy} className={button} onClick={() => act(() => call(`/friends/${f.linkId}`, 'PATCH'))}>Accept</button>}
               <button type="button" disabled={busy} className={button} onClick={() => act(() => call(`/friends/${f.linkId}`, 'DELETE'))}>Remove</button>
+              <button type="button" disabled={busy} className={button} onClick={() => block(f.id, f.name)}>Block</button>
             </span>
+          </div>
+        ))}
+        {data.blocked?.map((b) => (
+          <div key={b.id} className="flex items-center justify-between gap-2">
+            <span>{b.name} (blocked)</span>
+            <button type="button" disabled={busy} className={button} onClick={() => act(() => call(`/blocks/${b.id}`, 'DELETE'))}>Unblock</button>
           </div>
         ))}
       </div>
@@ -150,6 +163,10 @@ export function StudyGroups() {
                       {m.role === 'ADMIN' ? 'Remove admin' : 'Make admin'}
                     </button>
                   )}
+                  {group.myRole === 'OWNER' && m.id !== group.myId && m.joined && (
+                    <button type="button" disabled={busy} className={button} onClick={() => window.confirm(`Make ${m.name} the owner?`) && act(() => call(`/groups/${group.id}/owner`, 'POST', { userId: m.id }))}>Make owner</button>
+                  )}
+                  {m.id !== group.myId && <button type="button" disabled={busy} className={button} onClick={() => block(m.id, m.name)}>Block</button>}
                   {m.role !== 'OWNER' && (m.id === group.myId || group.myRole === 'OWNER' || (group.myRole === 'ADMIN' && m.role === 'MEMBER')) && (
                     <button type="button" className={button} onClick={() => act(() => call(`/groups/${group.id}/members/${m.id}`, 'DELETE'))}>
                       {m.id === group.myId ? 'Leave' : 'Remove'}
@@ -158,6 +175,27 @@ export function StudyGroups() {
                 </span>
               </div>
             ))}
+            {group.myRole === 'OWNER' && (
+              <details key={group.id}>
+                <summary className="cursor-pointer font-label text-label-sm">Edit group</summary>
+                <form
+                  className="flex flex-col gap-2 pt-2"
+                  onSubmit={(e) => {
+                    e.preventDefault();
+                    const values = Object.fromEntries(new FormData(e.currentTarget));
+                    act(() => call(`/groups/${group.id}`, 'PATCH', values));
+                  }}
+                >
+                  <input name="name" aria-label="Edit name" required minLength={2} maxLength={60} defaultValue={group.name} className={field} />
+                  <input name="description" aria-label="Edit description" maxLength={300} defaultValue={group.description} className={field} />
+                  <select name="level" aria-label="Edit level" defaultValue={group.level} className={field}>
+                    {['N5', 'N4', 'N3', 'N2', 'N1'].map((l) => <option key={l}>{l}</option>)}
+                  </select>
+                  <button type="submit" disabled={busy} className={button}>Save changes</button>
+                  <button type="button" disabled={busy} className={button} onClick={() => window.confirm(`Delete ${group.name} and all its messages?`) && act(async () => { await call(`/groups/${group.id}`, 'DELETE'); setOpenId(''); })}>Delete group</button>
+                </form>
+              </details>
+            )}
             {group.myRole !== 'MEMBER' && invitable.map((f) => (
               <button key={f.id} type="button" disabled={busy} className={button} onClick={() => act(() => call(`/groups/${group.id}/invites`, 'POST', { userId: f.id }))}>Invite {f.name}</button>
             ))}

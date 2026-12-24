@@ -71,3 +71,65 @@ describe('friends and study groups', () => {
     expect((await ben.call('get', `/groups/${id}/messages`)).status).toBe(404);
   });
 });
+
+describe('blocking', () => {
+  it('ends the friendship, refuses new requests and invites, and can be undone', async () => {
+    const { aki, ben } = await friends();
+    const { id } = (await aki.call('post', '/groups', { name: 'Circle', level: 'N5' })).body;
+    const benCode = (await ben.me()).friendCode;
+    const akiCode = (await aki.me()).friendCode;
+    expect((await aki.call('post', '/blocks', { userId: ben.id })).status).toBe(201);
+    expect(await prisma.friendship.count()).toBe(0);
+    expect((await ben.call('post', '/friends', { code: akiCode })).status).toBe(404);
+    expect((await aki.call('post', '/friends', { code: benCode })).status).toBe(404);
+    expect((await aki.call('post', `/groups/${id}/invites`, { userId: ben.id })).status).toBe(403);
+    expect((await ben.me()).blocked).toEqual([]);
+    await ben.call('delete', `/blocks/${aki.id}`);
+    expect((await aki.me()).blocked).toHaveLength(1);
+    await aki.call('delete', `/blocks/${ben.id}`);
+    expect((await ben.call('post', '/friends', { code: akiCode })).status).toBe(201);
+  });
+});
+
+describe('group lifecycle', () => {
+  async function group() {
+    const { aki, ben } = await friends();
+    const { id } = (await aki.call('post', '/groups', { name: 'Circle', level: 'N5' })).body;
+    await aki.call('post', `/groups/${id}/invites`, { userId: ben.id });
+    await ben.call('post', `/groups/${id}/respond`, { accept: true });
+    return { aki, ben, id: id as string };
+  }
+  const owners = (groupId: string) => prisma.groupMember.count({ where: { groupId, role: 'OWNER' } });
+
+  it('lets only the owner edit and delete, removing messages too', async () => {
+    const { aki, ben, id } = await group();
+    await ben.call('post', `/groups/${id}/messages`, { body: 'hi' });
+    await aki.call('patch', `/groups/${id}/members/${ben.id}`, { role: 'ADMIN' });
+    expect((await ben.call('patch', `/groups/${id}`, { name: 'Mine', level: 'N1' })).status).toBe(403);
+    expect((await ben.call('delete', `/groups/${id}`)).status).toBe(403);
+    expect((await aki.call('patch', `/groups/${id}`, { name: 'x', level: 'N9' })).status).toBe(400);
+    expect((await aki.call('patch', `/groups/${id}`, { name: 'Renamed', level: 'N4' })).status).toBe(200);
+    expect((await aki.call('delete', `/groups/${id}`)).status).toBe(204);
+    expect(await prisma.groupMessage.count()).toBe(0);
+    expect(await prisma.groupMember.count()).toBe(0);
+  });
+
+  it('keeps exactly one owner through transfer, then lets the old owner leave', async () => {
+    const { aki, ben, id } = await group();
+    expect((await ben.call('post', `/groups/${id}/owner`, { userId: ben.id })).status).toBe(403);
+    expect((await aki.call('post', `/groups/${id}/owner`, { userId: 'nobody' })).status).toBe(409);
+    expect(await owners(id)).toBe(1);
+    expect((await aki.call('delete', `/groups/${id}/members/${aki.id}`)).status).toBe(403);
+    await Promise.all([1, 2].map(() => aki.call('post', `/groups/${id}/owner`, { userId: ben.id })));
+    expect(await owners(id)).toBe(1);
+    expect((await aki.call('delete', `/groups/${id}/members/${aki.id}`)).status).toBe(204);
+    await expect(prisma.groupMember.create({ data: { groupId: id, userId: aki.id, role: 'OWNER' } })).rejects.toThrow();
+  });
+
+  it('hides messages between blocked members who share a group', async () => {
+    const { aki, ben, id } = await group();
+    await ben.call('post', `/groups/${id}/messages`, { body: 'hi' });
+    await aki.call('post', '/blocks', { userId: ben.id });
+    expect((await aki.call('get', `/groups/${id}/messages`)).body.messages).toEqual([]);
+  });
+});

@@ -39,6 +39,8 @@ model User {
   sessions        Session[]
   enrollments     PathEnrollment[]
   friendCode      String           @unique @default(dbgenerated("substr(md5((random())::text), 1, 12)"))
+  blocksMade      Block[]          @relation("blocker")
+  blocksReceived  Block[]          @relation("blocked")
   friendshipsA    Friendship[]     @relation("friendA")
   friendshipsB    Friendship[]     @relation("friendB")
   memberships     GroupMember[]
@@ -157,4 +159,14 @@ model GroupMessage {
   user      User       @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@index([groupId, id])
+}
+
+model Block {
+  blockerId String
+  blockedId String
+  blocker   User   @relation("blocker", fields: [blockerId], references: [id], onDelete: Cascade)
+  blocked   User   @relation("blocked", fields: [blockedId], references: [id], onDelete: Cascade)
+
+  @@id([blockerId, blockedId])
+  @@index([blockedId])
 }

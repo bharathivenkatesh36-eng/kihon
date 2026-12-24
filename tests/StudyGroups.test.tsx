@@ -26,4 +26,11 @@ describe('StudyGroups', () => {
     fireEvent.click(await screen.findByText('Retry'));
     await screen.findByText('You are not in a group yet.');
   });
+  it('lists blocked learners and unblocks', async () => {
+    const fetch = vi.fn((_url: string, _init?: RequestInit) => reply({ friendCode: 'abc123abc123', friends: [], groups: [], blocked: [{ id: 'u1', name: 'Ben' }] }));
+    vi.stubGlobal('fetch', fetch);
+    render(<StudyGroups />);
+    fireEvent.click(await screen.findByText('Unblock'));
+    expect(fetch.mock.calls.some(([url, init]) => url === '/api/social/blocks/u1' && init?.method === 'DELETE')).toBe(true);
+  });
 });
