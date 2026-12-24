@@ -1,0 +1,12 @@
+CREATE TYPE "ReportEntity" AS ENUM ('USER','GROUP','MESSAGE');
+CREATE TYPE "ReportReason" AS ENUM ('HARASSMENT','SPAM','IMPERSONATION','INAPPROPRIATE','HATE','SUSPICIOUS','OTHER');
+CREATE TYPE "ReportStatus" AS ENUM ('PENDING','UNDER_REVIEW','ACTIONED','DISMISSED');
+CREATE TABLE "Report" ("id" TEXT NOT NULL,"reporterId" TEXT NOT NULL,"entityType" "ReportEntity" NOT NULL,"targetKey" TEXT NOT NULL,"reportedUserId" TEXT,"reportedGroupId" TEXT,"reportedMessageId" INTEGER,"snapshot" VARCHAR(1000) NOT NULL,"reason" "ReportReason" NOT NULL,"description" VARCHAR(1000) NOT NULL DEFAULT '',"status" "ReportStatus" NOT NULL DEFAULT 'PENDING',"createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,"updatedAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,"reviewedAt" TIMESTAMP(3),"reviewedById" TEXT,CONSTRAINT "Report_pkey" PRIMARY KEY ("id"));
+CREATE INDEX "Report_status_createdAt_idx" ON "Report"("status","createdAt");
+CREATE INDEX "Report_reportedUserId_idx" ON "Report"("reportedUserId");
+CREATE UNIQUE INDEX "Report_one_open_per_target_key" ON "Report"("reporterId","targetKey") WHERE "status" IN ('PENDING','UNDER_REVIEW');
+ALTER TABLE "Report" ADD CONSTRAINT "Report_reporterId_fkey" FOREIGN KEY ("reporterId") REFERENCES "User"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+ALTER TABLE "Report" ADD CONSTRAINT "Report_reportedUserId_fkey" FOREIGN KEY ("reportedUserId") REFERENCES "User"("id") ON DELETE SET NULL ON UPDATE CASCADE;
+ALTER TABLE "Report" ADD CONSTRAINT "Report_reviewedById_fkey" FOREIGN KEY ("reviewedById") REFERENCES "User"("id") ON DELETE SET NULL ON UPDATE CASCADE;
+ALTER TABLE "Report" ADD CONSTRAINT "Report_reportedGroupId_fkey" FOREIGN KEY ("reportedGroupId") REFERENCES "StudyGroup"("id") ON DELETE SET NULL ON UPDATE CASCADE;
+ALTER TABLE "Report" ADD CONSTRAINT "Report_reportedMessageId_fkey" FOREIGN KEY ("reportedMessageId") REFERENCES "GroupMessage"("id") ON DELETE SET NULL ON UPDATE CASCADE;

@@ -39,6 +39,9 @@ model User {
   sessions        Session[]
   enrollments     PathEnrollment[]
   friendCode      String           @unique @default(dbgenerated("substr(md5((random())::text), 1, 12)"))
+  reportsMade     Report[]         @relation("reporter")
+  reportsAgainst  Report[]         @relation("reported")
+  reportsReviewed Report[]         @relation("reviewer")
   blocksMade      Block[]          @relation("blocker")
   blocksReceived  Block[]          @relation("blocked")
   friendshipsA    Friendship[]     @relation("friendA")
@@ -135,6 +138,7 @@ model StudyGroup {
   createdAt   DateTime       @default(now())
   members     GroupMember[]
   messages    GroupMessage[]
+  reports     Report[]
 }
 
 model GroupMember {
@@ -158,6 +162,8 @@ model GroupMessage {
   group     StudyGroup @relation(fields: [groupId], references: [id], onDelete: Cascade)
   user      User       @relation(fields: [userId], references: [id], onDelete: Cascade)
 
+  reports   Report[]
+
   @@index([groupId, id])
 }
 
@@ -169,4 +175,53 @@ model Block {
 
   @@id([blockerId, blockedId])
   @@index([blockedId])
+}
+
+enum ReportEntity {
+  USER
+  GROUP
+  MESSAGE
+}
+
+enum ReportReason {
+  HARASSMENT
+  SPAM
+  IMPERSONATION
+  INAPPROPRIATE
+  HATE
+  SUSPICIOUS
+  OTHER
+}
+
+enum ReportStatus {
+  PENDING
+  UNDER_REVIEW
+  ACTIONED
+  DISMISSED
+}
+
+model Report {
+  id                String        @id @default(cuid())
+  reporterId        String
+  entityType        ReportEntity
+  targetKey         String
+  reportedUserId    String?
+  reportedGroupId   String?
+  reportedMessageId Int?
+  snapshot          String        @db.VarChar(1000)
+  reason            ReportReason
+  description       String        @default("") @db.VarChar(1000)
+  status            ReportStatus  @default(PENDING)
+  createdAt         DateTime      @default(now())
+  updatedAt         DateTime      @default(now()) @updatedAt
+  reviewedAt        DateTime?
+  reviewedById      String?
+  reporter          User          @relation("reporter", fields: [reporterId], references: [id], onDelete: Cascade)
+  reportedUser      User?         @relation("reported", fields: [reportedUserId], references: [id], onDelete: SetNull)
+  reviewedBy        User?         @relation("reviewer", fields: [reviewedById], references: [id], onDelete: SetNull)
+  reportedGroup     StudyGroup?   @relation(fields: [reportedGroupId], references: [id], onDelete: SetNull)
+  reportedMessage   GroupMessage? @relation(fields: [reportedMessageId], references: [id], onDelete: SetNull)
+
+  @@index([status, createdAt])
+  @@index([reportedUserId])
 }
