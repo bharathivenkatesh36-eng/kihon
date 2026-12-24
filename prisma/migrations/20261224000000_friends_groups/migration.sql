@@ -1,0 +1,17 @@
+ALTER TABLE "User" ADD COLUMN "friendCode" TEXT NOT NULL DEFAULT substr(md5((random())::text), 1, 12);
+CREATE UNIQUE INDEX "User_friendCode_key" ON "User"("friendCode");
+CREATE TYPE "GroupRole" AS ENUM ('OWNER','ADMIN','MEMBER');
+CREATE TABLE "Friendship" ("id" TEXT NOT NULL,"aId" TEXT NOT NULL,"bId" TEXT NOT NULL,"requesterId" TEXT NOT NULL,"accepted" BOOLEAN NOT NULL DEFAULT false,CONSTRAINT "Friendship_pkey" PRIMARY KEY ("id"),CONSTRAINT "Friendship_order_check" CHECK ("aId" < "bId"));
+CREATE UNIQUE INDEX "Friendship_aId_bId_key" ON "Friendship"("aId","bId");
+CREATE INDEX "Friendship_bId_idx" ON "Friendship"("bId");
+CREATE TABLE "StudyGroup" ("id" TEXT NOT NULL,"name" VARCHAR(60) NOT NULL,"description" VARCHAR(300) NOT NULL,"level" "JLPTLevel" NOT NULL,"createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,CONSTRAINT "StudyGroup_pkey" PRIMARY KEY ("id"));
+CREATE TABLE "GroupMember" ("groupId" TEXT NOT NULL,"userId" TEXT NOT NULL,"role" "GroupRole" NOT NULL DEFAULT 'MEMBER',"joined" BOOLEAN NOT NULL DEFAULT false,CONSTRAINT "GroupMember_pkey" PRIMARY KEY ("groupId","userId"));
+CREATE INDEX "GroupMember_userId_idx" ON "GroupMember"("userId");
+CREATE TABLE "GroupMessage" ("id" SERIAL NOT NULL,"groupId" TEXT NOT NULL,"userId" TEXT NOT NULL,"body" VARCHAR(1000) NOT NULL,"createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,CONSTRAINT "GroupMessage_pkey" PRIMARY KEY ("id"));
+CREATE INDEX "GroupMessage_groupId_id_idx" ON "GroupMessage"("groupId","id");
+ALTER TABLE "Friendship" ADD CONSTRAINT "Friendship_aId_fkey" FOREIGN KEY ("aId") REFERENCES "User"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+ALTER TABLE "Friendship" ADD CONSTRAINT "Friendship_bId_fkey" FOREIGN KEY ("bId") REFERENCES "User"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+ALTER TABLE "GroupMember" ADD CONSTRAINT "GroupMember_groupId_fkey" FOREIGN KEY ("groupId") REFERENCES "StudyGroup"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+ALTER TABLE "GroupMember" ADD CONSTRAINT "GroupMember_userId_fkey" FOREIGN KEY ("userId") REFERENCES "User"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+ALTER TABLE "GroupMessage" ADD CONSTRAINT "GroupMessage_groupId_fkey" FOREIGN KEY ("groupId") REFERENCES "StudyGroup"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+ALTER TABLE "GroupMessage" ADD CONSTRAINT "GroupMessage_userId_fkey" FOREIGN KEY ("userId") REFERENCES "User"("id") ON DELETE CASCADE ON UPDATE CASCADE;

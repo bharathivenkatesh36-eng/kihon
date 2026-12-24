@@ -38,6 +38,11 @@ model User {
   profile         LearnerProfile?
   sessions        Session[]
   enrollments     PathEnrollment[]
+  friendCode      String           @unique @default(dbgenerated("substr(md5((random())::text), 1, 12)"))
+  friendshipsA    Friendship[]     @relation("friendA")
+  friendshipsB    Friendship[]     @relation("friendB")
+  memberships     GroupMember[]
+  groupMessages   GroupMessage[]
   placementAttempts PlacementAttempt[]
 
   @@index([createdAt])
@@ -99,4 +104,57 @@ model PathEnrollment {
   path      LearningPath @relation(fields: [level], references: [level])
 
   @@id([userId, level])
+}
+
+model Friendship {
+  id          String  @id @default(cuid())
+  aId         String
+  bId         String
+  requesterId String
+  accepted    Boolean @default(false)
+  a           User    @relation("friendA", fields: [aId], references: [id], onDelete: Cascade)
+  b           User    @relation("friendB", fields: [bId], references: [id], onDelete: Cascade)
+
+  @@unique([aId, bId])
+  @@index([bId])
+}
+
+enum GroupRole {
+  OWNER
+  ADMIN
+  MEMBER
+}
+
+model StudyGroup {
+  id          String         @id @default(cuid())
+  name        String         @db.VarChar(60)
+  description String         @db.VarChar(300)
+  level       JLPTLevel
+  createdAt   DateTime       @default(now())
+  members     GroupMember[]
+  messages    GroupMessage[]
+}
+
+model GroupMember {
+  groupId String
+  userId  String
+  role    GroupRole  @default(MEMBER)
+  joined  Boolean    @default(false)
+  group   StudyGroup @relation(fields: [groupId], references: [id], onDelete: Cascade)
+  user    User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([groupId, userId])
+  @@index([userId])
+}
+
+model GroupMessage {
+  id        Int        @id @default(autoincrement())
+  groupId   String
+  userId    String
+  body      String     @db.VarChar(1000)
+  createdAt DateTime   @default(now())
+  group     StudyGroup @relation(fields: [groupId], references: [id], onDelete: Cascade)
+  user      User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([groupId, id])
 }

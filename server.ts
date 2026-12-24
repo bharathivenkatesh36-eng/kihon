@@ -4,6 +4,7 @@ import cookieParser from 'cookie-parser';
 import { authRouter } from './src/routes/auth';
 import { onboardingRouter } from './src/routes/onboarding';
 import { pathsRouter } from './src/routes/paths';
+import { socialRouter } from './src/routes/social';
 import { rateLimit } from 'express-rate-limit';
 import { requireAuth, requireSameOrigin } from './src/auth/middleware';
 import path from 'path';
@@ -29,6 +30,7 @@ app.use(cookieParser());
 app.use('/api/auth', authRouter);
 app.use('/api/onboarding', onboardingRouter);
 app.use('/api/paths', pathsRouter);
+app.use('/api/social', socialRouter);
 
 const PORT = Number(process.env.PORT) || 3000;
 
