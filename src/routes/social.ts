@@ -151,7 +151,7 @@ socialRouter.get('/groups/:id/messages', run(async (req, res, me) => {
     take: 50,
     include: { user: named },
   });
-  res.json({ messages: rows.reverse().map((m) => ({ id: m.id, body: m.body, author: person(m.user).name, createdAt: m.createdAt })) });
+  res.json({ messages: rows.reverse().map((m) => ({ id: m.id, body: m.body, author: person(m.user).name, authorId: m.userId, createdAt: m.createdAt })) });
 }));
 
 socialRouter.post('/groups/:id/messages', limit(30), run(async (req, res, me) => {

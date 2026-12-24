@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState, type FormEvent } from 'react';
+import { ReportDialog, ReportMenu, type ReportTarget } from './ReportDialog';
 
 type Overview = {
   friendCode: string;
@@ -10,7 +11,7 @@ type Group = {
   id: string; name: string; description: string; level: string; myRole: string; myId: string;
   members: Array<{ id: string; name: string; role: string; joined: boolean }>;
 };
-type Message = { id: number; body: string; author: string };
+type Message = { id: number; body: string; author: string; authorId: string };
 
 async function call<T>(path: string, method = 'GET', body?: object): Promise<T> {
   const res = await fetch(`/api/social${path}`, {
@@ -29,6 +30,7 @@ const field = 'px-3 py-1.5 border border-ink-black rounded-sm bg-pure-white font
 
 export function StudyGroups() {
   const [data, setData] = useState<Overview | null>(null);
+  const [report, setReport] = useState<ReportTarget | null>(null);
   const [openId, setOpenId] = useState(() => sessionStorage.getItem('kihon.group') ?? '');
   const [group, setGroup] = useState<Group | null>(null);
   const [messages, setMessages] = useState<Message[]>([]);
@@ -112,6 +114,7 @@ export function StudyGroups() {
               {f.status === 'received' && <button type="button" disabled={busy} className={button} onClick={() => act(() => call(`/friends/${f.linkId}`, 'PATCH'))}>Accept</button>}
               <button type="button" disabled={busy} className={button} onClick={() => act(() => call(`/friends/${f.linkId}`, 'DELETE'))}>Remove</button>
               <button type="button" disabled={busy} className={button} onClick={() => block(f.id, f.name)}>Block</button>
+              <ReportMenu about={f.name} action="Report user" onReport={() => setReport({ entityType: 'USER', targetId: f.id, label: f.name })} />
             </span>
           </div>
         ))}
@@ -136,6 +139,7 @@ export function StudyGroups() {
         {data.groups.map((g) => (
           <div key={g.id} className="flex items-center justify-between gap-2 flex-wrap">
             <span>{g.name} · {g.level}{!g.joined && ' (invitation)'}</span>
+            {!g.joined && <ReportMenu about={g.name} action="Report group" onReport={() => setReport({ entityType: 'GROUP', targetId: g.id, label: g.name })} />}
             {g.joined ? (
               <button type="button" className={button} onClick={() => { setMessages([]); setGroup(null); setOpenId(g.id); }}>Open</button>
             ) : (
@@ -153,7 +157,10 @@ export function StudyGroups() {
           <p className="font-body text-body-sm">{openId ? 'Opening group…' : 'Open a group to see members and chat.'}</p>
         ) : (
           <>
-            <h2 className="font-headline text-headline-md">{group.name}</h2>
+            <div className="flex items-center justify-between gap-2">
+              <h2 className="font-headline text-headline-md break-words min-w-0">{group.name}</h2>
+              <ReportMenu about={group.name} action="Report group" onReport={() => setReport({ entityType: 'GROUP', targetId: group.id, label: group.name })} />
+            </div>
             {group.members.map((m) => (
               <div key={m.id} className="flex items-center justify-between gap-2 flex-wrap font-body text-body-sm">
                 <span>{m.name} · {m.joined ? m.role.toLowerCase() : 'invited'}</span>
@@ -167,6 +174,7 @@ export function StudyGroups() {
                     <button type="button" disabled={busy} className={button} onClick={() => window.confirm(`Make ${m.name} the owner?`) && act(() => call(`/groups/${group.id}/owner`, 'POST', { userId: m.id }))}>Make owner</button>
                   )}
                   {m.id !== group.myId && <button type="button" disabled={busy} className={button} onClick={() => block(m.id, m.name)}>Block</button>}
+                  {m.id !== group.myId && <ReportMenu about={m.name} action="Report user" onReport={() => setReport({ entityType: 'USER', targetId: m.id, label: m.name })} />}
                   {m.role !== 'OWNER' && (m.id === group.myId || group.myRole === 'OWNER' || (group.myRole === 'ADMIN' && m.role === 'MEMBER')) && (
                     <button type="button" className={button} onClick={() => act(() => call(`/groups/${group.id}/members/${m.id}`, 'DELETE'))}>
                       {m.id === group.myId ? 'Leave' : 'Remove'}
@@ -201,7 +209,14 @@ export function StudyGroups() {
             ))}
             <div role="log" className="max-h-64 overflow-y-auto border-t border-ink-black pt-2 font-body text-body-sm break-words">
               {!messages.length && <p>No messages yet.</p>}
-              {messages.map((m) => <p key={m.id}><strong>{m.author}:</strong> {m.body}</p>)}
+              {messages.map((m) => (
+                <div key={m.id} className="flex items-start justify-between gap-2 min-h-8">
+                  <p className="min-w-0"><strong>{m.author}:</strong> {m.body}</p>
+                  {m.authorId !== group.myId && (
+                    <ReportMenu about={`message from ${m.author}`} action="Report message" onReport={() => setReport({ entityType: 'MESSAGE', targetId: m.id, label: `message from ${m.author}` })} />
+                  )}
+                </div>
+              ))}
             </div>
             <form className="flex gap-2" onSubmit={submit(() => call(`/groups/${group.id}/messages`, 'POST', { body: text }), () => setText(''))}>
               <input aria-label="Message" required maxLength={1000} value={text} onChange={(e) => setText(e.target.value)} className={`${field} flex-1 min-w-0`} />
@@ -210,6 +225,7 @@ export function StudyGroups() {
           </>
         )}
       </div>
+      {report && <ReportDialog target={report} onClose={() => setReport(null)} />}
     </section>
   );
 }
