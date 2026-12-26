@@ -9,6 +9,7 @@
     "db:generate": "prisma generate",
     "db:deploy": "prisma migrate deploy",
     "test": "vitest run",
+    "admin": "tsx scripts/admin.ts",
     "postinstall": "prisma generate",
     "build": "vite build",
     "preview": "vite preview",

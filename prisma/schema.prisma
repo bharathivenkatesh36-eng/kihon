@@ -51,6 +51,11 @@ model User {
   placementAttempts PlacementAttempt[]
 
   @@index([createdAt])
+  MediaAsset_verifiedById MediaAsset[] @relation("MediaAsset_verifiedById")
+  LessonVersion_publishedById LessonVersion[] @relation("LessonVersion_publishedById")
+  LessonProgress_userId LessonProgress[] @relation("LessonProgress_userId")
+  QuizAttempt_userId QuizAttempt[] @relation("QuizAttempt_userId")
+  ContentAudit_actorId ContentAudit[] @relation("ContentAudit_actorId")
 }
 
 model LearnerProfile {
@@ -224,4 +229,317 @@ model Report {
 
   @@index([status, createdAt])
   @@index([reportedUserId])
+}
+
+model Module {
+  id String @id @default(cuid())
+  slug String @unique
+  title String
+  category LessonCategory
+  position Int @default(0)
+  Lesson_moduleId Lesson[] @relation("Lesson_moduleId")
+}
+
+model Lesson {
+  id String @id @default(cuid())
+  moduleId String
+  module Module @relation("Lesson_moduleId", fields: [moduleId], references: [id], onDelete: Restrict)
+  @@index([moduleId])
+  slug String @unique
+  title String
+  objectives String[]
+  position Int @default(0)
+  publishedVersionId String? @unique
+  publishedVersion LessonVersion? @relation("Lesson_publishedVersionId", fields: [publishedVersionId], references: [id], onDelete: SetNull)
+  updatedAt DateTime @updatedAt
+  LessonSection_lessonId LessonSection[] @relation("LessonSection_lessonId")
+  Dialogue_lessonId Dialogue[] @relation("Dialogue_lessonId")
+  Exercise_lessonId Exercise[] @relation("Exercise_lessonId")
+  LessonKana_lessonId LessonKana[] @relation("LessonKana_lessonId")
+  LessonVocabulary_lessonId LessonVocabulary[] @relation("LessonVocabulary_lessonId")
+  LessonGrammar_lessonId LessonGrammar[] @relation("LessonGrammar_lessonId")
+  LessonSentence_lessonId LessonSentence[] @relation("LessonSentence_lessonId")
+  LessonVersion_lessonId LessonVersion[] @relation("LessonVersion_lessonId")
+  LessonProgress_lessonId LessonProgress[] @relation("LessonProgress_lessonId")
+}
+
+model LessonSection {
+  id String @id @default(cuid())
+  lessonId String
+  lesson Lesson @relation("LessonSection_lessonId", fields: [lessonId], references: [id], onDelete: Cascade)
+  @@index([lessonId])
+  position Int
+  heading String
+  body String
+}
+
+model KanaCharacter {
+  id String @id @default(cuid())
+  char String @unique
+  romaji String
+  script String
+  strokeCount Int
+  hint String @default("")
+  LessonKana_kanaId LessonKana[] @relation("LessonKana_kanaId")
+  MediaLink_kanaId MediaLink[] @relation("MediaLink_kanaId")
+}
+
+model Vocabulary {
+  id String @id @default(cuid())
+  written String
+  reading String
+  romaji String
+  meaning String
+  category String
+  @@unique([written, reading])
+  LessonVocabulary_vocabularyId LessonVocabulary[] @relation("LessonVocabulary_vocabularyId")
+  MediaLink_vocabularyId MediaLink[] @relation("MediaLink_vocabularyId")
+}
+
+model GrammarPoint {
+  id String @id @default(cuid())
+  pattern String
+  explanation String
+  commonMistake String @default("")
+  LessonGrammar_grammarId LessonGrammar[] @relation("LessonGrammar_grammarId")
+}
+
+model Sentence {
+  id String @id @default(cuid())
+  japanese String
+  reading String
+  english String
+  LessonSentence_sentenceId LessonSentence[] @relation("LessonSentence_sentenceId")
+  MediaLink_sentenceId MediaLink[] @relation("MediaLink_sentenceId")
+}
+
+model Dialogue {
+  id String @id @default(cuid())
+  lessonId String
+  lesson Lesson @relation("Dialogue_lessonId", fields: [lessonId], references: [id], onDelete: Cascade)
+  @@index([lessonId])
+  title String
+  position Int @default(0)
+  DialogueLine_dialogueId DialogueLine[] @relation("DialogueLine_dialogueId")
+}
+
+model DialogueLine {
+  id String @id @default(cuid())
+  dialogueId String
+  dialogue Dialogue @relation("DialogueLine_dialogueId", fields: [dialogueId], references: [id], onDelete: Cascade)
+  @@index([dialogueId])
+  position Int
+  speaker String
+  japanese String
+  reading String
+  english String
+  MediaLink_dialogueLineId MediaLink[] @relation("MediaLink_dialogueLineId")
+}
+
+model Exercise {
+  id String @id @default(cuid())
+  lessonId String
+  lesson Lesson @relation("Exercise_lessonId", fields: [lessonId], references: [id], onDelete: Cascade)
+  @@index([lessonId])
+  position Int
+  type ExerciseType
+  prompt String
+  data Json
+  answer Json
+  explanation String @default("")
+  MediaLink_exerciseId MediaLink[] @relation("MediaLink_exerciseId")
+}
+
+model LessonKana {
+  lessonId String
+  lesson Lesson @relation("LessonKana_lessonId", fields: [lessonId], references: [id], onDelete: Cascade)
+  kanaId String
+  kana KanaCharacter @relation("LessonKana_kanaId", fields: [kanaId], references: [id], onDelete: Restrict)
+  position Int @default(0)
+  @@id([lessonId, kanaId])
+}
+
+model LessonVocabulary {
+  lessonId String
+  lesson Lesson @relation("LessonVocabulary_lessonId", fields: [lessonId], references: [id], onDelete: Cascade)
+  vocabularyId String
+  vocabulary Vocabulary @relation("LessonVocabulary_vocabularyId", fields: [vocabularyId], references: [id], onDelete: Restrict)
+  position Int @default(0)
+  @@id([lessonId, vocabularyId])
+}
+
+model LessonGrammar {
+  lessonId String
+  lesson Lesson @relation("LessonGrammar_lessonId", fields: [lessonId], references: [id], onDelete: Cascade)
+  grammarId String
+  grammar GrammarPoint @relation("LessonGrammar_grammarId", fields: [grammarId], references: [id], onDelete: Restrict)
+  position Int @default(0)
+  @@id([lessonId, grammarId])
+}
+
+model LessonSentence {
+  lessonId String
+  lesson Lesson @relation("LessonSentence_lessonId", fields: [lessonId], references: [id], onDelete: Cascade)
+  sentenceId String
+  sentence Sentence @relation("LessonSentence_sentenceId", fields: [sentenceId], references: [id], onDelete: Restrict)
+  position Int @default(0)
+  @@id([lessonId, sentenceId])
+}
+
+model MediaAsset {
+  id String @id @default(cuid())
+  originalName String
+  storageKey String?
+  sha256 String? @unique
+  mimeType String?
+  bytes Int?
+  durationSec Float?
+  category AudioCategory @default(OTHER)
+  language String @default("ja")
+  speaker String @default("")
+  rightsHolder String @default("")
+  permission Permission @default(UNKNOWN)
+  permissionNote String @default("")
+  licence String @default("")
+  expiresAt DateTime?
+  verification Verification @default(PENDING)
+  verifiedById String?
+  verifiedBy User? @relation("MediaAsset_verifiedById", fields: [verifiedById], references: [id], onDelete: SetNull)
+  @@index([verifiedById])
+  transcript String @default("")
+  sourceCollection String @default("")
+  lessonNumber Int?
+  createdAt DateTime @default(now())
+  MediaLink_assetId MediaLink[] @relation("MediaLink_assetId")
+  LessonAsset_assetId LessonAsset[] @relation("LessonAsset_assetId")
+}
+
+model MediaLink {
+  id String @id @default(cuid())
+  assetId String
+  asset MediaAsset @relation("MediaLink_assetId", fields: [assetId], references: [id], onDelete: Cascade)
+  @@index([assetId])
+  position Int @default(0)
+  kanaId String?
+  kana KanaCharacter? @relation("MediaLink_kanaId", fields: [kanaId], references: [id], onDelete: Cascade)
+  @@index([kanaId])
+  vocabularyId String?
+  vocabulary Vocabulary? @relation("MediaLink_vocabularyId", fields: [vocabularyId], references: [id], onDelete: Cascade)
+  @@index([vocabularyId])
+  sentenceId String?
+  sentence Sentence? @relation("MediaLink_sentenceId", fields: [sentenceId], references: [id], onDelete: Cascade)
+  @@index([sentenceId])
+  dialogueLineId String?
+  dialogueLine DialogueLine? @relation("MediaLink_dialogueLineId", fields: [dialogueLineId], references: [id], onDelete: Cascade)
+  @@index([dialogueLineId])
+  exerciseId String?
+  exercise Exercise? @relation("MediaLink_exerciseId", fields: [exerciseId], references: [id], onDelete: Cascade)
+  @@index([exerciseId])
+  startMs Int?
+  endMs Int?
+}
+
+model LessonVersion {
+  id String @id @default(cuid())
+  lessonId String
+  lesson Lesson @relation("LessonVersion_lessonId", fields: [lessonId], references: [id], onDelete: Cascade)
+  @@index([lessonId])
+  number Int
+  snapshot Json
+  publishedById String?
+  publishedBy User? @relation("LessonVersion_publishedById", fields: [publishedById], references: [id], onDelete: SetNull)
+  @@index([publishedById])
+  publishedAt DateTime @default(now())
+  japaneseReviewer String
+  @@unique([lessonId, number])
+  Lesson_publishedVersionId Lesson? @relation("Lesson_publishedVersionId")
+  LessonAsset_versionId LessonAsset[] @relation("LessonAsset_versionId")
+  LessonProgress_versionId LessonProgress[] @relation("LessonProgress_versionId")
+  QuizAttempt_versionId QuizAttempt[] @relation("QuizAttempt_versionId")
+}
+
+model LessonAsset {
+  versionId String
+  version LessonVersion @relation("LessonAsset_versionId", fields: [versionId], references: [id], onDelete: Cascade)
+  assetId String
+  asset MediaAsset @relation("LessonAsset_assetId", fields: [assetId], references: [id], onDelete: Restrict)
+  @@id([versionId, assetId])
+}
+
+model LessonProgress {
+  userId String
+  user User @relation("LessonProgress_userId", fields: [userId], references: [id], onDelete: Cascade)
+  lessonId String
+  lesson Lesson @relation("LessonProgress_lessonId", fields: [lessonId], references: [id], onDelete: Cascade)
+  versionId String
+  version LessonVersion @relation("LessonProgress_versionId", fields: [versionId], references: [id], onDelete: Cascade)
+  @@index([versionId])
+  lastSection Int @default(0)
+  bestScore Int @default(0)
+  completedAt DateTime?
+  updatedAt DateTime @updatedAt
+  @@id([userId, lessonId])
+}
+
+model QuizAttempt {
+  id String @id @default(cuid())
+  userId String
+  user User @relation("QuizAttempt_userId", fields: [userId], references: [id], onDelete: Cascade)
+  @@index([userId])
+  versionId String
+  version LessonVersion @relation("QuizAttempt_versionId", fields: [versionId], references: [id], onDelete: Cascade)
+  @@index([versionId])
+  score Int
+  total Int
+  answers Json
+  createdAt DateTime @default(now())
+}
+
+model ContentAudit {
+  id String @id @default(cuid())
+  actorId String?
+  actor User? @relation("ContentAudit_actorId", fields: [actorId], references: [id], onDelete: SetNull)
+  @@index([actorId])
+  action String
+  targetType String
+  targetId String
+  createdAt DateTime @default(now())
+}
+
+enum LessonCategory {
+  FOUNDATION
+  N5
+  N4
+}
+
+enum Permission {
+  UNKNOWN
+  OWNED
+  GRANTED
+  OPEN_LICENSE
+  DENIED
+}
+
+enum Verification {
+  PENDING
+  VERIFIED
+  REJECTED
+}
+
+enum AudioCategory {
+  CHARACTER
+  WORD
+  EXAMPLE
+  DIALOGUE
+  LISTENING
+  GRAMMAR
+  OTHER
+}
+
+enum ExerciseType {
+  LISTEN_CHOOSE
+  KANA_TO_ROMAJI
+  ROMAJI_TO_KANA
+  MATCH
+  ORDER
 }

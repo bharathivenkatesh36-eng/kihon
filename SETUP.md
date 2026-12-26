@@ -23,3 +23,9 @@ Serve over HTTPS (the session cookie is `Secure`). Behind one reverse proxy set 
 
 ## Learning Paths migration
 `npm run db:deploy` adds two tables and the five paths. It only adds; existing users are untouched.
+
+## Admin access
+Register in the app, then run `npm run admin -- you@example.com` (add `--revoke` to undo). There is no web endpoint for this.
+
+## Content migration
+`npm run db:deploy` adds the content tables only.

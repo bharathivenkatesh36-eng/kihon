@@ -6,6 +6,7 @@ import { onboardingRouter } from './src/routes/onboarding';
 import { pathsRouter } from './src/routes/paths';
 import { socialRouter } from './src/routes/social';
 import { reportsRouter } from './src/routes/reports';
+import { adminRouter } from './src/routes/admin';
 import { rateLimit } from 'express-rate-limit';
 import { requireAuth, requireSameOrigin } from './src/auth/middleware';
 import path from 'path';
@@ -42,6 +43,7 @@ app.use('/api/onboarding', requireDatabase, onboardingRouter);
 app.use('/api/paths', requireDatabase, pathsRouter);
 app.use('/api/social', requireDatabase, socialRouter);
 app.use('/api/reports', requireDatabase, reportsRouter);
+app.use('/api/admin', requireDatabase, adminRouter);
 
 const PORT = Number(process.env.PORT) || 3000;
 

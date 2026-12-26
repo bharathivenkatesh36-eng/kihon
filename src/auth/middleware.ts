@@ -36,3 +36,12 @@ export function requireSameOrigin(req: Request, res: Response, next: NextFunctio
     res.status(403).json({ error: 'Invalid request origin.' });
   }
 }
+
+/** Use after requireAuth. The role comes from the database session lookup, never from the client. */
+export function requireAdmin(_req: Request, res: Response, next: NextFunction) {
+  if (res.locals.authUser?.role !== 'ADMIN') {
+    res.status(403).json({ error: 'Admin access is required.' });
+    return;
+  }
+  next();
+}
